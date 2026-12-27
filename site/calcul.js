@@ -61,7 +61,7 @@ function calculer(ev) {
   if (neuf) $('l-preuve').hidden = true; else ligne('l-preuve', e.presomption, recu);
   ligne('l-garantie', e.garantie, recu);
   ligne('l-facture', e.facture, recu);
-  /* les vraies dates s'impriment sur le ticket en 3D */
+  /* les vraies dates s'impriment sur la facture en 3D */
   if (ev) document.dispatchEvent(new CustomEvent('delais', { detail: [
     ['Changer d’avis', enLigne ? enClair(e.retractation) : 'selon le magasin'],
     ['Garantie légale', enClair(e.garantie)],

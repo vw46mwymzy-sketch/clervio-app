@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clervio : garanties, retours et factures, sans rien oublier</title>
-<meta name="description" content="Calculez en un geste jusqu’à quand vous pouvez renvoyer un achat ou faire jouer la garantie. Clervio garde vos factures et prépare vos réclamations.">
+<title>Clervio : toutes vos factures, garanties et abonnements</title>
+<meta name="description" content="Achats, énergie, téléphone, garage, travaux : Clervio range toutes vos factures, surveille les dates et prépare vos réclamations. Gratuit pour commencer.">
 <link rel="canonical" href="https://clervio.app/decouvrir">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clervio">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Clervio : garanties, retours et factures, sans rien oublier">
-<meta property="og:description" content="Calculez en un geste jusqu’à quand vous pouvez renvoyer un achat ou faire jouer la garantie. Clervio garde vos factures et prépare vos réclamations.">
+<meta property="og:title" content="Clervio : toutes vos factures, garanties et abonnements">
+<meta property="og:description" content="Achats, énergie, téléphone, garage, travaux : Clervio range toutes vos factures, surveille les dates et prépare vos réclamations. Gratuit pour commencer.">
 <meta property="og:url" content="https://clervio.app/decouvrir">
 <meta property="og:image" content="https://clervio.app/site/partage.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,14 +30,15 @@
 </nav></header>
 <main id="contenu">
 <div class="nuit">
-<div class="toile" aria-hidden="true"><picture><source media="(min-width:56rem)" srcset="/site/images/ticket-large.webp"><img src="/site/images/ticket.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
+<div class="toile" aria-hidden="true"><picture><source media="(min-width:56rem)" srcset="/site/images/factures-large.webp"><img src="/site/images/factures.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
 <section class="ouverture"><div class="large">
-<h1><span class="un">Le ticket s’efface.</span> <span class="deux">Vos droits restent.</span></h1>
-<p class="intro">Clervio lit vos tickets, compte les jours et écrit la lettre quand il faut agir.</p>
+<h1><span class="un">Les factures s’oublient.</span> <span class="deux">Vos droits restent.</span></h1>
+<p class="intro">Achats, électricité, téléphone, garage, travaux : Clervio range toutes vos factures, surveille les dates et écrit la lettre quand il faut agir.</p>
 <div class="appel"><a class="bouton" href="#calcul">Calculer mes délais</a><a href="/">Ouvrir l’appli</a></div>
 </div></section>
 <section class="calcul" id="calcul"><div class="large"><div class="panneau">
 <h2>Vos délais, au jour près</h2>
+<p class="avant">Une facture d’achat vous donne des droits pendant des années. Voici jusqu’à quand.</p>
 <form id="achat">
 <div class="champ"><label for="recu">Reçu ou acheté le</label><input type="date" id="recu" name="recu" required aria-describedby="erreur"></div>
 <div class="glisser"><label class="cache" for="age">Faire glisser la date d’achat</label><input type="range" id="age" min="0" max="1095" value="1095"><p><span>Il y a 3 ans</span><span>Aujourd’hui</span></p></div>
@@ -60,20 +61,26 @@
 </div>
 
 <section class="scene"><div class="plateau">
-<div class="geants" aria-hidden="true"><b>189,90 €</b><b>10 mois</b><b>1 lettre</b></div>
+<div class="geants" aria-hidden="true"><b>189,90 €</b><b>1 coffre</b><b>10 mois</b><b>1 lettre</b></div>
 <div class="large">
-<h2>Un ticket, et Clervio s’occupe du reste</h2>
-<div class="telephone"><div class="corps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="ecran"><img src="/site/images/ecran-scan.webp" width="780" height="1688" alt="Écran de Clervio : les informations lues sur le ticket, prêtes à vérifier" loading="lazy" decoding="async"><img src="/site/images/ecran-vault.webp" width="780" height="1688" alt="Écran de Clervio : la liste des garanties avec le temps restant" loading="lazy" decoding="async"><img src="/site/images/ecran-lettre.webp" width="780" height="1688" alt="Écran de Clervio : une réclamation rédigée, à relire puis envoyer" loading="lazy" decoding="async"><span class="reflet"></span></div></div></div>
+<h2>Une facture, et Clervio s’occupe du reste</h2>
+<div class="telephone"><div class="corps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="ecran"><img src="/site/images/ecran-scan.webp" width="780" height="1688" alt="Écran de Clervio : les informations lues sur la facture, prêtes à vérifier" loading="lazy" decoding="async"><img src="/site/images/ecran-coffre.webp" width="780" height="1688" alt="Écran de Clervio : le coffre, avec des factures d’électricité, de téléphone, de garage et de travaux" loading="lazy" decoding="async"><img src="/site/images/ecran-vault.webp" width="780" height="1688" alt="Écran de Clervio : la liste des garanties avec le temps restant" loading="lazy" decoding="async"><img src="/site/images/ecran-lettre.webp" width="780" height="1688" alt="Écran de Clervio : une réclamation rédigée, à relire puis envoyer" loading="lazy" decoding="async"><span class="reflet"></span></div></div></div>
 <ol class="etapes">
-<li class="actif"><h3>Vous le photographiez</h3><p>Ou vous collez l’e-mail de commande. Le marchand, le prix et les dates sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
+<li class="actif"><h3>Vous ajoutez la facture</h3><p>Une photo, un PDF ou un e-mail collé. L’émetteur, le montant et la date sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
+<li><h3>Elle rejoint votre coffre</h3><p>Énergie, téléphone, garage, travaux ou achat : tout se retrouve au même endroit, avec vos contrats et vos justificatifs.</p></li>
 <li><h3>Il compte les jours</h3><p>Fin du retour, fin de garantie, prochain prélèvement : l’appli met en avant ce qui arrive à échéance.</p></li>
 <li><h3>Il prépare la lettre</h3><p>L’appareil lâche au bout de 14 mois ? La garantie court encore. La demande est rédigée ; vous la relisez et vous l’envoyez vous-même.</p></li>
 </ol>
 </div></div></section>
 
 <section class="bloc"><div class="large">
+<div class="tete"><h2>Toutes vos factures, un seul endroit</h2><p>Et pour chacune, le temps pendant lequel la garder. <a href="/guides/conserver-factures">Le tableau complet et ses sources</a></p></div>
+<dl class="genres"><div><dt>Achats</dt><dd class="detail">Appareils, meubles, high-tech : retour et garantie à surveiller.</dd><dd class="duree">5 ans</dd></div><div><dt>Énergie et eau</dt><dd class="detail">Électricité, gaz, eau.</dd><dd class="duree">5 ans</dd></div><div><dt>Téléphone, internet</dt><dd class="detail">Forfait, box, prélèvements à suivre.</dd><dd class="duree">5 ans</dd></div><div><dt>Travaux</dt><dd class="detail">Plomberie, peinture, toiture, chaudière.</dd><dd class="duree">5 à 10 ans</dd></div><div><dt>Véhicule</dt><dd class="detail">Garage, entretien, réparations.</dd><dd class="duree">2 ans après la revente</dd></div><div><dt>Assurance</dt><dd class="detail">Contrat et échéances.</dd><dd class="duree">2 ans après la fin</dd></div></dl>
+</div></section>
+
+<section class="bloc"><div class="large">
 <div class="tete"><h2>Vos droits, sans jargon</h2><p>Des guides courts, avec leurs sources et une lettre à copier.</p></div>
-<ul class="sommaire"><li><a href="/guides/garantie-legale"><span class="cle">2<small>ans</small></span><span class="mots"><strong style="view-transition-name:g-garantie-legale">Appareil en panne : la garantie légale de 2 ans</strong><span>Qui contacter, quoi demander et quand exiger un remboursement.</span></span></a></li><li><a href="/guides/retractation"><span class="cle">14<small>jours</small></span><span class="mots"><strong style="view-transition-name:g-retractation">Renvoyer un achat en ligne : vos 14 jours</strong><span>Quand le délai commence, qui paie le retour, quand vous êtes remboursé.</span></span></a></li><li><a href="/guides/colis-en-retard"><span class="cle">30<small>jours</small></span><span class="mots"><strong style="view-transition-name:g-colis-en-retard">Colis en retard ou jamais reçu : être remboursé</strong><span>Relancer, fixer un dernier délai, annuler la commande.</span></span></a></li><li><a href="/guides/resilier-abonnement"><span class="cle">3<small>clics</small></span><span class="mots"><strong style="view-transition-name:g-resilier-abonnement">Résilier un abonnement sans payer un an de plus</strong><span>La résiliation en ligne, le préavis et le rappel que l’on vous doit.</span></span></a></li><li><a href="/guides/conserver-factures"><span class="cle">5<small>ans</small></span><span class="mots"><strong style="view-transition-name:g-conserver-factures">Combien de temps garder ses factures</strong><span>Le tableau des durées, et ce que vaut une photo de ticket.</span></span></a></li></ul>
+<ul class="sommaire"><li><a href="/guides/garantie-legale"><span class="cle">2<small>ans</small></span><span class="mots"><strong style="view-transition-name:g-garantie-legale">Appareil en panne : la garantie légale de 2 ans</strong><span>Qui contacter, quoi demander et quand exiger un remboursement.</span></span></a></li><li><a href="/guides/retractation"><span class="cle">14<small>jours</small></span><span class="mots"><strong style="view-transition-name:g-retractation">Renvoyer un achat en ligne : vos 14 jours</strong><span>Quand le délai commence, qui paie le retour, quand vous êtes remboursé.</span></span></a></li><li><a href="/guides/colis-en-retard"><span class="cle">30<small>jours</small></span><span class="mots"><strong style="view-transition-name:g-colis-en-retard">Colis en retard ou jamais reçu : être remboursé</strong><span>Relancer, fixer un dernier délai, annuler la commande.</span></span></a></li><li><a href="/guides/resilier-abonnement"><span class="cle">3<small>clics</small></span><span class="mots"><strong style="view-transition-name:g-resilier-abonnement">Résilier un abonnement sans payer un an de plus</strong><span>La résiliation en ligne, le préavis et le rappel que l’on vous doit.</span></span></a></li><li><a href="/guides/conserver-factures"><span class="cle">5<small>ans</small></span><span class="mots"><strong style="view-transition-name:g-conserver-factures">Combien de temps garder ses factures</strong><span>Énergie, téléphone, travaux, achats : la durée pour chacune, et ce que vaut une photo.</span></span></a></li></ul>
 <p class="suite"><a href="/guides">Voir les 10 guides</a></p>
 </div></section>
 
@@ -81,7 +88,7 @@
 <div><p class="zero">0 €</p></div>
 <div><h2>Gratuit pour commencer</h2>
 <p>Sans carte bancaire et sans limite de durée. Un abonnement à 4,99 € par mois est prévu pour ceux qui en gardent beaucoup plus ; il n’est pas encore en vente.</p>
-<dl class="compris"><div><dt>Achats suivis</dt><dd>10</dd></div><div><dt>Documents conservés</dt><dd>5</dd></div><div><dt>Photos lues par mois</dt><dd>5</dd></div><div><dt>E-mails collés par mois</dt><dd>20</dd></div><div><dt>Questions à l’assistant par mois</dt><dd>5</dd></div></dl></div>
+<dl class="compris"><div><dt>Achats suivis</dt><dd>10</dd></div><div><dt>Documents conservés</dt><dd>5</dd></div><div><dt>Factures lues par mois</dt><dd>5</dd></div><div><dt>E-mails collés par mois</dt><dd>20</dd></div><div><dt>Questions à l’assistant par mois</dt><dd>5</dd></div></dl></div>
 </div></section>
 
 <section class="bloc questions"><div class="large">
@@ -94,13 +101,13 @@
 </div></div></section>
 
 <section class="fin"><div class="large">
-<h2>Commencez par le prochain ticket</h2>
+<h2>Commencez par la prochaine facture</h2>
 <div class="appel"><a class="bouton" href="/">Ouvrir Clervio</a><a href="/?demo=1">Voir une démonstration sans compte</a></div>
 <button class="pause" type="button" hidden>Arrêter les animations</button>
 </div></section>
 </main>
 <footer class="pied"><div class="large">
-<div><p>Clervio range vos achats, suit leurs garanties et prépare vos réclamations. Les guides sont une information générale, pas un conseil juridique.</p></div>
+<div><p>Clervio range vos factures, suit vos garanties et prépare vos réclamations. Les guides sont une information générale, pas un conseil juridique.</p></div>
 <ul><li><a href="/guides/garantie-legale">Appareil en panne</a></li><li><a href="/guides/retractation">Renvoyer un achat en ligne</a></li><li><a href="/guides/colis-en-retard">Colis en retard ou jamais reçu</a></li><li><a href="/guides/resilier-abonnement">Résilier un abonnement sans payer un an de plus</a></li><li><a href="/guides/conserver-factures">Combien de temps garder ses factures</a></li><li><a href="/guides">Tous les guides</a></li></ul>
 <ul><li><a href="/decouvrir">Découvrir Clervio</a></li><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/terms.html">Conditions et éditeur</a></li><li><a href="mailto:contact@clervio.app">contact@clervio.app</a></li></ul>
 </div><p class="signature" aria-hidden="true">CLERVIO</p></footer>

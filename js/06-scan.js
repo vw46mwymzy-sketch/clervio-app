@@ -265,18 +265,18 @@ function renderScan(phase, payload){
         <span class="ba ba-g">Analyse terminée${confidence}</span>
       </div>
       <h2 class="sr" style="font-size:1.8rem;font-weight:300;color:var(--cr);margin-bottom:24px;">Vérifiez les informations</h2>
-      <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Marque</label><input id="scan-brand" class="inp" value="${escapeHTML(result.brand)}"></div>
-      <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Produit</label><input id="scan-name" class="inp" value="${escapeHTML(result.name)}"></div>
+      <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Marchand ou émetteur</label><input id="scan-brand" class="inp" value="${escapeHTML(result.brand)}"></div>
+      <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Objet de la facture</label><input id="scan-name" class="inp" value="${escapeHTML(result.name)}"></div>
       <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Montant (€)</label><input id="scan-amount" class="inp" type="number" min="0" step="0.01" value="${result.amount || ''}"></div>
       <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Date</label><input id="scan-date" class="inp" type="date" value="${escapeHTML(result.orderDate)}"></div>
-      <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">N° commande</label><input id="scan-number" class="inp" value="${escapeHTML(result.orderNumber)}"></div>
+      <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">N° de facture ou de commande</label><input id="scan-number" class="inp" value="${escapeHTML(result.orderNumber)}"></div>
       <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Statut</label><select id="scan-status-value" class="inp">${statuses.map(status=>`<option ${status===result.status?'selected':''}>${status}</option>`).join('')}</select></div>
       <div style="margin-bottom:22px;"><label class="sl" style="display:block;margin-bottom:7px;">Garantie</label><select id="scan-warranty" class="inp"><option value="0">Non détectée</option>${[6,12,24,36,60].map(months=>`<option value="${months}" ${months===result.warrantyMonths?'selected':''}>${months} mois</option>`).join('')}</select></div>
       <p class="sl" style="margin-bottom:10px;">Où le ranger ?</p>
       <button class="bg fw lg" id="scan-confirm-order-btn" onclick="confirmScannedOrder()">Suivre comme un achat</button>
       <p style="font-size:11.5px;color:var(--d2);line-height:1.5;margin:7px 0 14px;">Pour une commande en cours : livraison, garantie, retour.</p>
       <button id="scan-confirm-doc-btn" onclick="confirmScannedDocument()" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:none;border:1px solid rgba(201,168,76,.28);border-radius:100px;padding:15px;color:var(--cr);font-size:14px;cursor:pointer;font-family:inherit;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Ranger dans le coffre</button>
-      <p style="font-size:11.5px;color:var(--d2);line-height:1.5;margin:7px 0 0;">Pour une facture déjà réglée, un contrat, un justificatif à conserver.</p>
+      <p style="font-size:11.5px;color:var(--d2);line-height:1.5;margin:7px 0 0;">Électricité, téléphone, garage, travaux, contrat : tout ce qui est à conserver.</p>
       <button class="bt" onclick="annulerScan()" style="margin-top:16px;">Annuler</button>
     </div>`
     return

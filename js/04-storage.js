@@ -136,6 +136,12 @@ let WARR = []   // Garanties
 let CONTR = []  // Contrats & baux
 let DOCS  = []  // Documents récents
 
+/* « Électricité, 12 nov. 2026, 87,30 € » : de quoi reconnaître une facture sans l'ouvrir */
+function detailDocument(d){
+  const montant = d.montant ? d.montant.toLocaleString('fr-FR',{style:'currency',currency:'EUR'}) : ''
+  return [d.brand !== '—' && d.brand !== d.name ? d.brand : '', d.quand, montant].filter(Boolean).join(', ') || d.sub || 'document'
+}
+
 // ── Charger les données vault depuis Supabase après auth
 async function loadVaultData(){
   if(!currentUser || !supa) return
@@ -151,7 +157,7 @@ async function loadVaultData(){
     const [subsResult, warrResult, docsResult, foldersResult] = await Promise.all([
       supa.from('subscriptions').select('*').eq('user_id', currentUser.id).eq('status', 'active').order('created_at', { ascending: false }),
       supa.from('vault_documents').select('*').eq('user_id', currentUser.id).not('warranty_ends_at', 'is', null).gt('warranty_ends_at', new Date().toISOString().split('T')[0]).order('warranty_ends_at', { ascending: true }).limit(20),
-      supa.from('vault_documents').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(10),
+      supa.from('vault_documents').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(500),
       supa.from('vault_folders').select('*').eq('user_id', currentUser.id).order('position', { ascending: true, nullsFirst: false })
     ])
 
@@ -178,6 +184,8 @@ async function loadVaultData(){
     DOCS = (docsResult.data || []).map(d => ({
       id:d.id, brand:d.brand || '—', name:d.name || 'Document', sub:d.type || 'document',
       date:d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '—',
+      quand:(d.doc_date || d.created_at) ? new Date(d.doc_date || d.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}) : '',
+      montant:Number(d.amount) || 0,
       chemin:d.file_path || null, poids:d.file_size || 0
     }))
 
@@ -243,7 +251,7 @@ function renderVault(filter){
         <div class="vic">${logo(d.brand)}</div>
         <div style="flex:1;min-width:0;">
           <div style="font-size:13px;color:var(--cr);font-weight:400;margin-bottom:2px;white-space:nowrap;overflow:visible;text-overflow:ellipsis;">${escapeHTML(d.name)}</div>
-          <div style="font-size:11px;color:var(--d2);">${escapeHTML(d.sub)}${d.chemin?'':' · sans pièce jointe'}</div>
+          <div style="font-size:11px;color:var(--d2);">${escapeHTML(detailDocument(d))}${d.chemin?'':', sans pièce jointe'}</div>
         </div>
         ${d.chemin?`<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>`:``}<button onclick="event.stopPropagation();supprimerDocument('${escapeHTML(d.id)}')" aria-label="Supprimer" style="background:none;border:none;padding:7px;margin-left:4px;color:rgba(237,224,200,.20);cursor:pointer;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
       </div>`).join('')

@@ -51,7 +51,7 @@ ${donnees ? `<script type="application/ld+json">${JSON.stringify(donnees)}</scri
 ${fr(corps)}
 </main>
 <footer class="pied"><div class="large">
-<div><p>Clervio range vos achats, suit leurs garanties et prépare vos réclamations. Les guides sont une information générale, pas un conseil juridique.</p></div>
+<div><p>Clervio range vos factures, suit vos garanties et prépare vos réclamations. Les guides sont une information générale, pas un conseil juridique.</p></div>
 <ul>${GUIDES.slice(0, 5).map((g) => `<li><a href="/guides/${g.slug}">${fr(g.titre.split(' : ')[0])}</a></li>`).join('')}<li><a href="/guides">Tous les guides</a></li></ul>
 <ul><li><a href="/decouvrir">Découvrir Clervio</a></li><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/terms.html">Conditions et éditeur</a></li><li><a href="mailto:contact@clervio.app">contact@clervio.app</a></li></ul>
 </div><p class="signature" aria-hidden="true">CLERVIO</p></footer>
@@ -71,8 +71,8 @@ const ecran = (n, alt) => `<img src="/site/images/ecran-${n}.webp" width="780" h
 
 ecrire('decouvrir/index.html', page({
   chemin: '/decouvrir',
-  titre: 'Clervio : garanties, retours et factures, sans rien oublier',
-  description: 'Calculez en un geste jusqu’à quand vous pouvez renvoyer un achat ou faire jouer la garantie. Clervio garde vos factures et prépare vos réclamations.',
+  titre: 'Clervio : toutes vos factures, garanties et abonnements',
+  description: 'Achats, énergie, téléphone, garage, travaux : Clervio range toutes vos factures, surveille les dates et prépare vos réclamations. Gratuit pour commencer.',
   donnees: {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Clervio', url: URL_SITE,
     applicationCategory: 'FinanceApplication', operatingSystem: 'Web', inLanguage: 'fr',
@@ -80,14 +80,15 @@ ecrire('decouvrir/index.html', page({
   },
   script: '<script type="module" src="/site/mouvement.js"></script>\n<script type="module" src="/site/calcul.js"></script>\n',
   corps: `<div class="nuit">
-<div class="toile" aria-hidden="true"><picture><source media="(min-width:56rem)" srcset="/site/images/ticket-large.webp"><img src="/site/images/ticket.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
+<div class="toile" aria-hidden="true"><picture><source media="(min-width:56rem)" srcset="/site/images/factures-large.webp"><img src="/site/images/factures.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
 <section class="ouverture"><div class="large">
-<h1><span class="un">Le ticket s’efface.</span> <span class="deux">Vos droits restent.</span></h1>
-<p class="intro">Clervio lit vos tickets, compte les jours et écrit la lettre quand il faut agir.</p>
+<h1><span class="un">Les factures s’oublient.</span> <span class="deux">Vos droits restent.</span></h1>
+<p class="intro">Achats, électricité, téléphone, garage, travaux : Clervio range toutes vos factures, surveille les dates et écrit la lettre quand il faut agir.</p>
 <div class="appel"><a class="bouton" href="#calcul">Calculer mes délais</a><a href="/">Ouvrir l’appli</a></div>
 </div></section>
 <section class="calcul" id="calcul"><div class="large"><div class="panneau">
 <h2>Vos délais, au jour près</h2>
+<p class="avant">Une facture d’achat vous donne des droits pendant des années. Voici jusqu’à quand.</p>
 <form id="achat">
 <div class="champ"><label for="recu">Reçu ou acheté le</label><input type="date" id="recu" name="recu" required aria-describedby="erreur"></div>
 <div class="glisser"><label class="cache" for="age">Faire glisser la date d’achat</label><input type="range" id="age" min="0" max="1095" value="1095"><p><span>Il y a 3 ans</span><span>Aujourd’hui</span></p></div>
@@ -110,16 +111,29 @@ ${echeance('l-facture', 'Garder la facture', 60)}
 </div>
 
 <section class="scene"><div class="plateau">
-<div class="geants" aria-hidden="true"><b>189,90 €</b><b>10 mois</b><b>1 lettre</b></div>
+<div class="geants" aria-hidden="true"><b>189,90 €</b><b>1 coffre</b><b>10 mois</b><b>1 lettre</b></div>
 <div class="large">
-<h2>Un ticket, et Clervio s’occupe du reste</h2>
-<div class="telephone"><div class="corps">${'<i></i>'.repeat(9)}<div class="ecran">${ecran('scan', 'Écran de Clervio : les informations lues sur le ticket, prêtes à vérifier')}${ecran('vault', 'Écran de Clervio : la liste des garanties avec le temps restant')}${ecran('lettre', 'Écran de Clervio : une réclamation rédigée, à relire puis envoyer')}<span class="reflet"></span></div></div></div>
+<h2>Une facture, et Clervio s’occupe du reste</h2>
+<div class="telephone"><div class="corps">${'<i></i>'.repeat(9)}<div class="ecran">${ecran('scan', 'Écran de Clervio : les informations lues sur la facture, prêtes à vérifier')}${ecran('coffre', 'Écran de Clervio : le coffre, avec des factures d’électricité, de téléphone, de garage et de travaux')}${ecran('vault', 'Écran de Clervio : la liste des garanties avec le temps restant')}${ecran('lettre', 'Écran de Clervio : une réclamation rédigée, à relire puis envoyer')}<span class="reflet"></span></div></div></div>
 <ol class="etapes">
-<li class="actif"><h3>Vous le photographiez</h3><p>Ou vous collez l’e-mail de commande. Le marchand, le prix et les dates sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
+<li class="actif"><h3>Vous ajoutez la facture</h3><p>Une photo, un PDF ou un e-mail collé. L’émetteur, le montant et la date sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
+<li><h3>Elle rejoint votre coffre</h3><p>Énergie, téléphone, garage, travaux ou achat : tout se retrouve au même endroit, avec vos contrats et vos justificatifs.</p></li>
 <li><h3>Il compte les jours</h3><p>Fin du retour, fin de garantie, prochain prélèvement : l’appli met en avant ce qui arrive à échéance.</p></li>
 <li><h3>Il prépare la lettre</h3><p>L’appareil lâche au bout de 14 mois ? La garantie court encore. La demande est rédigée ; vous la relisez et vous l’envoyez vous-même.</p></li>
 </ol>
 </div></div></section>
+
+<section class="bloc"><div class="large">
+<div class="tete"><h2>Toutes vos factures, un seul endroit</h2><p>Et pour chacune, le temps pendant lequel la garder. <a href="/guides/conserver-factures">Le tableau complet et ses sources</a></p></div>
+<dl class="genres">${[
+    ['Achats', 'Appareils, meubles, high-tech : retour et garantie à surveiller.', '5 ans'],
+    ['Énergie et eau', 'Électricité, gaz, eau.', '5 ans'],
+    ['Téléphone, internet', 'Forfait, box, prélèvements à suivre.', '5 ans'],
+    ['Travaux', 'Plomberie, peinture, toiture, chaudière.', '5 à 10 ans'],
+    ['Véhicule', 'Garage, entretien, réparations.', '2 ans après la revente'],
+    ['Assurance', 'Contrat et échéances.', '2 ans après la fin'],
+  ].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="detail">${b}</dd><dd class="duree">${c}</dd></div>`).join('')}</dl>
+</div></section>
 
 <section class="bloc"><div class="large">
 <div class="tete"><h2>Vos droits, sans jargon</h2><p>Des guides courts, avec leurs sources et une lettre à copier.</p></div>
@@ -131,7 +145,7 @@ ${listeGuides(GUIDES.slice(0, 5))}
 <div><p class="zero">0 €</p></div>
 <div><h2>Gratuit pour commencer</h2>
 <p>Sans carte bancaire et sans limite de durée. Un abonnement à 4,99 € par mois est prévu pour ceux qui en gardent beaucoup plus ; il n’est pas encore en vente.</p>
-<dl class="compris"><div><dt>Achats suivis</dt><dd>10</dd></div><div><dt>Documents conservés</dt><dd>5</dd></div><div><dt>Photos lues par mois</dt><dd>5</dd></div><div><dt>E-mails collés par mois</dt><dd>20</dd></div><div><dt>Questions à l’assistant par mois</dt><dd>5</dd></div></dl></div>
+<dl class="compris"><div><dt>Achats suivis</dt><dd>10</dd></div><div><dt>Documents conservés</dt><dd>5</dd></div><div><dt>Factures lues par mois</dt><dd>5</dd></div><div><dt>E-mails collés par mois</dt><dd>20</dd></div><div><dt>Questions à l’assistant par mois</dt><dd>5</dd></div></dl></div>
 </div></section>
 
 <section class="bloc questions"><div class="large">
@@ -144,7 +158,7 @@ ${listeGuides(GUIDES.slice(0, 5))}
 </div></div></section>
 
 <section class="fin"><div class="large">
-<h2>Commencez par le prochain ticket</h2>
+<h2>Commencez par la prochaine facture</h2>
 <div class="appel"><a class="bouton" href="/">Ouvrir Clervio</a><a href="/?demo=1">Voir une démonstration sans compte</a></div>
 <button class="pause" type="button" hidden>Arrêter les animations</button>
 </div></section>`,
