@@ -133,7 +133,7 @@ async function confirmScannedDocument(){
   const ligne = {
     user_id: currentUser.id,
     name: name || brand || 'Document',
-    type: 'facture',
+    type: 'invoice',
     brand: brand || null,
     amount: amount || null,
     currency: 'EUR',
@@ -150,7 +150,7 @@ async function confirmScannedDocument(){
   if(btnD){ if(btnD.disabled) return; btnD.disabled = true }
   try{
     const { error } = await supa.from('vault_documents').insert(ligne)
-    if(error){ mesurer('ajout_refuse', { type:'document' }); toast('❌ ' + (error.message || 'Erreur')); if(btnD) btnD.disabled = false; return }
+    if(error){ mesurer('ajout_refuse', { type:'document' }); echecEnregistrement(error); if(btnD) btnD.disabled = false; return }
 
     mesurer('facture_ajoutee', { type:'document', source:'lecture' })
     lastScanResult = null

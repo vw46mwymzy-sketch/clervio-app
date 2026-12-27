@@ -440,7 +440,7 @@ async function submitSub(){
 
   const newSub = {
     id:'s_'+Date.now(), type:selectedSubType, name, sub:sub||name, amt, freq,
-    next:next ? formatDateFR(next) : '—', st:'active',
+    next:next ? formatDateFR(next) : '—', nextAt:next || null, renewAt:renew || null, st:'active',
     res:selectedSubType === 'subs', renew:renew ? formatDateFR(renew) : null, manual:true
   }
 
