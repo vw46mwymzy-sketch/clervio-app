@@ -1,0 +1,6 @@
+supabase/
+tests/
+_test/
+docs/
+app.js
+diag.html

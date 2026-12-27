@@ -36,7 +36,7 @@ async function renderOrds(f){
     return true
   })
   if(filt.length === 0){
-    el.innerHTML=`<div class="empty-state"><div class="es-icon">📦</div><h3>Aucune commande</h3><p>${f==='all' ? 'Ajoutez votre première commande ou connectez votre email pour la détection automatique.' : 'Aucune commande dans cette catégorie.'}</p><button class="bgh" onclick="toggleFabMenu('orders')" style="font-size:13px;">+ Ajouter une commande</button></div>`
+    el.innerHTML=`<div class="empty-state"><div class="es-icon">📦</div><h3>Aucune commande</h3><p>${f==='all' ? 'Photographiez une facture ou ajoutez votre premier achat à la main.' : 'Aucune commande dans cette catégorie.'}</p><button class="bgh" onclick="toggleFabMenu('orders')" style="font-size:13px;">+ Ajouter une commande</button></div>`
     return
   }
   el.innerHTML=filt.map((o,i)=>{
@@ -212,8 +212,8 @@ function renderVault(filter){
     el.innerHTML=`<div class="empty-state" style="padding-top:32px;">
       <div class="es-icon">🔐</div>
       <h3>Coffre vide</h3>
-      <p>Connectez votre email pour détecter automatiquement vos commandes et abonnements, ou ajoutez-les manuellement.</p>
-      <button class="bgh" onclick="go('p-email-sources')" style="font-size:13px;margin-bottom:10px;">Connecter un email</button>
+      <p>Photographiez une facture ou ajoutez un abonnement : Clervio surveille ensuite les échéances.</p>
+      <button class="bgh" onclick="go('p-scan')" style="font-size:13px;margin-bottom:10px;">Scanner une facture</button>
       <br/>
       <button class="bgh" onclick="go('p-add-sub')" style="font-size:13px;background:none;border:1px solid rgba(255,255,255,.1);color:var(--d1);">Ajouter manuellement</button>
     </div>`
