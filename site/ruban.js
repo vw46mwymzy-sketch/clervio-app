@@ -123,7 +123,7 @@ const doux = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))
 
 export function creer(toile, options = {}) {
   const gl = toile.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!options.capture });
-  if (!gl || !gl.getExtension('EXT_color_buffer_float') || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 1 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < TY) return null;
+  if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')) || /* Safari : souvent la seconde */ gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 1 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < TY) return null;
   gl.getExtension('OES_texture_float_linear');
   const prog = (v, f) => {
     const p = gl.createProgram();
@@ -164,7 +164,7 @@ export function creer(toile, options = {}) {
   const cible = (w, h) => { const t = tex(gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; };
   function dimensionner(w, h) {
     w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h));
-    if (w === W && h === H) return;
+    if (w === W && h === H) return true;
     W = toile.width = w; H = toile.height = h;
     if (cibles) { cibles.tout.forEach((c) => { gl.deleteTexture(c.t); gl.deleteFramebuffer(c.f); }); gl.deleteFramebuffer(cibles.ms); cibles.rb.forEach((r) => gl.deleteRenderbuffer(r)); }
     const ms = gl.createFramebuffer(), rc = gl.createRenderbuffer(), rd = gl.createRenderbuffer();
@@ -172,8 +172,10 @@ export function creer(toile, options = {}) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, ms);
     gl.bindRenderbuffer(gl.RENDERBUFFER, rc); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, gl.RGBA16F, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rc);
     gl.bindRenderbuffer(gl.RENDERBUFFER, rd); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, gl.DEPTH_COMPONENT24, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rd);
+    const sain = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
     const net = cible(W, H), bl = [4, 8, 20].map((k) => [0, 1].map(() => cible(Math.max(2, W / k | 0), Math.max(2, H / k | 0))));
     cibles = { ms, rb: [rc, rd], net, bl, tout: [net, ...bl.flat()] };
+    return sain;
   }
 
   /* Ligne médiane : l'angle varie le long du ruban, on l'intègre pour obtenir la courbe. */

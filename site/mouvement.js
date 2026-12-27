@@ -28,9 +28,9 @@ let ruban = null, visible = true, boucle = 0, avant = 0, temps = 0, eclat = 0;
 let suivi = 0, vise = [0, 0], oeil = [0, 0], echelle = 1, images = 0, cumul = 0;
 
 function mesurer() {
-  if (!ruban) return;
+  if (!ruban) return false;
   const d = Math.min(devicePixelRatio || 1, large.matches ? 1.75 : 2) * echelle;
-  ruban.dimensionner(toile.clientWidth * d, toile.clientHeight * d);
+  return ruban.dimensionner(toile.clientWidth * d, toile.clientHeight * d);
 }
 /* 0 pendant l'ouverture, 1 quand le calculateur est en place */
 const progres = () => doux(1 - (calcul.getBoundingClientRect().top - innerHeight * .1) / (innerHeight * .9));
@@ -69,7 +69,8 @@ async function allumer() {
   ruban = creer(toile);
   if (!ruban) return;
   ruban.droits([['Changer d’avis', '14 jours'], ['Garantie légale', '2 ans'], ['Garder la facture', '5 ans']]);
-  mesurer(); suivi = progres(); dessiner();
+  if (!mesurer()) { ruban = null; return; } // image fixe
+  suivi = progres(); dessiner();
   racine.classList.add('vivant');
   toile.addEventListener('webglcontextlost', (e) => { e.preventDefault(); ruban = null; racine.classList.remove('vivant'); });
   avant = performance.now(); tourner();
