@@ -135,7 +135,8 @@ async function saveOrderToSupabase(order){
     invoice_mime:    order.invoiceMime || null,
     source:          order.manual ? 'manual' : 'scan'
   })
-  if(error){ toast('❌ ' + (error.message || 'Erreur sauvegarde')); console.error(error); return false }
+  if(error){ mesurer('ajout_refuse', { type:'achat' }); toast('❌ ' + (error.message || 'Erreur sauvegarde')); console.error(error); return false }
+  mesurer('facture_ajoutee', { type:'achat', source: order.manual ? 'main' : 'lecture' })
   toast('✓ Commande sauvegardée dans le cloud')
   return true
 }
@@ -185,6 +186,7 @@ async function saveSubToSupabase(sub){
     frequency:freqMap[sub.freq] || 'monthly', status:'active', source:'manual'
   })
   if(error){ toast('❌ Erreur sauvegarde'); console.error(error); return false }
+  mesurer('facture_ajoutee', { type:'abonnement', source:'main' })
   toast('✓ Abonnement sauvegardé dans le cloud')
   return true
 }

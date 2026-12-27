@@ -55,7 +55,8 @@ ${fr(corps)}
 <ul>${GUIDES.slice(0, 5).map((g) => `<li><a href="/guides/${g.slug}">${fr(g.titre.split(' : ')[0])}</a></li>`).join('')}<li><a href="/guides">Tous les guides</a></li></ul>
 <ul><li><a href="/decouvrir">Découvrir Clervio</a></li><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/terms.html">Conditions et éditeur</a></li><li><a href="mailto:contact@clervio.app">contact@clervio.app</a></li></ul>
 </div><p class="signature" aria-hidden="true">CLERVIO</p></footer>
-${script}</body>
+${script}<script src="/site/mesure.js" defer></script>
+</body>
 </html>
 `;
 }

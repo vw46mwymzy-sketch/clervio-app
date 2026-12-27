@@ -58,9 +58,10 @@ a{color:#EDD870}
 <li><strong>Supabase</strong> — hébergement de la base de données, région Europe (Stockholm).</li>
 <li><strong>Vercel</strong> — diffusion de l'application, réseau mondial avec chiffrement TLS.</li>
 <li><strong>Brevo</strong> — envoi des e-mails du service et réception de ceux que vous transférez, société française.</li>
+<li><strong>PostHog</strong> — mesure d'audience sans cookie, sans donnée de votre compte ni de vos factures, serveurs en Allemagne (Francfort).</li>
 <li><strong>Anthropic</strong> — lecture par IA de vos factures, de vos e-mails d'achat et de vos questions au concierge (États-Unis). La durée de conservation chez ce prestataire dépend de ses conditions d'utilisation professionnelles.</li>
 </ul>
-<p>Tous les sous-traitants sont liés par un accord conforme à l'article 28 du RGPD.</p>
+<p>Les sous-traitants qui traitent votre compte, vos factures et vos e-mails sont liés par un accord conforme à l'article 28 du RGPD.</p>
 
 <h2>7. Durée de conservation</h2>
 <ul>
@@ -86,10 +87,19 @@ a{color:#EDD870}
 <li>Journalisation des accès aux données sensibles.</li>
 </ul>
 
-<h2>10. Cookies</h2>
-<p>CLERVIO n'utilise aucun cookie publicitaire ni traceur tiers. Seul un stockage local technique est employé pour maintenir votre session ouverte et conserver vos préférences d'affichage.</p>
+<h2>10. Cookies et mesure d'audience</h2>
+<p>CLERVIO n'utilise aucun cookie publicitaire ni cookie de suivi. Un stockage local technique maintient votre session ouverte et conserve vos préférences d'affichage.</p>
+<p>Pour savoir combien de personnes visitent Clervio et à quelle étape elles s'arrêtent, nous comptons les visites et quelques actions (ouverture de l'appli, création d'un compte, facture ajoutée ou refusée, lettre ouverte) avec PostHog, sur des serveurs situés à Francfort. Cette mesure repose sur notre intérêt légitime à améliorer le service :</p>
+<ul>
+<li>aucun cookie n'est déposé et rien n'est écrit sur votre appareil, sauf si vous choisissez de ne pas être compté ;</li>
+<li>votre nom, votre adresse e-mail, vos factures, leurs montants et leurs marchands ne sont jamais transmis à cet outil ;</li>
+<li>votre adresse IP et le type de votre navigateur servent à calculer une empreinte qui change chaque jour, puis l'adresse IP n'est pas conservée ;</li>
+<li>les mesures sont conservées un an.</li>
+</ul>
+<p><button type="button" data-mesure style="display:block;min-height:48px;margin:18px 0 10px;padding:12px 22px;border:0;border-radius:99px;background:linear-gradient(#FFFAEF,#E9DDC4);color:#15110A;font:500 16px DM Sans,sans-serif;cursor:pointer">Ne pas me compter</button> <span data-mesure-etat></span></p>
 
 <h2>11. Transferts hors Union européenne</h2>
 <p>Les données sont hébergées dans l'Union européenne. Les documents et e-mails à lire, ainsi que les questions au concierge, sont traités par des serveurs situés aux États-Unis. Ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne.</p>
 
-</div></body></html>
+</div><script src="/site/mesure.js" defer></script>
+</body></html>

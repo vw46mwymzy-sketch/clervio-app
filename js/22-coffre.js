@@ -84,11 +84,13 @@
       if (ins && ins.error){
         /* La fiche a échoué : on ne laisse pas le fichier orphelin */
         try{ await supa.storage.from(BUCKET).remove([chemin]); }catch(x){}
+        window.mesurer('ajout_refuse', { type:'document' });
         journal('err', 'fiche : ' + ins.error.message);
         dire("L'enregistrement a échoué.");
         return null;
       }
 
+      window.mesurer('facture_ajoutee', { type:'document', source:'fichier' });
       journal('log', 'document déposé (' + Math.round(fichier.size/1024) + ' Ko)');
       dire('Document ajouté à votre coffre.');
       return { id: ins && ins.data ? ins.data.id : null, chemin: chemin };

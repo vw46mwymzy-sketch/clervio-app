@@ -150,8 +150,9 @@ async function confirmScannedDocument(){
   if(btnD){ if(btnD.disabled) return; btnD.disabled = true }
   try{
     const { error } = await supa.from('vault_documents').insert(ligne)
-    if(error){ toast('❌ ' + (error.message || 'Erreur')); if(btnD) btnD.disabled = false; return }
+    if(error){ mesurer('ajout_refuse', { type:'document' }); toast('❌ ' + (error.message || 'Erreur')); if(btnD) btnD.disabled = false; return }
 
+    mesurer('facture_ajoutee', { type:'document', source:'lecture' })
     lastScanResult = null
     if(typeof courrielTermine === 'function') courrielTermine(true)
     if(typeof rechargerDonnees === 'function'){ try{ await rechargerDonnees() }catch(e){} }
@@ -211,6 +212,11 @@ async function annulerScan(){
 
 function renderScan(phase, payload){
   const c=document.getElementById('sc-c');if(!c)return
+  if(!(typeof isLocalDemo === 'function' && isLocalDemo())){
+    if(phase==='loading') mesurer('lecture_lancee', { support: payload?.type==='texte' ? 'texte' : payload?.type==='application/pdf' ? 'pdf' : 'image' })
+    if(phase==='result') mesurer('lecture_reussie')
+    if(phase==='error') mesurer('lecture_echouee', { limite: /limite|utilisées|quota/i.test(payload?.message || '') })
+  }
   if(phase==='choice'){
     c.innerHTML=`<div style="padding:92px 24px 40px;position:relative;">
       <div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(200,168,74,.06) 0%,transparent 70%);border-radius:50%;pointer-events:none;"></div>

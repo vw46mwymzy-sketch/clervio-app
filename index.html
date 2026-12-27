@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://jwvhqtrofwmozhiajwip.supabase.co wss://jwvhqtrofwmozhiajwip.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://jwvhqtrofwmozhiajwip.supabase.co wss://jwvhqtrofwmozhiajwip.supabase.co https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1008,6 +1008,8 @@ function initSupabase(){
             if(isLocalDemo() && event !== 'PASSWORD_RECOVERY') return
             if(event === 'SIGNED_IN' && session?.user){
               currentUser = session.user
+              const neuf = Date.now() - new Date(session.user.created_at || 0) < 300000
+              if(neuf && !window._compteCompte){ window._compteCompte = true; mesurer('compte_cree', { moyen: session.user.app_metadata?.provider === 'google' ? 'google' : 'email' }) }
               await loadProfile()
               await setAuthenticated()
             } else if(event === 'SIGNED_OUT'){
@@ -1095,6 +1097,12 @@ function initSupabase(){
     async function setAuthenticated(){
       await waitForAppReady()
       sessionState = 'authenticated'
+      if(!window._ouverture && currentUser){
+        /* âge du compte par tranche, pour savoir si les gens reviennent, sans dire qui */
+        window._ouverture = true
+        const age = Math.floor((Date.now() - new Date(currentUser.created_at || Date.now())) / 86400000)
+        mesurer('appli_ouverte', { anciennete: age < 1 ? 'jour-0' : age < 7 ? 'jours-1-6' : age < 30 ? 'jours-7-29' : 'jours-30-plus' })
+      }
       clearTimeout(sessionTimeout)
       const ls = document.getElementById('loading-screen')
       const _elapsed = Date.now()-(window._appStartTime||0); const _wait=Math.max(0,3000-_elapsed); setTimeout(()=>{if(ls){ls.classList.add('hidden');setTimeout(()=>ls.remove(),400)}},_wait)
@@ -1244,6 +1252,7 @@ async function loadProfile(tentative){
 
     async function signInWithGoogle() {
       if(!supa){ toast('Connexion en cours de chargement, réessayez dans 2 secondes'); return }
+      mesurer('connexion_commencee', { moyen:'google' })
       await supa.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -1262,6 +1271,7 @@ async function loadProfile(tentative){
 
     async function signUpWithEmail(email, password) {
       if(!supa){ toast('Connexion en cours de chargement, réessayez dans 2 secondes'); return false }
+      mesurer('connexion_commencee', { moyen:'email' })
       const { data, error } = await supa.auth.signUp({ email, password })
       if (error) { toast('❌ ' + error.message); return false }
       // Si email confirmé directement (confirmation désactivée)
@@ -2249,6 +2259,7 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
           <div style="margin-bottom:6px;">Vercel — hébergement de l'application (États-Unis).</div>
           <div style="margin-bottom:6px;">Anthropic — lecture par IA des factures, des e-mails d'achat et des questions au concierge (États-Unis).</div>
           <div style="margin-bottom:6px;">Brevo — envoi des e-mails du service et réception de ceux que vous transférez (UE, France).</div>
+          <div style="margin-bottom:6px;">PostHog — mesure d'audience sans cookie, sans donnée de votre compte ni de vos factures (UE, Francfort).</div>
           <div>Prestataire de paiement — facturation et abonnements.</div>
         </div>
         <p style="font-size:12px;color:var(--d2);line-height:1.7;margin-top:12px;">Les transferts hors Union européenne sont encadrés par les clauses contractuelles types de la Commission européenne.</p>
@@ -2411,6 +2422,8 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
         <p class="sl" style="margin-bottom:12px;">Cookies & stockage local</p>
         <div style="font-size:13px;color:var(--d1);line-height:1.75;">
           <p>CLERVIO n'utilise pas de cookies de traçage. L'application utilise le stockage local de votre appareil (localStorage) uniquement pour de simples préférences d'affichage, comme le fait d'avoir déjà vu certains écrans d'accueil. Vos données personnelles (commandes, garanties, abonnements, session de connexion) sont stockées de façon sécurisée sur nos serveurs Supabase (Stockholm, UE) avec chiffrement au repos. Aucune donnée n'est transmise à des régies publicitaires.</p>
+          <p style="margin-top:12px;">Nous comptons les visites et quelques actions (compte créé, facture ajoutée ou refusée, lettre ouverte) avec PostHog, sans cookie. Votre nom, votre e-mail, vos factures et leurs montants ne lui sont jamais transmis. L'empreinte utilisée change chaque jour, l'adresse IP n'est pas conservée et les mesures sont effacées au bout d'un an.</p>
+          <p style="margin-top:12px;"><span data-mesure-etat></span><button type="button" class="bgh fw" style="margin-top:12px;" data-mesure>Ne pas me compter</button></p>
         </div>
       </div>
 
@@ -2845,6 +2858,8 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 </div>
 </div><!-- /app -->
 
+<script>window.mesurer = function(){}</script><!-- sans effet si la mesure ne se charge pas -->
+<script src="site/mesure.js"></script>
 <script src="js/00-diagnostic.js"></script>
 <script src="js/01-nav.js"></script>
 <script src="js/02-auth.js"></script>

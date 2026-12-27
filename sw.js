@@ -5,7 +5,7 @@
    reste passe par le réseau, donc jamais de version périmée.
    ════════════════════════════════════════════════════════ */
 
-const VERSION = '2026-12-27c';
+const VERSION = '2026-12-27d';
 const PARTAGE = 'clervio-partage';
 
 function notificationTarget(value) {
