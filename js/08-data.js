@@ -107,6 +107,13 @@ async function fetchOrders(){
   }))
 }
 
+// ── Un échec se dit en français : le détail technique va au journal, pas à l'écran
+function echecEnregistrement(error){
+  console.error(error)
+  try{ window.CLERVIO_DIAG?.err('enregistrement', String(error?.code || '') + ' ' + String(error?.message || error)) }catch(e){}
+  toast(navigator.onLine === false ? 'Pas de connexion. Réessayez une fois en ligne.' : 'L’enregistrement a échoué. Réessayez dans un instant.')
+}
+
 // ── Sauvegarder commande dans Supabase
 async function saveOrderToSupabase(order){
   if(typeof isLocalDemo === 'function' && isLocalDemo()){
@@ -135,9 +142,9 @@ async function saveOrderToSupabase(order){
     invoice_mime:    order.invoiceMime || null,
     source:          order.manual ? 'manual' : 'scan'
   })
-  if(error){ mesurer('ajout_refuse', { type:'achat' }); toast('❌ ' + (error.message || 'Erreur sauvegarde')); console.error(error); return false }
+  if(error){ mesurer('ajout_refuse', { type:'achat' }); echecEnregistrement(error); return false }
   mesurer('facture_ajoutee', { type:'achat', source: order.manual ? 'main' : 'lecture' })
-  toast('✓ Commande sauvegardée dans le cloud')
+  toast('Achat enregistré')
   return true
 }
 
@@ -180,14 +187,17 @@ async function saveSubToSupabase(sub){
     return true
   }
   const freqMap = {'mois':'monthly','an':'yearly','trim.':'quarterly'}
+  /* les catégories de l'écran, dans les mots de la base */
+  const typeMap = {subs:'subscription',contracts:'contract',energy:'energy',insurance:'insurance'}
   const { error } = await supa.from('subscriptions').insert({
     user_id:currentUser.id, name:sub.name, description:sub.sub,
-    type:sub.type || 'subscription', amount:sub.amt,
+    type:typeMap[sub.type] || 'subscription', amount:sub.amt,
+    next_billing_at:sub.nextAt || null, renewal_date:sub.renewAt || null, cancellable:sub.res !== false,
     frequency:freqMap[sub.freq] || 'monthly', status:'active', source:'manual'
   })
-  if(error){ toast('❌ Erreur sauvegarde'); console.error(error); return false }
+  if(error){ mesurer('ajout_refuse', { type:'abonnement' }); echecEnregistrement(error); return false }
   mesurer('facture_ajoutee', { type:'abonnement', source:'main' })
-  toast('✓ Abonnement sauvegardé dans le cloud')
+  toast('Abonnement enregistré')
   return true
 }
 

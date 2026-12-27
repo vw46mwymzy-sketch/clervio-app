@@ -164,6 +164,27 @@ function detailDocument(d){
   return [d.brand !== '—' && d.brand !== d.name ? d.brand : '', d.quand, montant].filter(Boolean).join(', ') || d.sub || 'document'
 }
 
+/* La date saisie une fois se répète : on affiche le prochain prélèvement, pas le premier */
+function prochainPrelevement(iso, frequence, aujourdhui){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '')
+  if(!m) return null
+  const jour = aujourdhui || new Date().toLocaleDateString('sv-SE')
+  const pas = { weekly:0, monthly:1, quarterly:3, yearly:12 }[frequence]
+  if(pas === undefined) return iso
+  for(let i = 0; i < 1200; i++){
+    let d
+    if(pas === 0) d = new Date(Date.UTC(+m[1], m[2]-1, +m[3] + 7*i))
+    else{
+      const mois = m[2]-1 + pas*i, fin = new Date(Date.UTC(+m[1], mois+1, 0)).getUTCDate()
+      d = new Date(Date.UTC(+m[1], mois, Math.min(+m[3], fin)))
+    }
+    const t = d.toISOString().slice(0,10)
+    if(t >= jour) return t
+  }
+  return iso
+}
+const TYPES_DOCUMENT = { invoice:'facture', receipt:'reçu', warranty:'garantie', contract:'contrat', other:'document' }
+
 // ── Charger les données vault depuis Supabase après auth
 async function loadVaultData(){
   if(!currentUser || !supa) return
@@ -184,8 +205,8 @@ async function loadVaultData(){
     ])
 
     if(subsResult.error) console.warn('Subscriptions loading:', subsResult.error)
-    const allSubs = (subsResult.data || []).map(s => ({
-      id:s.id, type:s.type || 'subscription', name:s.name || 'Abonnement', sub:s.description || s.name || '',
+    const allSubs = (subsResult.data || []).map(s => ({ ...s, next_billing_at:prochainPrelevement(s.next_billing_at, s.frequency) })).map(s => ({
+      id:s.id, type:['contract','contracts','lease'].includes(s.type) ? 'contracts' : 'subs', name:s.name || 'Abonnement', sub:s.description || s.name || '',
       amt:Number(s.amount)||0,
       freq:s.frequency === 'monthly' ? 'mois' : s.frequency === 'yearly' ? 'an' : 'trim.',
       next:s.next_billing_at ? new Date(s.next_billing_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '—',
@@ -193,7 +214,7 @@ async function loadVaultData(){
       st:s.status, res:s.cancellable !== false,
       renew:s.renewal_date ? new Date(s.renewal_date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : null
     }))
-    CONTR = allSubs.filter(s => s.type === 'contracts' || s.type === 'contract' || s.type === 'lease')
+    CONTR = allSubs.filter(s => s.type === 'contracts')
     SUBS = allSubs.filter(s => !CONTR.includes(s))
 
     if(warrResult.error) console.warn('Warranties loading:', warrResult.error)
@@ -205,7 +226,7 @@ async function loadVaultData(){
 
     if(docsResult.error) console.warn('Documents loading:', docsResult.error)
     DOCS = (docsResult.data || []).map(d => ({
-      id:d.id, brand:d.brand || '—', name:d.name || 'Document', sub:d.type || 'document',
+      id:d.id, brand:d.brand || '—', name:d.name || 'Document', sub:TYPES_DOCUMENT[d.type] || 'document',
       date:d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '—',
       quand:(d.doc_date || d.created_at) ? new Date(d.doc_date || d.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}) : '',
       montant:Number(d.amount) || 0,

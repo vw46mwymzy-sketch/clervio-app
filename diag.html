@@ -29,7 +29,7 @@ function log(text, cls){
 log('Navigateur : ' + navigator.userAgent, 'pending');
 
 // Test 1 : fetch simple
-fetch('https://clervio-app.vercel.app/icons/apple-touch-icon.png')
+fetch('/icons/apple-touch-icon.png')
   .then(res => {
     log('FETCH status: ' + res.status + ' | content-type: ' + res.headers.get('content-type') + ' | content-length: ' + res.headers.get('content-length'), 'ok');
     return res.blob();
@@ -52,7 +52,7 @@ const img2 = document.createElement('img');
 img2.style.marginTop = '10px';
 img2.onload = () => log('IMG TAG direct : chargee, dimensions ' + img2.naturalWidth + 'x' + img2.naturalHeight, 'ok');
 img2.onerror = (e) => log('IMG TAG direct : ECHEC — evenement error declenche', 'err');
-img2.src = 'https://clervio-app.vercel.app/icons/apple-touch-icon.png?t=' + Date.now();
+img2.src = '/icons/apple-touch-icon.png?t=' + Date.now();
 results.appendChild(img2);
 
 // Test 3 : verifier si un Content-Security-Policy de CETTE page (vide ici) bloque quoi que ce soit
