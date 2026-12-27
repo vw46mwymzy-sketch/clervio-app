@@ -1,5 +1,5 @@
 {
-  "redirects": [{"source": "/:chemin*", "has": [{"type": "host", "value": "clervio-app.vercel.app"}], "destination": "https://clervio.app/:chemin*", "permanent": false}],
+  "redirects": [{"source": "/(.*)", "has": [{"type": "host", "value": "clervio-app.vercel.app"}], "destination": "https://clervio.app/$1", "permanent": false}],
   "rewrites": [{"source": "/((?!icons/.*|sw.js|manifest.json).*)", "destination": "/index.html"}],
   "headers": [
     {"source": "/((?!icons/|site/|manifest.json).*)", "headers": [
