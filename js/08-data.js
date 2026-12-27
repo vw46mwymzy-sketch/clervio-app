@@ -131,6 +131,7 @@ async function saveOrderToSupabase(order){
     order_date:      order.orderDate || new Date().toISOString().split('T')[0],
     warranty_months: order.warr || null,
     tracking_number: order.tracking || null,
+    order_number:    order.ref || null,
     invoice_path:    order.invoicePath || null,
     invoice_size:    order.invoiceSize || null,
     invoice_mime:    order.invoiceMime || null,
@@ -313,6 +314,7 @@ async function loadEmailSourcesCount(){
       .from('email_sources')
       .select('id, email, provider, display_name, sync_status, last_sync_at')
       .eq('user_id', currentUser.id)
+      .is('revoked_at', null)
 
     const data = resp.data || []
     const count = data.length

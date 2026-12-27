@@ -72,7 +72,7 @@
       if (proche || (a && Number(a.max) >= 0 && Number(a.remaining) === 0)){
         html += '<div style="margin-top:4px;padding-top:15px;border-top:1px solid rgba(237,224,200,.07);">'
           + '<p style="font-size:12.5px;color:var(--d1);line-height:1.55;margin-bottom:13px;">'
-          + 'CLERVIO continue de détecter vos achats. Passez à Essentiel pour qu\'il puisse tout garder.</p>'
+          + 'Vous approchez de la limite de votre offre. Supprimez un élément inutile, ou regardez les offres à venir.</p>'
           + '<button onclick="go(\'p-pricing\')" style="width:100%;height:46px;border:none;border-radius:100px;'
           + 'cursor:pointer;font-family:inherit;font-size:14px;font-weight:500;color:#0B0906;'
           + 'background:linear-gradient(102deg,var(--gd),var(--g) 26%,var(--gh) 52%,var(--g) 78%,var(--gd));'

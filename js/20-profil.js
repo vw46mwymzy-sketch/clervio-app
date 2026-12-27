@@ -75,9 +75,10 @@
         if (arc){ arc.style.stroke = '#E0A05A'; arc.style.strokeDashoffset = String(C); }
         if (badge) badge.textContent = 'Essai terminé';
       } else {
+        var paye = plan !== 'gratuit';
         /* Abonné : l'anneau est plein, il marque l'appartenance */
-        if (arc){ arc.style.stroke = 'var(--g)'; arc.style.strokeDashoffset = '0'; }
-        if (badge) badge.textContent = 'Abonné · 4,99 € / mois';
+        if (arc){ arc.style.stroke = 'var(--g)'; arc.style.strokeDashoffset = paye ? '0' : String(C); }
+        if (badge) badge.textContent = paye ? 'Abonné' : 'Découverte · gratuit';
       }
     }catch(e){ journal('err', 'affichage : ' + (e && e.message ? e.message : e)); }
   }

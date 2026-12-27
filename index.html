@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://jwvhqtrofwmozhiajwip.supabase.co wss://jwvhqtrofwmozhiajwip.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://jwvhqtrofwmozhiajwip.supabase.co wss://jwvhqtrofwmozhiajwip.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1304,8 +1304,12 @@ async function signOut(){
       go('p-ob1')
     }
   </script>
+<style>
+body:not(.r-reception) .si-reception,body:not(.r-gmail) .si-gmail,body.r-gmail .sauf-gmail{display:none!important}
+#p-ob1 .ob1-promesse{margin-top:20px;max-width:30ch;font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.6;color:var(--d1);animation:ob1rise .9s var(--e2) .5s both;}
+</style>
 <link rel="stylesheet" href="css/atmosphere.css">
-<!-- build 29-07-2026 -->
+<!-- build 27-12-2026 -->
 </head>
 <body>
 <a href="#p-home" class="sr-only">Aller au contenu principal</a>
@@ -1465,6 +1469,7 @@ async function signOut(){
       <section class="ob1-hero">
         <h1 class="ob1-wm">CLERVIO</h1>
         <p class="ob1-tag">L'ordre silencieux<span>de vos achats</span></p>
+        <p class="ob1-promesse">Photographiez une facture. Clervio surveille le retour et la garantie, puis prépare la lettre quand il faut agir.</p>
       </section>
 
       <footer class="ob1-foot">
@@ -1753,20 +1758,20 @@ async function signOut(){
       <div class="hm-sec"><span>Commencer</span><div class="ln"></div></div>
       <div class="hm-list">
 
-        <button class="hm-act pri" onclick="go('p-email-sources')">
-          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
-          <div class="txt">
-            <div class="t">Connecter votre messagerie</div>
-            <div class="s">CLERVIO retrouve vos commandes passées et détecte les nouvelles, sans rien saisir.</div>
-          </div>
-          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-
-        <button class="hm-act" onclick="go('p-scan')">
+        <button class="hm-act pri" onclick="go('p-scan')">
           <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
           <div class="txt">
             <div class="t">Scanner une facture</div>
             <div class="s">Photographiez un ticket, le montant et la garantie sont extraits.</div>
+          </div>
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <button class="hm-act si-reception" onclick="go('p-adresse')">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h8"/><path d="M2 7l10 7 10-7"/><path d="M16 19h6m-3-3l3 3-3 3"/></svg></div>
+          <div class="txt">
+            <div class="t">Transférer un e-mail de commande</div>
+            <div class="s">Envoyez-le à votre adresse Clervio : l'achat et la facture se rangent seuls.</div>
           </div>
           <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
         </button>
@@ -1780,8 +1785,17 @@ async function signOut(){
           <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
         </button>
 
+        <button class="hm-act si-gmail" onclick="go('p-email-sources')">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
+          <div class="txt">
+            <div class="t">Connecter votre messagerie</div>
+            <div class="s">Accès réservé aux testeurs. Lecture seule, révocable à tout moment.</div>
+          </div>
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+
       </div>
-      <p class="hm-hint">Vos données restent chiffrées et ne quittent jamais votre coffre.</p>
+      <p class="hm-hint">Vos données sont cloisonnées dans votre espace. Les documents à lire passent par une IA, puis rejoignent votre coffre.</p>
     </div>
 
     <!-- ÉTAT AVEC DONNÉES -->
@@ -1902,6 +1916,10 @@ async function signOut(){
     <button onclick="hideFabMenu('orders');go('p-scan')" style="display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#161618,#0F0F11);border:none;box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.5);border-radius:100px;padding:12px 18px;cursor:pointer;color:var(--cr);font-size:13px;font-weight:500;white-space:nowrap;">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
       Scanner une facture
+    </button>
+    <button class="si-reception" onclick="hideFabMenu('orders');go('p-adresse')" style="display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#161618,#0F0F11);border:none;box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.5);border-radius:100px;padding:12px 18px;cursor:pointer;color:var(--cr);font-size:13px;font-weight:500;white-space:nowrap;">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h8"/><path d="M2 7l10 7 10-7"/><path d="M16 19h6m-3-3l3 3-3 3"/></svg>
+      Transférer un e-mail
     </button>
     <button onclick="hideFabMenu('orders');go('p-add-order')" style="display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#161618,#0F0F11);border:none;box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.5);border-radius:100px;padding:12px 18px;cursor:pointer;color:var(--cr);font-size:13px;font-weight:500;white-space:nowrap;">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2151,7 +2169,17 @@ async function signOut(){
         <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--d2)" stroke-width="1.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
       </div>
 
-      <div class="cd tp" onclick="go('p-email-sources')" style="margin-bottom:2px;display:flex;align-items:center;gap:14px;border-radius:8px;padding:16px 18px;">
+      <div class="cd tp si-reception" onclick="go('p-adresse')" style="margin-bottom:2px;display:flex;align-items:center;gap:14px;border-radius:8px;padding:16px 18px;">
+        <div style="width:34px;height:34px;border-radius:10px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h8"/><path d="M2 7l10 7 10-7"/><path d="M16 19h6m-3-3l3 3-3 3"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;color:var(--d1);font-weight:400;">Mon adresse Clervio</div>
+          <div style="font-size:11px;color:var(--d2);margin-top:1px;">Pour y transférer vos e-mails de commande</div>
+        </div>
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--d2)" stroke-width="1.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="cd tp si-gmail" onclick="go('p-email-sources')" style="margin-bottom:2px;display:flex;align-items:center;gap:14px;border-radius:8px;padding:16px 18px;">
         <div style="width:34px;height:34px;border-radius:10px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </div>
@@ -2304,7 +2332,7 @@ async function signOut(){
     <div style="padding:30px 24px 40px;">
       <p class="sl" style="margin-bottom:10px;">Informations légales</p>
       <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--cr);margin-bottom:10px;">Politique de confidentialité</h1>
-      <p style="font-size:11px;color:var(--d2);margin-bottom:28px;">Dernière mise à jour : 29 juillet 2026</p>
+      <p style="font-size:11px;color:var(--d2);margin-bottom:28px;">Dernière mise à jour : 27 décembre 2026</p>
 
       <div class="cd" style="margin-bottom:12px;padding:20px;">
         <p class="sl" style="margin-bottom:12px;">Responsable du traitement</p>
@@ -2316,7 +2344,7 @@ async function signOut(){
         <div style="font-size:13px;color:var(--d1);line-height:1.85;">
           <div style="margin-bottom:10px;"><span style="color:var(--g);">Compte</span> — adresse e-mail, mot de passe chiffré, préférences.</div>
           <div style="margin-bottom:10px;"><span style="color:var(--g);">Achats</span> — commandes, garanties, abonnements, montants, marchands, documents que vous ajoutez.</div>
-          <div style="margin-bottom:10px;"><span style="color:var(--g);">Messagerie</span> — si vous connectez une boîte mail, les messages sont analysés pour en extraire vos achats. Les jetons d'accès sont conservés chiffrés.</div>
+          <div style="margin-bottom:10px;"><span style="color:var(--g);">Messagerie</span> — les e-mails que vous transférez à votre adresse Clervio sont lus pour en extraire vos achats ; leur texte n'est pas conservé, seulement l'expéditeur, l'objet et le résultat, pendant 90 jours. Si vous connectez une boîte (fonction en test), les messages d'achat sont analysés et les jetons d'accès conservés chiffrés.</div>
           <div style="margin-bottom:10px;"><span style="color:var(--g);">Usage</span> — journaux techniques et de sécurité, à des fins de prévention des abus.</div>
           <div><span style="color:var(--g);">Paiement</span> — traité par notre prestataire. Aucune donnée bancaire ne transite par nos serveurs.</div>
         </div>
@@ -2328,7 +2356,7 @@ async function signOut(){
           <div style="margin-bottom:8px;">Fourniture du service — exécution du contrat.</div>
           <div style="margin-bottom:8px;">Alertes d'expiration et de renouvellement — exécution du contrat.</div>
           <div style="margin-bottom:8px;">Sécurité et prévention de la fraude — intérêt légitime.</div>
-          <div>Analyse de votre messagerie — consentement, révocable à tout moment.</div>
+          <div>Lecture des e-mails transférés — exécution du contrat. Connexion d'une boîte mail — consentement, révocable à tout moment.</div>
         </div>
       </div>
 
@@ -2343,8 +2371,8 @@ async function signOut(){
         <div style="font-size:13px;color:var(--d1);line-height:1.85;">
           <div style="margin-bottom:6px;">Supabase — base de données et authentification (UE, Stockholm).</div>
           <div style="margin-bottom:6px;">Vercel — hébergement de l'application (États-Unis).</div>
-          <div style="margin-bottom:6px;">Anthropic — analyse des documents et assistance (États-Unis).</div>
-          <div style="margin-bottom:6px;">Brevo — e-mails transactionnels (UE, France).</div>
+          <div style="margin-bottom:6px;">Anthropic — lecture par IA des factures, des e-mails d'achat et des questions au concierge (États-Unis).</div>
+          <div style="margin-bottom:6px;">Brevo — envoi des e-mails du service et réception de ceux que vous transférez (UE, France).</div>
           <div>Prestataire de paiement — facturation et abonnements.</div>
         </div>
         <p style="font-size:12px;color:var(--d2);line-height:1.7;margin-top:12px;">Les transferts hors Union européenne sont encadrés par les clauses contractuelles types de la Commission européenne.</p>
@@ -2379,7 +2407,7 @@ async function signOut(){
     <div style="padding:30px 24px 40px;">
       <p class="sl" style="margin-bottom:10px;">Informations légales</p>
       <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--cr);margin-bottom:10px;">Conditions générales</h1>
-      <p style="font-size:11px;color:var(--d2);margin-bottom:28px;">Dernière mise à jour : 29 juillet 2026</p>
+      <p style="font-size:11px;color:var(--d2);margin-bottom:28px;">Dernière mise à jour : 27 décembre 2026</p>
 
       <div class="cd" style="margin-bottom:12px;padding:20px;">
         <p class="sl" style="margin-bottom:12px;">Objet</p>
@@ -2389,8 +2417,8 @@ async function signOut(){
       <div class="cd" style="margin-bottom:12px;padding:20px;">
         <p class="sl" style="margin-bottom:12px;">Abonnement et prix</p>
         <div style="font-size:13px;color:var(--d1);line-height:1.85;">
-          <div style="margin-bottom:8px;">Tarif : à partir de 4,99 € par mois selon la formule choisie, consultable à tout moment dans l'application.</div>
-          <div style="margin-bottom:8px;">Reconduction automatique chaque mois, sans engagement de durée.</div>
+          <div style="margin-bottom:8px;">Le service est gratuit à ce jour. Un abonnement Essentiel à 4,99 € par mois est prévu ; il n'est pas encore en vente et ne sera jamais activé sans votre accord.</div>
+          <div style="margin-bottom:8px;">À son ouverture, l'abonnement sera reconduit chaque mois, sans engagement de durée.</div>
           <div>Toute modification tarifaire est notifiée au moins 30 jours à l'avance et ne s'applique qu'aux périodes suivantes.</div>
         </div>
       </div>
@@ -2442,12 +2470,12 @@ async function signOut(){
         <p class="sl" style="margin-bottom:12px;">Éditeur du service</p>
         <div style="font-size:13px;color:var(--d1);line-height:1.9;">
           <div><span style="color:var(--d2);">Dénomination :</span> CLERVIO</div>
-          <div><span style="color:var(--d2);">Forme juridique :</span> <span id="ml-forme">—</span></div>
-          <div><span style="color:var(--d2);">SIREN :</span> <span id="ml-siren">—</span></div>
-          <div><span style="color:var(--d2);">Siège :</span> <span id="ml-siege">—</span></div>
-          <div><span style="color:var(--d2);">Directeur de la publication :</span> <span id="ml-directeur">—</span></div>
+          <div><span style="color:var(--d2);">Forme juridique :</span> <span id="ml-forme">à compléter avant l'ouverture des ventes</span></div>
+          <div><span style="color:var(--d2);">SIREN :</span> <span id="ml-siren">à compléter avant l'ouverture des ventes</span></div>
+          <div><span style="color:var(--d2);">Siège :</span> <span id="ml-siege">à compléter avant l'ouverture des ventes</span></div>
+          <div><span style="color:var(--d2);">Directeur de la publication :</span> <span id="ml-directeur">Quentin Ruliere</span></div>
           <div><span style="color:var(--d2);">Contact :</span> contact@clervio.app</div>
-          <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(237,224,200,.08);font-size:12px;color:var(--d2);line-height:1.6;">Service en phase de test. Aucun abonnement payant n'est commercialisé à ce jour.</div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(237,224,200,.08);font-size:12px;color:var(--d2);line-height:1.6;">Le service est gratuit à ce jour. Un abonnement Essentiel à 4,99 € par mois est prévu ; il n'est pas encore en vente et ne sera jamais activé sans votre accord.</div>
         </div>
       </div>
 
@@ -2493,10 +2521,10 @@ async function signOut(){
           <p style="margin-bottom:10px;">CLERVIO est un service d'aide à la gestion des achats personnels. En utilisant l'application, vous acceptez les conditions suivantes :</p>
           <div style="font-size:12px;color:var(--d2);line-height:1.8;">
             <div style="margin-bottom:4px;">— Le service est fourni en l'état, en phase bêta</div>
-            <div style="margin-bottom:4px;">— L'accès aux emails se fait en lecture seule</div>
+            <div style="margin-bottom:4px;">— Clervio ne lit que les e-mails que vous lui transférez, sauf si vous connectez une boîte en test (lecture seule)</div>
             <div style="margin-bottom:4px;">— Vos données ne sont jamais revendues à des tiers</div>
             <div style="margin-bottom:4px;">— L'abonnement est sans engagement, résiliable à tout moment</div>
-            <div style="margin-bottom:4px;">— Offre gratuite sans limite de durée ; abonnement Essentiel à 4,99 €/mois</div>
+            <div style="margin-bottom:4px;">— Offre gratuite sans limite de durée ; abonnement Essentiel prévu, pas encore en vente</div>
             <div>— Loi applicable : droit français — Tribunal compétent : Paris</div>
           </div>
         </div>
@@ -2698,6 +2726,17 @@ async function signOut(){
 
 
 <!-- ══ EMAILS CONNECTÉS ═════════════════════════════════ -->
+<div class="pg" id="p-adresse">
+  <div class="sc pb120" style="padding:0 22px;">
+    <div style="padding-top:30px;margin-bottom:22px;">
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--cr);line-height:1.15;margin-bottom:10px;">Votre adresse Clervio</h1>
+      <p style="font-size:14px;color:var(--d1);line-height:1.6;">Transférez-y un e-mail de commande. Clervio range l'achat, sa facture et ses échéances.</p>
+    </div>
+    <div id="adresse-contenu"></div>
+    <div style="height:40px;"></div>
+  </div>
+</div>
+
 <div class="pg" id="p-email-sources">
   <div class="bk" onclick="go('p-profile')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div>
   <div class="sc pb120" style="padding:0 22px;">
@@ -2721,11 +2760,12 @@ async function signOut(){
 
     <!-- Boutons de connexion -->
     <p class="sl" style="margin-bottom:12px;">Connecter une boîte email</p>
-    <p style="font-size:12px;color:var(--d2);line-height:1.6;margin-bottom:14px;">La détection automatique fonctionne avec Gmail et Outlook. Pour une adresse Orange, Free, SFR ou La Poste, utilisez le scan de facture ou l'ajout manuel.</p>
+    <p class="sauf-gmail" style="font-size:13px;color:var(--d1);line-height:1.6;margin-bottom:14px;">La connexion directe d'une boîte mail est réservée aux testeurs pour l'instant. Photographiez vos factures ou ajoutez vos achats à la main.</p>
+    <p class="si-gmail" style="font-size:12px;color:var(--d2);line-height:1.6;margin-bottom:14px;">Fonction en test, avec Gmail et Outlook. Pour une autre adresse, utilisez le scan de facture ou l'ajout manuel.</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
 
       <!-- Gmail -->
-      <div class="cd tp" onclick="showMailIntroModal('gmail')" style="display:flex;align-items:center;gap:14px;padding:16px 18px;">
+      <div class="cd tp si-gmail" onclick="showMailIntroModal('gmail')" style="display:flex;align-items:center;gap:14px;padding:16px 18px;">
         <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.5 33.7 29.3 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 6 1.1 8.2 3l5.7-5.7C34.4 5.1 29.5 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21c10.5 0 20-8 20-21 0-1.3-.2-2.7-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 15.1 18.9 12 24 12c3.1 0 6 1.1 8.2 3l5.7-5.7C34.4 5.1 29.5 3 24 3 16.3 3 9.7 7.9 6.3 14.7z"/><path fill="#4CAF50" d="M24 45c5.3 0 10.1-1.9 13.8-5l-6.4-5.4C29.5 36.4 26.9 37 24 37c-5.2 0-9.6-3.4-11.2-8H6.2C9.6 37.1 16.3 45 24 45z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.8l6.4 5.4C41 35.3 44 30 44 24c0-1.3-.2-2.7-.4-4z"/></svg>
         </div>
@@ -2737,7 +2777,7 @@ async function signOut(){
       </div>
 
       <!-- Outlook -->
-      <div class="cd tp" onclick="showMailIntroModal('outlook')" style="display:flex;align-items:center;gap:14px;padding:16px 18px;">
+      <div class="cd tp si-gmail" onclick="showMailIntroModal('outlook')" style="display:flex;align-items:center;gap:14px;padding:16px 18px;">
         <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 23 23"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="12" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="12" width="10" height="10" fill="#00A4EF"/><rect x="12" y="12" width="10" height="10" fill="#FFB900"/></svg>
         </div>
@@ -2776,7 +2816,7 @@ async function signOut(){
     <!-- Note RGPD -->
     <div style="padding:14px 16px;background:rgba(255,255,255,.03);border-radius:14px;border:1px solid rgba(255,255,255,.06);">
       <p style="font-size:11px;color:var(--d2);line-height:1.7;">
-        <strong style="color:var(--cr);">Confidentialité :</strong> CLERVIO recherche uniquement les messages susceptibles de concerner vos achats, factures, livraisons, garanties ou abonnements. Les messages non pertinents ne sont pas enregistrés. Vous pouvez révoquer l’accès à tout moment.
+        <strong style="color:var(--cr);">Confidentialité :</strong> Clervio recherche les messages qui semblent concerner un achat, une facture, une livraison, une garantie ou un abonnement, et en transmet le contenu à une IA (Claude, d’Anthropic) pour les lire. Les messages non pertinents ne sont pas enregistrés. Vous pouvez révoquer l’accès à tout moment.
       </p>
     </div>
 
@@ -2792,7 +2832,7 @@ async function signOut(){
       </div>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--cr);margin-bottom:10px;line-height:1.25;">Remplissez votre coffre<br>automatiquement</h2>
       <p style="font-size:13.5px;color:var(--d2);line-height:1.65;margin-bottom:20px;">
-        CLERVIO va lire vos emails d'achat pour retrouver vos commandes, garanties et abonnements — sans aucune saisie de votre part.
+        Clervio recherche vos e-mails d'achat et en transmet le contenu utile à une IA (Claude, d'Anthropic) pour en extraire le montant, la date et la garantie.
       </p>
       <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.07);margin-bottom:24px;">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
@@ -2895,6 +2935,7 @@ async function signOut(){
 <script src="js/25-facture.js"></script>
 <script src="js/26-motdepasse.js"></script>
 <script src="js/27-agir.js"></script>
+<script src="js/28-reception.js"></script>
 <script src="js/17-autotest.js"></script>
 <script>
 
@@ -3035,27 +3076,26 @@ if (isIOS && !isStandalone && !hasSeenBanner) {
         </div>
         <p style="font-size:12.5px;color:var(--d2);line-height:1.6;margin-bottom:18px;">Sans limite de durée. Sans carte bancaire.</p>
         <div style="display:flex;flex-direction:column;gap:9px;">
-          <div style="font-size:13px;color:var(--d1);">10 achats suivis automatiquement</div>
+          <div style="font-size:13px;color:var(--d1);">10 achats suivis</div>
           <div style="font-size:13px;color:var(--d1);">5 documents conservés</div>
           <div style="font-size:13px;color:var(--d1);">5 alertes avant échéance</div>
         </div>
       </div>
 
       <div class="cd" style="padding:28px 24px;margin-bottom:20px;background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.2);position:relative;overflow:visible;">
-      <div style="position:absolute;top:16px;right:16px;"><span class="badge-live">Disponible</span></div>
+      <div style="position:absolute;top:16px;right:16px;"><span class="badge-soon">Bientôt</span></div>
       <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:12px;font-weight:600;">Essentiel</div>
       <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:6px;">
         <span style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--cr);line-height:1;">4,99</span>
         <span style="font-size:1.1rem;color:var(--g);">€</span>
         <span style="font-size:13px;color:var(--d2);">/mois</span>
       </div>
-      <p style="font-size:12.5px;color:var(--d2);line-height:1.6;margin-bottom:20px;">Suivi et documents illimités. Résiliable à tout moment.</p>
+      <p style="font-size:12.5px;color:var(--d2);line-height:1.6;margin-bottom:20px;">Pas encore en vente. L'offre gratuite reste ouverte en attendant.</p>
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
-        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Toutes vos commandes centralisées</span></div>
-        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Coffre-fort documents illimité</span></div>
-        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Alertes garanties & renouvellements</span></div>
-        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Concierge IA inclus</span></div>
-        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Connexion Gmail & Outlook <span class="badge-beta" style="margin-left:6px;">Bêta</span></span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Achats suivis sans limite</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">50 documents conservés</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Alertes sans limite</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">40 questions au concierge par mois</span></div>
         <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Export données RGPD</span></div>
         <div style="display:flex;align-items:center;gap:12px;"><span style="color:var(--g);font-size:13px;">✓</span><span style="font-size:13px;color:var(--d1);">Aucune publicité</span></div>
       </div>
@@ -3069,7 +3109,7 @@ if (isIOS && !isStandalone && !hasSeenBanner) {
         <div style="height:1px;background:rgba(255,255,255,.06);"></div>
         <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--d2);">Carte bancaire</span><span style="font-size:12px;color:var(--g);">Non requise</span></div>
         <div style="height:1px;background:rgba(255,255,255,.06);"></div>
-        <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--d2);">Passage à Essentiel</span><span style="font-size:12px;color:var(--cr);font-weight:500;">Quand vous le décidez</span></div>
+        <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--d2);">Passage à Essentiel</span><span style="font-size:12px;color:var(--cr);font-weight:500;">Bientôt, si vous le voulez</span></div>
         <div style="height:1px;background:rgba(255,255,255,.06);"></div>
         <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--d2);">Engagement</span><span style="font-size:12px;color:var(--g);">Aucun</span></div>
         <div style="height:1px;background:rgba(255,255,255,.06);"></div>

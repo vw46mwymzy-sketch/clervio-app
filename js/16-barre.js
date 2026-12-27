@@ -20,6 +20,7 @@
     'p-cgv':            { retour: 'p-legal'   },
     'p-pricing':        { retour: 'p-profile' },
     'p-email-sources':  { retour: 'p-profile' },
+    'p-adresse':        { retour: 'p-profile' },
     'p-forgot':         { retour: 'p-login'   },
     'p-reset-password': { retour: 'p-login'   },
     'p-orders':         { retour: null },

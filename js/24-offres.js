@@ -48,6 +48,7 @@
     else details.push(o.alertes_max + ' alertes avant échéance');
 
     details.push(o.documents_max + ' documents conservés');
+    var bientot = Number(o.prix_cents) > 0;
 
     var fond = accent
       ? 'linear-gradient(158deg,#1A1712,#131009 62%,#0D0B07)'
@@ -62,7 +63,7 @@
     return '<div style="padding:24px;margin-bottom:12px;border-radius:19px;background:' + fond
       + ';box-shadow:0 0 0 1px ' + filet + ',inset 0 1px 0 rgba(255,255,255,.045),0 6px 22px rgba(0,0,0,.46);">'
       + '<div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--d2);margin-bottom:12px;">'
-      + esc(o.libelle) + '</div>'
+      + esc(o.libelle) + (bientot ? ' <span class="badge-soon" style="margin-left:6px;">Bientôt</span>' : '') + '</div>'
       + '<div style="margin-bottom:16px;">' + prix + '</div>'
       + '<div style="display:flex;flex-direction:column;gap:9px;">' + details.map(ligne).join('') + '</div>'
       + '</div>';

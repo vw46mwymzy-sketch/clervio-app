@@ -19,12 +19,17 @@
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[c]; }); }
   function dateFR(iso){
     if (!iso) return null;
-    try{ return new Date(iso+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); }
+    try{ return new Date(iso+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er '); }
     catch(e){ return iso; }
   }
   function joursRestants(iso){
     if (!iso) return null;
-    try{ return Math.ceil((new Date(iso+'T00:00:00') - new Date()) / 86400000); }
+    try{
+      /* De minuit à minuit : le dernier jour compte encore en entier. */
+      var auj = new Date(); auj.setHours(0,0,0,0);
+      var n = Math.round((new Date(iso+'T00:00:00') - auj) / 86400000);
+      return isNaN(n) ? null : n;
+    }
     catch(e){ return null; }
   }
 
@@ -50,13 +55,27 @@
     return lignes.join('\n');
   }
 
+  /* Mois écoulés depuis l'achat ; 0 si la date est inconnue. */
+  function anciennete(o){
+    var iso = o.delivery_date || o.order_date || o.orderDate;
+    if (!iso) return 0;
+    var d = new Date(iso+'T00:00:00'), n = new Date();
+    if (isNaN(d)) return 0;
+    var m = (n.getFullYear()-d.getFullYear())*12 + n.getMonth()-d.getMonth();
+    return n.getDate() > d.getDate() ? m + 0.5 : m;
+  }
+
   /* ── Réclamation : rétractation, garantie commerciale, ou garantie légale ── */
   function genererReclamation(o){
     var nom = o.name || o.brand || 'cet article';
     var marque = o.brand || '';
     var achat = dateFR(o.order_date || o.orderDate);
-    var numero = o.order_number || o.orderNumber || o.tracking || null;
-    var montant = o.amount ? Number(o.amount).toFixed(2).replace('.',',') + ' €' : null;
+    /* L'application fournit « ref » et « amt », la base « order_number » et
+       « amount ». Le numéro de colis n'est jamais un numéro de commande. */
+    var numero = o.order_number || o.orderNumber || o.ref || null;
+    var prix = o.amount || o.amt;
+    var montant = prix ? Number(prix).toFixed(2).replace('.',',') + ' €' : null;
+    var type;
 
     var joursRetour = joursRestants(o.return_deadline || o.returnDeadline);
     var joursGarantie = joursRestants(o.warranty_ends_at || o.warrantyEndsAt);
@@ -65,6 +84,7 @@
 
     if (joursRetour !== null && joursRetour >= 0){
       /* Droit de rétractation encore ouvert */
+      type = 'retractation';
       lignes.push('Objet : Exercice de mon droit de rétractation — Commande ' + (numero ? 'n° ' + numero : nom));
       lignes.push('');
       lignes.push('Madame, Monsieur,');
@@ -74,13 +94,14 @@
         + (achat ? ', passée le ' + achat : '')
         + (numero ? ', référence ' + numero : '') + '.');
       lignes.push('');
-      lignes.push('Conformément à l\'article L221-18 du Code de la consommation, je dispose de 14 jours pour me rétracter sans avoir à justifier de motif. Je vous demande de bien vouloir procéder au remboursement' + (montant ? ' de ' + montant : '') + ' selon les modalités prévues.');
+      lignes.push('Conformément à l\'article L221-18 du Code de la consommation, je dispose d\'un délai de rétractation pour un achat à distance, sans avoir à justifier de motif. Je vous demande de bien vouloir procéder au remboursement' + (montant ? ' de ' + montant : '') + ' selon les modalités prévues.');
       lignes.push('');
       lignes.push('Je me tiens à votre disposition pour les modalités de retour du produit.');
       lignes.push('');
       lignes.push('Cordialement.');
     } else if (joursGarantie !== null && joursGarantie >= 0){
       /* Garantie commerciale du vendeur, encore valide */
+      type = 'garantie';
       lignes.push('Objet : Mise en œuvre de la garantie — ' + nom + (numero ? ' (commande n° ' + numero + ')' : ''));
       lignes.push('');
       lignes.push('Madame, Monsieur,');
@@ -90,10 +111,29 @@
       lignes.push('');
       lignes.push('Ce produit présente un défaut de fonctionnement et je souhaite faire jouer la garantie dont il bénéficie encore. Je vous remercie de m\'indiquer la marche à suivre pour la réparation, l\'échange, ou à défaut le remboursement du produit.');
       lignes.push('');
+      lignes.push('Cette demande est faite sans préjudice de la garantie légale de conformité prévue aux articles L217-3 et suivants du Code de la consommation.');
+      lignes.push('');
       lignes.push('Je reste à votre disposition pour tout justificatif complémentaire.');
       lignes.push('');
       lignes.push('Cordialement.');
+    } else if (anciennete(o) > 24){
+      /* Plus de deux ans après l'achat, la garantie légale de conformité
+         est échue. Reste le vice caché, dont l'acheteur doit apporter la preuve. */
+      type = 'vice';
+      lignes.push('Objet : Défaut constaté — ' + nom + (numero ? ' (commande n° ' + numero + ')' : ''));
+      lignes.push('');
+      lignes.push('Madame, Monsieur,');
+      lignes.push('');
+      lignes.push('J\'ai acheté ' + nom + (marque && marque !== nom ? ' (' + marque + ')' : '')
+        + (achat ? ' le ' + achat : '') + (numero ? ', commande n° ' + numero : '') + '.');
+      lignes.push('');
+      lignes.push('Ce produit présente un défaut qui, selon moi, existait avant la vente et n\'était pas visible au moment de l\'achat. Je vous demande d\'examiner ma situation au titre de la garantie des vices cachés, prévue aux articles 1641 et suivants du Code civil, et de m\'indiquer la solution que vous proposez.');
+      lignes.push('');
+      lignes.push('Je tiens à votre disposition la facture et les éléments décrivant le défaut.');
+      lignes.push('');
+      lignes.push('Cordialement.');
     } else {
+      type = 'conformite';
       /* Hors garantie commerciale affichée : la garantie légale de conformité
          (2 ans) s'applique quoi qu'il arrive, et c'est ce qui protège le mieux
          l'utilisateur quand le vendeur n'a rien annoncé ou que sa garantie est passée. */
@@ -111,7 +151,10 @@
       lignes.push('Cordialement.');
     }
 
-    return { texte: lignes.join('\n'), type: joursRetour>=0?'retractation':(joursGarantie>=0?'garantie':'conformite') };
+    /* Le type vient de la lettre écrite, jamais d'un second calcul :
+       en JavaScript, null >= 0 est vrai, et toute commande sans date
+       de retour passait pour une rétractation. */
+    return { texte: lignes.join('\n'), type: type };
   }
 
   /* ── Interface : une lettre à copier ou envoyer ── */
@@ -129,29 +172,29 @@
       +     '<button onclick="document.getElementById(\'agir-overlay\').remove()" style="background:none;border:none;color:var(--d2);font-size:22px;padding:4px;">×</button>'
       +   '</div>'
       +   '<div style="font-size:11.5px;color:var(--d2);line-height:1.5;margin-bottom:14px;">Un brouillon, pas un envoi automatique. Relisez, adaptez si besoin, puis envoyez-le où le service client vous répond habituellement.</div>'
-      +   '<textarea id="agir-texte" readonly style="flex:1;min-height:280px;background:rgba(255,255,255,.03);border:1px solid rgba(237,224,200,.10);border-radius:14px;padding:16px;color:var(--cr);font-size:13.5px;line-height:1.65;font-family:inherit;resize:none;margin-bottom:16px;">' + esc(texte) + '</textarea>'
+      +   '<textarea id="agir-texte" aria-label="Texte de la lettre" style="flex:1;min-height:280px;background:rgba(255,255,255,.03);border:1px solid rgba(237,224,200,.10);border-radius:14px;padding:16px;color:var(--cr);font-size:13.5px;line-height:1.65;font-family:inherit;resize:none;margin-bottom:16px;">' + esc(texte) + '</textarea>'
       +   (orderIdPourSuivi ? '<button onclick="suivreRemboursement(\'' + esc(orderIdPourSuivi) + '\')" style="width:100%;height:44px;border:1px solid rgba(201,168,76,.28);border-radius:100px;background:none;color:var(--gh);font-size:12.5px;font-family:inherit;margin-bottom:10px;">Suivre ce remboursement dans CLERVIO</button>' : '')
       +   '<div style="display:flex;gap:10px;">'
       +     '<button onclick="window.copierLettre()" style="flex:1;height:50px;border:1px solid rgba(237,224,200,.16);border-radius:100px;background:none;color:var(--cr);font-size:14px;font-family:inherit;">Copier le texte</button>'
-      +     '<button onclick="window.envoyerLettre(\'' + esc(titre) + '\')" style="flex:1;height:50px;border:none;border-radius:100px;background:linear-gradient(102deg,var(--gd),var(--g) 26%,var(--gh) 52%,var(--g) 78%,var(--gd));color:#0B0906;font-size:14px;font-weight:500;font-family:inherit;">Envoyer par e-mail</button>'
+      +     '<button onclick="window.envoyerLettre()" style="flex:1;height:50px;border:none;border-radius:100px;background:linear-gradient(102deg,var(--gd),var(--g) 26%,var(--gh) 52%,var(--g) 78%,var(--gd));color:#0B0906;font-size:14px;font-weight:500;font-family:inherit;">Envoyer par e-mail</button>'
       +   '</div>'
       + '</div>';
     document.body.appendChild(ov);
   }
 
-  window.copierLettre = function(){
+  window.copierLettre = async function(){
     var t = document.getElementById('agir-texte');
     if (!t) return;
     try{
-      navigator.clipboard.writeText(t.value);
+      await navigator.clipboard.writeText(t.value);
       if (typeof toast === 'function') toast('Texte copié.');
     }catch(e){ t.select(); }
   };
 
-  window.envoyerLettre = function(sujet){
+  window.envoyerLettre = function(){
     var t = document.getElementById('agir-texte');
     if (!t) return;
-    var corps = t.value.split('\n').slice(2).join('\n'); /* le sujet est déjà dans le corps, mailto le reprend séparément */
+    /* L'objet est la première ligne : mailto le reprend séparément. */
     var lignes = t.value.split('\n');
     var objetLigne = (lignes[0] || '').replace(/^Objet\s*:\s*/i,'');
     var reste = lignes.slice(2).join('\n');
@@ -265,11 +308,10 @@
   window.aiderReclamation = function(o){
     if (!o){ journal('err','réclamation : données manquantes'); return; }
     var r = genererReclamation(o);
-    var titres = { retractation:'Rétractation', garantie:'Garantie', conformite:'Réclamation' };
-    var _libellesType = { retractation:'Lettre de rétractation générée', garantie:'Lettre de mise en jeu de garantie générée', conformite:'Lettre de réclamation (garantie légale) générée' };
+    var titres = { retractation:'Rétractation', garantie:'Garantie', conformite:'Réclamation', vice:'Réclamation' };
+    var _libellesType = { retractation:'Lettre de rétractation générée', garantie:'Lettre de mise en jeu de garantie générée', conformite:'Lettre de réclamation (garantie légale) générée', vice:'Lettre de réclamation (vices cachés) générée' };
     ajouterAuJournal(o.id, _libellesType[r.type] || 'Lettre de réclamation générée');
-    var suiviDisponible = (r.type === 'garantie' || r.type === 'conformite') ? o.id : null;
-    afficherLettre(titres[r.type] || 'Réclamation', r.texte, suiviDisponible);
+    afficherLettre(titres[r.type] || 'Réclamation', r.texte, o.id);
     journal('log','lettre de réclamation générée (' + r.type + ') : ' + (o.name||o.brand||'?'));
   };
 

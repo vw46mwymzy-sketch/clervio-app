@@ -1,10 +1,12 @@
 /* ══ SERVICE WORKER CLERVIO ══════════════════════════════
-   Rôle unique : recevoir les notifications push.
-   AUCUN gestionnaire 'fetch' — le réseau passe directement,
-   donc aucun risque de servir une version périmée de l'app.
+   Deux rôles : recevoir les notifications push, et recueillir
+   un document partagé depuis une autre application Android.
+   Le gestionnaire 'fetch' ne répond QU'À ce partage : tout le
+   reste passe par le réseau, donc jamais de version périmée.
    ════════════════════════════════════════════════════════ */
 
-const VERSION = '2026-07-29';
+const VERSION = '2026-12-27';
+const PARTAGE = 'clervio-partage';
 
 function notificationTarget(value) {
   try {
@@ -25,9 +27,25 @@ self.addEventListener('activate', (e) => {
     /* Purge d'éventuels caches laissés par une version antérieure */
     try {
       const noms = await caches.keys();
-      await Promise.all(noms.map((n) => caches.delete(n)));
+      await Promise.all(noms.filter((n) => n !== PARTAGE).map((n) => caches.delete(n)));
     } catch (err) { /* sans conséquence */ }
     await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'POST') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin || url.pathname !== '/partage') return;
+  e.respondWith((async () => {
+    try {
+      const f = (await e.request.formData()).get('document');
+      if (f && f.size) {
+        const c = await caches.open(PARTAGE);
+        await c.put('/partage-fichier', new Response(f, { headers: { 'Content-Type': f.type || 'application/octet-stream' } }));
+      }
+    } catch (err) { /* l'app dira qu'aucun document n'est arrivé */ }
+    return Response.redirect('/?partage=1', 303);
   })());
 });
 

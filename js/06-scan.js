@@ -153,6 +153,7 @@ async function confirmScannedDocument(){
     if(error){ toast('❌ ' + (error.message || 'Erreur')); if(btnD) btnD.disabled = false; return }
 
     lastScanResult = null
+    if(typeof courrielTermine === 'function') courrielTermine(true)
     if(typeof rechargerDonnees === 'function'){ try{ await rechargerDonnees() }catch(e){} }
     renderScan('done')
     toast('✓ Rangé dans votre coffre')
@@ -176,7 +177,10 @@ async function confirmScannedOrder(){
   const order = {
     id:Date.now(), brand, name, amt:amount, st:status, sc:scMap[status]||'b',
     dt:formatDateFR(orderDate), orderDate,
-    warr:warrantyMonths, tracking:orderNumber || null, manual:false
+    warr:warrantyMonths, ref:orderNumber || null, manual:false,
+    invoicePath:lastScanResult?.fichier || null,
+    invoiceSize:lastScanResult?.fichierOctets || null,
+    invoiceMime:lastScanResult?.fichierMime || null
   }
   const btnO = document.getElementById('scan-confirm-order-btn')
   if(btnO){ if(btnO.disabled) return; btnO.disabled = true }
@@ -185,10 +189,23 @@ async function confirmScannedOrder(){
     if(!saved){ if(btnO) btnO.disabled = false; return }
     ORDS = await fetchOrders()
     lastScanResult = null
+    if(typeof courrielTermine === 'function') courrielTermine(true)
     renderScan('done')
-    toast('✓ Commande sauvegardée')
   } finally {
     if(btnO) btnO.disabled = false
+  }
+}
+
+/* Un scan abandonné ne doit pas occuper une place dans le coffre.
+   Un e-mail en attente de vérification garde, lui, sa pièce jointe. */
+async function annulerScan(){
+  const fichier = lastScanResult?.fichier
+  const courriel = typeof courrielEnVerification === 'function' && courrielEnVerification()
+  lastScanResult = null
+  if(courriel){ courrielTermine(false); go('p-adresse'); return }
+  renderScan('choice')
+  if(fichier && supa && currentUser){
+    try{ await supa.storage.from('coffre').remove([fichier]) }catch(e){ console.warn('Scan annulé, fichier non retiré:', e) }
   }
 }
 
@@ -210,7 +227,7 @@ function renderScan(phase, payload){
       </div>
       <input id="scan-camera-input" type="file" accept="image/*" capture="environment" hidden onchange="handlePhoto(this)">
       <input id="scan-gallery-input" type="file" accept="image/*,application/pdf" hidden onchange="handlePhoto(this)">
-      <p style="font-size:11px;color:var(--d2);text-align:center;margin-top:28px;line-height:1.75;">Document transmis uniquement pour l’analyse<br/>Validation obligatoire avant enregistrement</p>
+      <p style="font-size:11px;color:var(--d2);text-align:center;margin-top:28px;line-height:1.75;">Document lu par une IA (Claude, d’Anthropic) et gardé dans votre coffre<br/>Rien n’est ajouté sans votre validation</p>
     </div>`
     return
   }
@@ -256,7 +273,7 @@ function renderScan(phase, payload){
       <p style="font-size:11.5px;color:var(--d2);line-height:1.5;margin:7px 0 14px;">Pour une commande en cours : livraison, garantie, retour.</p>
       <button id="scan-confirm-doc-btn" onclick="confirmScannedDocument()" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:none;border:1px solid rgba(201,168,76,.28);border-radius:100px;padding:15px;color:var(--cr);font-size:14px;cursor:pointer;font-family:inherit;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Ranger dans le coffre</button>
       <p style="font-size:11.5px;color:var(--d2);line-height:1.5;margin:7px 0 0;">Pour une facture déjà réglée, un contrat, un justificatif à conserver.</p>
-      <button class="bt" onclick="renderScan('choice')" style="margin-top:16px;">Annuler</button>
+      <button class="bt" onclick="annulerScan()" style="margin-top:16px;">Annuler</button>
     </div>`
     return
   }

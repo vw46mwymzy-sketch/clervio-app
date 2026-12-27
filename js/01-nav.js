@@ -25,7 +25,7 @@ function go(id){
       const avatarEl = document.querySelector('#p-profile .sr')
       if(avatarEl) avatarEl.textContent = (name[0]||'Q').toUpperCase()
       const badgeEl = document.getElementById('profile-badge')
-      if(badgeEl) badgeEl.textContent = (currentProfile?.plan === 'premium' ? 'Premium' : 'Essai gratuit') + ' · 4,99 €/mois'
+      if(badgeEl && badgeEl.textContent === '—') badgeEl.textContent = 'Découverte · gratuit'
     }
   }catch(e){ console.warn('Profile update error:', e) }
   document.querySelectorAll('.pg').forEach(p=>{p.classList.remove('on');p.style.display='';})
