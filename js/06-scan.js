@@ -45,9 +45,10 @@ function normalizeScanResult(payload){
     confidence: typeof conf === 'string'
       ? (enPourcent[conf] ?? null)
       : (Math.round(Number(conf ?? 0) * (Number(conf ?? 0) <= 1 ? 100 : 1)) || null),
-    fichier: payload?.fichier?.chemin || null,
-    fichierOctets: payload?.fichier?.octets || 0,
-    fichierMime: payload?.fichier?.mime || null
+    /* Un résultat déjà mis en forme repasse ici à l'affichage : son fichier est alors un simple chemin. */
+    fichier: (typeof payload?.fichier === 'string' ? payload.fichier : payload?.fichier?.chemin) || null,
+    fichierOctets: payload?.fichier?.octets || payload?.fichierOctets || 0,
+    fichierMime: payload?.fichier?.mime || payload?.fichierMime || null
   }
 }
 
