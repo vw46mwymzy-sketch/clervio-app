@@ -8,7 +8,7 @@
   window.CLERVIO_RESILIENCE = true;
 
   var NOMS = ('activateFaceID,addDocToFolder,closeMailIntroModal,confirmMailIntro,confirmScannedOrder,'
-    + 'createFolder,deleteCurrentFolder,deleteMyAccount,doFaceIDReconnect,editPersonalInfo,exportMyData,'
+    + 'createFolder,deleteCurrentFolder,deleteMyAccount,doFaceIDReconnect,autreConnexion,desactiverFaceID,editPersonalInfo,exportMyData,'
     + 'fO,fV,go,goVaultTab,handleEmailAuth,handlePendingAction,handlePhoto,hideFabMenu,hideFolderMenu,'
     + 'hideNewFolder,installApp,loginDemo,markAlertRead,openDocumentUrl,openEmailAuth,openFolder,'
     + 'openSocialAuth,openSupport,renameCurrentFolder,renderOrds,renderScan,requestPushPermission,'

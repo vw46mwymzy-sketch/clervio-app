@@ -3,7 +3,7 @@ async function returningUser(){
   if(localStorage.getItem('clervio-faceid') && supa){
     try{
       const { data: { session } } = await supa.auth.getSession()
-      if(session){ go('p-faceid-reconnect'); return }
+      if(session){ verrouiller(); return }
     }catch(e){}
   }
   /* Presque tous les comptes sont ouverts avec Google ; l'accès par e-mail reste un lien sur cet écran. */

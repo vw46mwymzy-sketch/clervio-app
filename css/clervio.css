@@ -317,3 +317,9 @@ select,textarea{font-family:var(--texte)}
 @media (max-width:359px){#demo-banner{padding-inline:14px}#demo-banner p,#demo-banner button{font-size:12.5px;letter-spacing:-.02em;white-space:nowrap}#p-vault button[style*="background:none"]:not(.tab):not(#vc *){font-size:14px!important}.hm-greet2 strong{font-size:68px}}
 .sans3d .hm-head{padding-top:34px}
 .sans3d .hm-ciel{background:radial-gradient(130% 22rem at 50% -7rem,rgba(240,160,70,.16),transparent 72%)}
+.verrouille [id$="overlay"],.verrouille .installer{visibility:hidden}
+#p-faceid-prompt h2,#p-faceid-reconnect h2{font-size:42px}
+.verrou{flex:1;display:flex;flex-direction:column;align-items:center;padding:calc(var(--haut) + 30px) var(--marge) calc(var(--bas) + 26px);text-align:center}
+.verrou svg{margin:auto auto 34px;color:var(--lampe)}
+.verrou h2{margin-bottom:auto;font:300 42px/1.08 var(--grand);color:var(--cr);overflow-wrap:anywhere}
+.verrou .bg{margin:40px 0 8px}
