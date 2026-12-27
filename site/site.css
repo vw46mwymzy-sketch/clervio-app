@@ -246,3 +246,9 @@ th{font-weight:500;color:var(--doux)}
   .frise li:not(:last-child)::after{left:.8rem;right:0;top:.38rem;bottom:auto;width:auto;height:1.5px;background:linear-gradient(90deg,var(--lampe),rgba(240,185,90,.35))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}*,::before,::after{transition:none!important}}
+
+/* Suite des guides */
+.suite{margin-top:2.5rem}
+.suite a{display:inline-block;padding:.7rem 0;font:300 1.45rem/1.2 var(--grand)}
+.aussi{margin-top:6rem}
+.aussi h2{font-size:clamp(2rem,1.5rem + 2vw,3.25rem);margin-bottom:2rem}
