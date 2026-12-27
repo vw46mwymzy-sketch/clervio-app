@@ -35,6 +35,18 @@ Règles :
 
 type Admin = ReturnType<typeof createClient>;
 
+/* Une lecture ratée n'est pas une absence de résultat : on réessaie,
+   puis on échoue franchement pour que Brevo renvoie l'e-mail. */
+async function lire(q: () => PromiseLike<{ data: any; error?: { message: string } | null }>): Promise<any> {
+  for (let i = 1; ; i++) {
+    const { data, error } = await q();
+    if (!error) return data;
+    console.error("lecture", i, error.message);
+    if (i === 4) throw new Error("base indisponible");
+    await new Promise((f) => setTimeout(f, 250 * i));
+  }
+}
+
 function egal(a: string, b: string): boolean {
   if (!a || a.length !== b.length) return false;
   let d = 0;
@@ -139,8 +151,8 @@ async function traiter(admin: Admin, ligne: string, userId: string, m: Message) 
 
     /* Même commande, nouvel e-mail (expédition, livraison) : on complète, on ne duplique pas. */
     if (e.order_number && e.type !== "subscription") {
-      const { data: deja } = await admin.from("orders").select("id,invoice_path")
-        .eq("user_id", userId).eq("order_number", e.order_number).limit(1).maybeSingle();
+      const deja = await lire(() => admin.from("orders").select("id,invoice_path")
+        .eq("user_id", userId).eq("order_number", e.order_number).limit(1).maybeSingle());
       if (deja) {
         const maj: Record<string, unknown> = {};
         for (const k of ["status", "delivery_date", "return_deadline", "tracking_number", "carrier", "warranty_months"] as const) {
@@ -202,11 +214,16 @@ async function traiter(admin: Admin, ligne: string, userId: string, m: Message) 
   }
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve((req: Request) => recevoir(req).catch((e) => {
+  console.error("recevoir-email", String(e));
+  return rep({ error: "indisponible" }, 503);
+}));
+
+async function recevoir(req: Request): Promise<Response> {
   if (req.method !== "POST") return rep({ error: "méthode non autorisée" }, 405);
 
   const admin = createClient(URL_BASE, SERVICE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data: s } = await admin.from("app_secrets").select("value").eq("key", "reception_secret").maybeSingle();
+  const s = await lire(() => admin.from("app_secrets").select("value").eq("key", "reception_secret").maybeSingle());
   if (!s?.value) return rep({ error: "réception non configurée" }, 503);
   const fourni = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
   if (!egal(fourni, String(s.value))) return rep({ error: "non autorisé" }, 401);
@@ -215,11 +232,11 @@ Deno.serve(async (req: Request) => {
   if (!corps || !Array.isArray(corps.items)) return rep({ error: "format inattendu" }, 400);
 
   const travaux: Promise<unknown>[] = [];
-  let acceptes = 0;
+  let acceptes = 0, echecs = 0;
   for (const m of corps.items.slice(0, 20)) {
     const jeton = trouverJeton(m);
     if (!jeton || scoreSpam(m) >= SPAM_MAX) continue;
-    const { data: a } = await admin.from("adresses_reception").select("user_id").eq("jeton", jeton).maybeSingle();
+    const a = await lire(() => admin.from("adresses_reception").select("user_id").eq("jeton", jeton).maybeSingle());
     if (!a) continue;
 
     const { count } = await admin.from("courriels_recus").select("id", { count: "exact", head: true })
@@ -234,7 +251,8 @@ Deno.serve(async (req: Request) => {
     if (error) {
       if (error.code === "23505") continue; /* déjà reçu : Brevo renvoie parfois deux fois */
       console.error("journal", error.message);
-      return rep({ error: "enregistrement impossible" }, 500); /* Brevo réessaiera */
+      echecs++;
+      continue;
     }
     acceptes++;
     travaux.push(traiter(admin, l.id, a.user_id, m));
@@ -243,5 +261,5 @@ Deno.serve(async (req: Request) => {
   /* Brevo n'attend pas la lecture : on répond, puis on analyse. */
   // @ts-ignore EdgeRuntime existe sur Supabase
   if (travaux.length) EdgeRuntime.waitUntil(Promise.allSettled(travaux));
-  return rep({ recus: corps.items.length, acceptes });
-});
+  return rep({ recus: corps.items.length, acceptes, echecs }, echecs ? 500 : 200);
+}
