@@ -76,13 +76,14 @@ window.springTo = function(el, props, done){
     if(typeof currentUser === "undefined" || !currentUser) return
     warnTimer = setTimeout(() => {
       warned = true
-      if(typeof toast === "function") toast("⏱️ Déconnexion dans 2 minutes par inactivité")
+      if(typeof toast === "function") toast(faceIdActif() ? "Verrouillage dans 2 minutes" : "Déconnexion dans 2 minutes par inactivité")
     }, TIMEOUT_MS - WARN_MS)
     timer = setTimeout(async () => {
       try{
+        if(faceIdActif() && !isLocalDemo()){ verrouiller(); return }
         if(typeof supa !== "undefined" && supa) await supa.auth.signOut()
         if(typeof toast === "function") toast("Session expirée — reconnectez-vous")
-        if(typeof go === "function") go("p-login")
+        openSocialAuth("login")
       }catch(e){}
     }, TIMEOUT_MS)
   }

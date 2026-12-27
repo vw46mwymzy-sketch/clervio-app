@@ -1,56 +1,58 @@
 /* ══ PASSWORD ══════════════════════════════════════ */
 function togglePw(){const i=document.getElementById('pwin'),eo=document.getElementById('eo'),ec=document.getElementById('ec');i.type=i.type==='password'?(eo.style.display='none',ec.style.display='block','text'):(eo.style.display='block',ec.style.display='none','password')}
 
-/* ══ FACE ID ═══════════════════════════════════════ */
-/* ══ PORTE BLINDÉE — Animation séquencée ══════════════ */
-function animateDoor(onComplete){
-  const ov  = document.getElementById('fov')
-  const st  = document.getElementById('fst')
-  const L   = document.getElementById('door-left')
-  const R   = document.getElementById('door-right')
-  const shk = document.getElementById('lock-shackle')
-  const chk = document.getElementById('door-check')
-
-  if(!ov) return
-  ov.classList.add('on')
-
-  // Reset état
-  if(L) L.style.transform = 'none'
-  if(R) R.style.transform = 'none'
-  if(shk) shk.style.transform = 'none'
-  if(chk) chk.style.opacity = '0'
-  if(st) { st.textContent = 'Vérification…'; st.style.color = '' }
-
-  // Étape 1 (0.6s) — anse se lève
-  setTimeout(()=>{
-    if(shk) shk.style.transform = 'translateY(-9px)'
-    if(st) st.textContent = 'Déverrouillage…'
-  }, 600)
-
-  // Étape 2 (1.4s) — panneaux s'ouvrent
-  setTimeout(()=>{
-    if(L) L.style.transform = 'perspective(400px) rotateY(-55deg)'
-    if(R) R.style.transform = 'perspective(400px) rotateY(55deg)'
-    if(st) st.textContent = 'Accès accordé'
-    if(st) st.style.color = 'var(--grn)'
-  }, 1400)
-
-  // Étape 3 (1.9s) — checkmark apparaît
-  setTimeout(()=>{
-    if(chk) chk.style.opacity = '1'
-  }, 1900)
-
-  // Étape 4 (2.8s) — fermeture
-  setTimeout(()=>{
-    ov.classList.remove('on')
-    if(L) L.style.transform = 'none'
-    if(R) R.style.transform = 'none'
-    if(shk) shk.style.transform = 'none'
-    if(chk) chk.style.opacity = '0'
-    if(st){ st.textContent = 'Vérification en cours…'; st.style.color = '' }
-    if(onComplete) onComplete()
-  }, 2800)
+/* ══ FACE ID ═══════════════════════════════════════
+   Un verrou d'écran, facultatif : le compte reste ouvert par Google ou par e-mail,
+   Face ID protège l'accès à l'écran sur cet appareil. Une fois activé, il est demandé
+   à l'ouverture, puis au retour après cinq minutes d'absence. */
+const VERROU = { actif:false, retour:null, ensuite:null }
+const PAGES_SOUS_VERROU = ['p-faceid-reconnect','p-ob2','p-login','p-forgot','p-reset-password']
+function faceIdActif(){
+  try{ return !!localStorage.getItem('clervio-faceid') && !!window.PublicKeyCredential && !!navigator.credentials }catch(e){ return false }
 }
+/* Change d'écran sans relancer son contenu : une saisie en cours est conservée */
+function montrerPage(id){
+  document.querySelectorAll('.pg').forEach(p => p.classList.toggle('on', p.id === id))
+}
+function verrouiller(){
+  if(VERROU.actif) return
+  const page = document.querySelector('.pg.on')?.id
+  VERROU.actif = true
+  VERROU.ensuite = null
+  VERROU.retour = ['p-splash','p-ob1','p-ob2','p-login'].includes(page) ? null : page
+  document.documentElement.classList.add('verrouille')
+  go('p-faceid-reconnect')
+}
+function leverVerrou(){
+  VERROU.actif = false
+  document.documentElement.classList.remove('verrouille')
+}
+function ouvrirApresVerrou(){
+  const { retour, ensuite } = VERROU
+  leverVerrou()
+  if(ensuite) go(ensuite)
+  else if(retour) montrerPage(retour)
+  else go('p-home')
+}
+/* Face ID refusé ou clé effacée : on repasse par la connexion normale */
+async function autreConnexion(){
+  leverVerrou()
+  try{ if(supa) await supa.auth.signOut({ scope:'local' }) }catch(e){}
+  openSocialAuth('login')
+}
+function desactiverFaceID(){
+  try{ localStorage.removeItem('clervio-faceid') }catch(e){}
+  toast('Face ID désactivé')
+  go('p-profile')
+}
+;(function(){
+  let cache = 0
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){ cache = Date.now(); return }
+    if(cache && Date.now() - cache > 300000 && typeof currentUser !== 'undefined' && currentUser && !isLocalDemo() && faceIdActif()) verrouiller()
+    cache = 0
+  })
+})()
 
 function bytesToBase64Url(bytes){
   let binary = ''
@@ -98,8 +100,8 @@ async function activateFaceID(){
     })
     if(!credential) throw new Error('Aucun identifiant créé')
     localStorage.setItem('clervio-faceid', bytesToBase64Url(credential.rawId))
-    toast('✓ Déverrouillage biométrique activé')
-    animateDoor(()=>go('p-home'))
+    toast('Face ID activé')
+    go('p-home')
   }catch(error){
     console.warn('Biometric setup:', error)
     toast(error?.name === 'NotAllowedError' ? 'Activation annulée' : 'Biométrie non disponible')
@@ -110,14 +112,14 @@ async function activateFaceID(){
 async function doFaceIDReconnect(){
   const credentialId = localStorage.getItem('clervio-faceid')
   if(!credentialId || !window.PublicKeyCredential || !navigator.credentials){
-    openEmailAuth('login')
+    autreConnexion()
     return
   }
   try{
     // Une session Supabase valide reste obligatoire : la biométrie ne remplace pas le compte.
-    if(!supa){ openEmailAuth('login'); return }
+    if(!supa){ toast('Pas de connexion. Réessayez.'); return }
     const { data: { session } } = await supa.auth.getSession()
-    if(!session){ openEmailAuth('login'); return }
+    if(!session){ autreConnexion(); return }
     const assertion = await navigator.credentials.get({
       publicKey: {
         challenge: crypto.getRandomValues(new Uint8Array(32)),
@@ -127,7 +129,7 @@ async function doFaceIDReconnect(){
       }
     })
     if(!assertion) throw new Error('Vérification impossible')
-    animateDoor(()=>go('p-home'))
+    ouvrirApresVerrou()
   }catch(error){
     console.warn('Biometric unlock:', error)
     toast(error?.name === 'NotAllowedError' ? 'Déverrouillage annulé' : 'Vérification impossible')
@@ -169,11 +171,9 @@ function startFaceID(){
         }catch(e){}
       }
 
-      var nom = (profil && (profil.full_name || profil.name)) || (email ? email.split('@')[0] : '') || 'Votre compte';
+      var nom = String((profil && (profil.full_name || profil.name)) || '').split(' ')[0];
       var elNom = document.getElementById('reconnect-name');
       if (elNom) elNom.textContent = nom;
-      var elAvatar = document.querySelector('#p-faceid-reconnect .sr');
-      if (elAvatar) elAvatar.textContent = (nom.trim().charAt(0) || 'C').toUpperCase();
     }catch(e){}
   }
 
@@ -183,6 +183,11 @@ function startFaceID(){
     var w = function(id){
       var r = orig.apply(window, arguments);
       if (id === 'p-faceid-reconnect') setTimeout(remplirReconnexion, 30);
+      if (id === 'p-faceid-prompt'){
+        var oui = faceIdActif();
+        document.getElementById('faceid-activer').hidden = oui;
+        document.getElementById('faceid-retirer').hidden = !oui;
+      }
       return r;
     };
     w.__reconnexion = true;

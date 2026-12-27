@@ -202,6 +202,7 @@
   var origine = window.go;
   window.go = function(id){
     var r = origine.apply(window, arguments);
+    if (VERROU.actif && id !== 'p-faceid-reconnect') return r;   /* écran retenu par Face ID */
     installer(id);
     return r;
   };

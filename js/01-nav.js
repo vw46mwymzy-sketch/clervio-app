@@ -15,6 +15,7 @@ document.querySelectorAll('.navslot').forEach(s=>s.innerHTML=NH)
 const NM={'p-home':'ni-home','p-orders':'ni-orders','p-vault':'ni-vault','p-ai':'ni-ai','p-profile':'ni-profile'}
 
 function go(id){
+  if(VERROU.actif && !PAGES_SOUS_VERROU.includes(id)){ VERROU.ensuite = id; return }
   // Mettre à jour le profil si nécessaire
   try{
     if(id === 'p-profile' && currentUser){
