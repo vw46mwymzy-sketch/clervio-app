@@ -15,14 +15,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="CLERVIO — L'ordre silencieux de vos achats">
 <meta property="og:description" content="Centralisez vos commandes, garanties et abonnements. Détection automatique, alertes intelligentes, coffre-fort sécurisé.">
-<meta property="og:image" content="https://clervio-app.vercel.app/icons/icon-512.png">
-<meta property="og:url" content="https://clervio-app.vercel.app">
+<meta property="og:image" content="https://clervio.app/site/partage.png">
+<meta property="og:url" content="https://clervio.app/">
+<link rel="canonical" href="https://clervio.app/">
+<meta name="description" content="Photographiez une facture : Clervio surveille le retour et la garantie, puis prépare la lettre quand il faut agir. Gratuit pour commencer.">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="CLERVIO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CLERVIO — L'ordre silencieux de vos achats">
 <meta name="twitter:description" content="Centralisez vos commandes, garanties et abonnements.">
-<meta name="twitter:image" content="https://clervio-app.vercel.app/icons/icon-512.png">
+<meta name="twitter:image" content="https://clervio.app/site/partage.png">
 <meta name="keywords" content="garanties, abonnements, commandes, achats, gestion, coffre-fort, factures">
 <meta name="author" content="CLERVIO">
 <meta name="robots" content="index, follow">
@@ -34,7 +36,7 @@
 <meta name="theme-color" content="#06050A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<title>CLERVIO</title>
+<title>Clervio : vos achats, garanties et abonnements</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400;500;600&family=DM+Sans:wght@200;300;400;500&display=swap&text=0123456789.,%E2%82%AC" rel="stylesheet">
 <style>
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -1442,6 +1444,7 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 #p-ob1 .ob1-sec{display:block;width:100%;height:58px;margin-top:13px;border-radius:100px;cursor:pointer;background:none;border:1px solid rgba(201,168,76,.32);color:var(--cr);font-family:'Inter',sans-serif;font-size:15.5px;font-weight:400;transition:transform .25s var(--e1), background .25s var(--e1), border-color .25s var(--e1);animation:ob1rise .8s var(--e2) .74s both;}
 #p-ob1 .ob1-sec:hover{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.05);}
 #p-ob1 .ob1-sec:active{transform:scale(.99);}
+#p-ob1 .ob1-site{display:block;text-align:center;margin-top:12px;padding:12px 0;color:var(--d1);font-size:14px;text-underline-offset:4px;}
 </style>
 <div class="pg" id="p-ob1">
   <div class="sc">
@@ -1456,6 +1459,7 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
       <footer class="ob1-foot">
         <button class="ob1-cta" onclick="go('p-ob2')">Commencer gratuitement</button>
         <button class="ob1-sec" onclick="returningUser()">J'ai déjà un compte</button>
+        <a class="ob1-site" href="/decouvrir">Calculer mes délais et lire les guides</a>
         <button id="ob1-pro" onclick="go('p-pro')" style="display:none;width:100%;background:none;border:none;cursor:pointer;margin-top:18px;padding:6px 0;color:rgba(237,224,200,.34);font-size:12.5px;font-family:inherit;letter-spacing:.01em;">Vous êtes une entreprise ?</button>
       </footer>
 
