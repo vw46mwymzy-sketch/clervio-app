@@ -161,6 +161,7 @@
   function afficherLettre(titre, texte, orderIdPourSuivi){
     var ancien = document.getElementById('agir-overlay');
     if (ancien) ancien.remove();
+    if (window.mesurer) window.mesurer('lettre_ouverte', { demo: typeof isLocalDemo === 'function' && isLocalDemo() });
 
     var ov = document.createElement('div');
     ov.id = 'agir-overlay';

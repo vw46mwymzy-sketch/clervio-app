@@ -110,6 +110,7 @@
     if (!s) return;
     if (jours(s.renewAt) === null){ toast('Ajoutez d’abord la date de renouvellement'); return; }
     if (jours(s.renewAt) <= 0){ toast('Cette date de renouvellement est passée'); return; }
+    window.mesurer('rappel_cree');
     var k = await import('/site/echeances.js');
     var a = new Date(), jour = new Date(Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()));
     var texte = k.agenda([{ id:'renouvellement', date:k.lire(String(s.renewAt).slice(0, 10)), titre:'Renouvellement : ' + String(s.name).replace(/[\\;,\r\n]+/g, ' '), avance:30 }], jour);

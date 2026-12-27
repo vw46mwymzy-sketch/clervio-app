@@ -88,10 +88,11 @@
       updateScanProgress(100, 'Lecture terminée');
 
       if (d.type === 'subscription' && Number(d.confidence) >= 0.7){
-        await loadVaultData(); dire('Abonnement ajouté.'); goVaultTab('subs'); return;
+        window.mesurer('facture_ajoutee', { type:'abonnement', source:'texte' }); await loadVaultData(); dire('Abonnement ajouté.'); goVaultTab('subs'); return;
       }
       var o = await supa.from('orders').select('id').eq('user_id', currentUser.id).eq('raw_email_id', id).maybeSingle();
       if (o && o.data){
+        window.mesurer('facture_ajoutee', { type:'achat', source:'texte' });
         ORDS = await fetchOrders();
         try{ updateDashboardStats(buildLocalDashboardStats()); }catch(e){}
         dire('Achat ajouté.'); showOrd(o.data.id); return;

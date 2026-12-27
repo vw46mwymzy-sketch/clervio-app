@@ -122,6 +122,7 @@ function exitLocalDemo(){
 }
 
 async function loginDemo(){
+  mesurer('demo_ouverte')
   const buttons = Array.from(document.querySelectorAll('button')).filter(button => button.textContent.includes('démonstration'))
   buttons.forEach(button => { button.textContent='Préparation…'; button.disabled=true })
   try{
