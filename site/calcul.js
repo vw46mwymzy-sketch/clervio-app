@@ -1,4 +1,4 @@
-import { agenda, echeances, enClair, iso, lire, reste } from './echeances.js';
+import { agenda, echeances, enClair, iso, lire, plusJours, reste } from './echeances.js';
 
 const f = document.getElementById('achat');
 const $ = (id) => document.getElementById(id);
@@ -29,12 +29,16 @@ function ligne(id, fin, recu) {
   l.classList.toggle('passe', fin < jour);
   afficher(l.querySelector('dd'), enClair(fin));
   const part = Math.max(0, Math.min(1, (fin - jour) / (fin - recu)));
-  l.querySelector('.jauge').style.setProperty('--r', part);
+  l.querySelector('.graduation').style.setProperty('--r', part);
   l.querySelector('small').textContent = reste(fin, jour);
   return part;
 }
 
-function calculer() {
+const age = $('age'), LARGE = +age.max;
+function calculer(ev) {
+  /* la réglette et le champ de date se suivent l'un l'autre */
+  if (ev?.target === age) f.recu.value = iso(plusJours(jour, age.value - LARGE));
+  else { const d = lire(f.recu.value); if (d) age.value = Math.max(0, LARGE - Math.round((jour - d) / 86400000)); }
   const recu = lire(f.recu.value);
   const erreur = !recu ? 'Indiquez la date de réception.' : recu > jour ? 'Choisissez la date du jour ou une date passée.' : '';
   $('erreur').textContent = erreur;
@@ -42,20 +46,27 @@ function calculer() {
   $('resultat').hidden = !!erreur;
   if (erreur) return;
 
+  age.setAttribute('aria-valuetext', enClair(recu));
+  age.style.setProperty('--p', age.value / LARGE);
   const enLigne = f.lieu.value === 'ligne', neuf = f.etat.value === 'neuf';
   const e = echeances({ recu, enLigne, neuf });
 
-  let retour = 0;
-  if (enLigne) retour = ligne('l-retour', e.retractation, recu);
+  if (enLigne) ligne('l-retour', e.retractation, recu);
   else {
     $('l-retour').classList.remove('passe');
     afficher($('l-retour').querySelector('dd'), 'selon le magasin');
-    $('l-retour').querySelector('.jauge').style.setProperty('--r', 0);
+    $('l-retour').querySelector('.graduation').style.setProperty('--r', 0);
     $('l-retour').querySelector('small').textContent = 'la loi ne l’impose pas';
   }
   if (neuf) $('l-preuve').hidden = true; else ligne('l-preuve', e.presomption, recu);
-  const garantie = ligne('l-garantie', e.garantie, recu), facture = ligne('l-facture', e.facture, recu);
-  document.dispatchEvent(new CustomEvent('delais', { detail: [retour, garantie, facture] }));
+  ligne('l-garantie', e.garantie, recu);
+  ligne('l-facture', e.facture, recu);
+  /* les vraies dates s'impriment sur le ticket en 3D */
+  if (ev) document.dispatchEvent(new CustomEvent('delais', { detail: [
+    ['Changer d’avis', enLigne ? enClair(e.retractation) : 'selon le magasin'],
+    ['Garantie légale', enClair(e.garantie)],
+    ['Garder la facture', enClair(e.facture)],
+  ] }));
 
   rappels = [
     enLigne && { id: 'retour', date: e.retractation, titre: 'Dernier jour pour changer d’avis sur mon achat', avance: 2 },

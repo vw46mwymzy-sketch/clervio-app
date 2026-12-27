@@ -7,6 +7,8 @@ const SP = 'https://www.service-public.gouv.fr/particuliers/vosdroits/';
 export const GUIDES = [
   {
     slug: 'garantie-legale',
+    chiffre: ['2', 'ans'],
+    frise: [['Livraison', 'La garantie commence le jour où vous recevez le produit.'], ['12 mois', 'Occasion : jusqu’ici, vous n’avez rien à prouver.'], ['2 ans', 'Neuf ou occasion : dernier jour pour agir.']],
     titre: 'Appareil en panne : la garantie légale de 2 ans',
     resume: 'Qui contacter, quoi demander et quand exiger un remboursement.',
     description: 'Un appareil tombe en panne moins de 2 ans après l’achat ? Le vendeur doit le réparer ou le remplacer. Délais, exceptions et lettre prête à envoyer.',
@@ -55,6 +57,8 @@ Vous trouverez ci-joint une copie de la facture.
   },
   {
     slug: 'retractation',
+    chiffre: ['14', 'jours'],
+    frise: [['Réception', 'Le décompte part du lendemain.'], ['Jour 14', 'Dernier jour pour prévenir le vendeur.'], ['14 jours après', 'Le produit doit être renvoyé et le vendeur doit rembourser.']],
     titre: 'Renvoyer un achat en ligne : vos 14 jours',
     resume: 'Quand le délai commence, qui paie le retour, quand vous êtes remboursé.',
     description: 'Vous avez 14 jours pour changer d’avis sur un achat en ligne, sans vous justifier. Calcul du délai, frais de retour, exceptions et lettre type.',
@@ -99,6 +103,8 @@ Je vous renvoie le produit dans les 14 jours suivant ce message.
   },
   {
     slug: 'colis-en-retard',
+    chiffre: ['30', 'jours'],
+    frise: [['Commande', 'Une date vous est annoncée, ou non.'], ['30 jours', 'Sans date annoncée, livraison au plus tard.'], ['Dernier délai', 'Vous le fixez par écrit. Passé ce jour, vous annulez.'], ['14 jours après', 'L’argent doit être rendu.']],
     titre: 'Colis en retard ou jamais reçu : être remboursé',
     resume: 'Relancer, fixer un dernier délai, annuler la commande.',
     description: 'Commande en retard ou colis perdu : le vendeur est responsable jusqu’à la remise en mains propres. Démarche en deux messages, délais et lettres types.',
@@ -138,6 +144,8 @@ Passé ce délai, j’annulerai la commande. Vous devrez alors me rembourser la 
   },
   {
     slug: 'resilier-abonnement',
+    chiffre: ['3', 'clics'],
+    frise: [['31 mars', 'Exemple : contrat d’un an, préavis de 3 mois.'], ['Octobre ou novembre', 'On doit vous rappeler que vous pouvez refuser.'], ['31 décembre', 'Dernier jour pour résilier.'], ['31 mars suivant', 'Sinon, le contrat repart.']],
     titre: 'Résilier un abonnement sans payer un an de plus',
     resume: 'La résiliation en ligne, le préavis et le rappel que l’on vous doit.',
     description: 'Résiliation en 3 clics, préavis, reconduction automatique : comment arrêter un abonnement, et quoi faire si l’on ne vous a pas prévenu du renouvellement.',
@@ -176,6 +184,8 @@ Je vous demande de me rembourser, dans un délai de 30 jours, les sommes corresp
   },
   {
     slug: 'conserver-factures',
+    chiffre: ['5', 'ans'],
+    frise: [['2 ans', 'Tickets : au moins le temps de la garantie.'], ['5 ans', 'Appareils, meubles, énergie, petits travaux.'], ['10 ans', 'Gros travaux.']],
     titre: 'Combien de temps garder ses factures',
     resume: 'Le tableau des durées, et ce que vaut une photo de ticket.',
     description: 'Ticket de caisse, électroménager, énergie, téléphone, travaux : combien de temps conserver chaque facture, et comment garder un ticket qui s’efface.',
