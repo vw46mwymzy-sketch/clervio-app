@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#080709">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/site/polices/gelasio.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/site/polices/dmsans.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Clervio","url":"https://clervio.app","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
@@ -29,12 +29,13 @@
 <a class="bouton" href="/">Ouvrir l’appli</a>
 </nav></header>
 <main id="contenu">
-<section class="ouverture"><div class="large">
+<section class="ouverture"><canvas class="ciel" aria-hidden="true"></canvas><canvas class="ciel devant" aria-hidden="true"></canvas><div class="large">
 <div class="mots">
-<h1>Le ticket s’efface. Vos droits restent.</h1>
+<h1><span class="un">Le ticket s’efface.</span> <span class="deux">Vos droits restent.</span></h1>
 <p class="intro">Donnez la date de votre achat : voici jusqu’à quand vous pouvez le renvoyer ou le faire réparer gratuitement.</p>
 </div>
-<div class="ticket">
+<div class="porte"><div class="ticket">
+<i class="rayon"></i>
 <div class="efface" aria-hidden="true"><div><span>MACHINE A CAFE</span><span>189,90</span></div><div><span>CB SANS CONTACT</span><span>189,90</span></div><div><span>MERCI DE VOTRE VISITE</span></div></div>
 <form id="achat">
 <div class="champ"><label for="recu">Reçu ou acheté le</label><input type="date" id="recu" name="recu" required aria-describedby="erreur"></div>
@@ -44,33 +45,25 @@
 </form>
 <div id="resultat">
 <dl aria-live="polite">
-<div id="l-retour"><dt>Changer d’avis</dt><dd></dd><small></small></div>
-<div id="l-preuve"><dt>Panne, sans rien prouver</dt><dd></dd><small></small></div>
-<div id="l-garantie"><dt>Garantie légale</dt><dd></dd><small></small></div>
-<div id="l-facture"><dt>Garder la facture</dt><dd></dd><small></small></div>
+<div id="l-retour"><dt>Changer d’avis</dt><dd><span class="cache"></span><span aria-hidden="true"></span></dd><small></small><div class="jauge" aria-hidden="true"><i></i></div></div>
+<div id="l-preuve"><dt>Panne, sans rien prouver</dt><dd><span class="cache"></span><span aria-hidden="true"></span></dd><small></small><div class="jauge" aria-hidden="true"><i></i></div></div>
+<div id="l-garantie"><dt>Garantie légale</dt><dd><span class="cache"></span><span aria-hidden="true"></span></dd><small></small><div class="jauge" aria-hidden="true"><i></i></div></div>
+<div id="l-facture"><dt>Garder la facture</dt><dd><span class="cache"></span><span aria-hidden="true"></span></dd><small></small><div class="jauge" aria-hidden="true"><i></i></div></div>
 </dl>
 <button type="button" id="agenda">Ajouter à mon agenda</button>
 </div>
 <noscript><p>Activez JavaScript pour calculer vos dates.</p></noscript>
 <p class="note">Pour un achat à un vendeur professionnel en France. Certains produits ne se renvoient pas : <a href="/guides/retractation">voir les exceptions</a>. Rien n’est envoyé ni enregistré.</p>
-</div>
+</div></div>
+<button class="pause" type="button" hidden>Arrêter les animations</button>
 </div></section>
 
-<section class="bloc"><div class="large">
+<section class="scene"><div class="large plateau">
 <h2>Ce que Clervio fait de vos tickets</h2>
-<ol class="etapes">
-<li><h3>Vous le photographiez</h3><p>Ou vous collez l’e-mail de commande. Le marchand, le prix et les dates sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
-<li><h3>Il compte les jours</h3><p>Fin du retour, fin de garantie, prochain prélèvement : l’appli met en avant ce qui arrive à échéance.</p></li>
-<li><h3>Il prépare la lettre</h3><p>Panne, colis perdu, remboursement qui traîne : la réclamation est rédigée avec les informations de votre achat.</p></li>
-</ol>
-</div></section>
-
-<section class="bloc"><div class="large duo">
-<div>
-<h2>Le plus dur est déjà écrit</h2>
-<p class="chapo">Votre appareil lâche au bout de 14 mois. Le vendeur parle d’une garantie expirée. Clervio sait que vous avez encore 10 mois et rédige la demande. Vous relisez, puis vous l’envoyez vous-même.</p>
-<div class="appel"><a class="bouton" href="/">Ouvrir Clervio</a><a href="/?demo=1">Voir une démonstration sans compte</a></div>
-</div>
+<div class="visuel">
+<div class="v-ticket" aria-hidden="true"><div>MAGASIN</div><div>24/10/2025</div><div>&nbsp;</div><div><span>MACHINE</span><span>189,90</span></div><div>A CAFE</div><div>&nbsp;</div><div><span>TOTAL</span><span>189,90</span></div><div>CB</div><i class="rayon"></i></div>
+<div class="v-donnees" aria-hidden="true"><div style="--n:0"><span>Achat</span><b>Machine à café</b></div><div style="--n:1"><span>Reçu le</span><b>24 octobre 2025</b></div><div style="--n:2"><span>Prix</span><b>189,90 €</b></div><div style="--n:3"><span>Garantie</span><b>24 octobre 2027</b></div></div>
+<div class="v-temps" aria-hidden="true"><strong>730</strong><span>jours de garantie restants</span><em>24 octobre 2025</em><div class="regle"><i></i></div></div>
 <div class="lettre" role="img" aria-label="Exemple de lettre préparée par Clervio">Objet : garantie légale de conformité
 
 Madame, Monsieur,
@@ -78,12 +71,23 @@ Madame, Monsieur,
 J’ai reçu le 24 octobre 2025 une machine à café achetée 189,90 € dans votre magasin. Depuis le 20 décembre 2026, elle ne chauffe plus.
 
 Je vous demande sa réparation, sans frais et sous 30 jours, au titre de la garantie légale de conformité.</div>
+</div>
+<ol class="etapes">
+<li class="actif"><h3>Vous le photographiez</h3><p>Ou vous collez l’e-mail de commande. Le marchand, le prix et les dates sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
+<li><h3>Il compte les jours</h3><p>Fin du retour, fin de garantie, prochain prélèvement : l’appli met en avant ce qui arrive à échéance.</p></li>
+<li><h3>Il prépare la lettre</h3><p>L’appareil lâche au bout de 14 mois ? La garantie court encore. La demande est rédigée ; vous la relisez et vous l’envoyez vous-même.</p></li>
+</ol>
+</div></section>
+
+<section class="bloc"><div class="large">
+<h2>Essayez sur un vrai ticket</h2>
+<div class="appel"><a class="bouton" href="/">Ouvrir Clervio</a><a href="/?demo=1">Voir une démonstration sans compte</a></div>
 </div></section>
 
 <section class="bloc"><div class="large">
 <h2>Vos droits, sans jargon</h2>
 <p class="chapo">Des guides courts, avec leurs sources officielles et une lettre à copier.</p>
-<ul class="liste"><li><a href="/guides/garantie-legale"><strong>Appareil en panne : la garantie légale de 2 ans</strong><span>Qui contacter, quoi demander et quand exiger un remboursement.</span></a></li><li><a href="/guides/retractation"><strong>Renvoyer un achat en ligne : vos 14 jours</strong><span>Quand le délai commence, qui paie le retour, quand vous êtes remboursé.</span></a></li><li><a href="/guides/colis-en-retard"><strong>Colis en retard ou jamais reçu : être remboursé</strong><span>Relancer, fixer un dernier délai, annuler la commande.</span></a></li><li><a href="/guides/resilier-abonnement"><strong>Résilier un abonnement sans payer un an de plus</strong><span>La résiliation en ligne, le préavis et le rappel que l’on vous doit.</span></a></li><li><a href="/guides/conserver-factures"><strong>Combien de temps garder ses factures</strong><span>Le tableau des durées, et ce que vaut une photo de ticket.</span></a></li></ul>
+<ul class="liste"><li><a href="/guides/garantie-legale"><strong style="view-transition-name:g-garantie-legale">Appareil en panne : la garantie légale de 2 ans</strong><span>Qui contacter, quoi demander et quand exiger un remboursement.</span></a></li><li><a href="/guides/retractation"><strong style="view-transition-name:g-retractation">Renvoyer un achat en ligne : vos 14 jours</strong><span>Quand le délai commence, qui paie le retour, quand vous êtes remboursé.</span></a></li><li><a href="/guides/colis-en-retard"><strong style="view-transition-name:g-colis-en-retard">Colis en retard ou jamais reçu : être remboursé</strong><span>Relancer, fixer un dernier délai, annuler la commande.</span></a></li><li><a href="/guides/resilier-abonnement"><strong style="view-transition-name:g-resilier-abonnement">Résilier un abonnement sans payer un an de plus</strong><span>La résiliation en ligne, le préavis et le rappel que l’on vous doit.</span></a></li><li><a href="/guides/conserver-factures"><strong style="view-transition-name:g-conserver-factures">Combien de temps garder ses factures</strong><span>Le tableau des durées, et ce que vaut une photo de ticket.</span></a></li></ul>
 </div></section>
 
 <section class="bloc"><div class="large duo">
@@ -108,6 +112,7 @@ Je vous demande sa réparation, sans frais et sous 30 jours, au titre de la gar
 <ul><li><a href="/guides/garantie-legale">Appareil en panne</a></li><li><a href="/guides/retractation">Renvoyer un achat en ligne</a></li><li><a href="/guides/colis-en-retard">Colis en retard ou jamais reçu</a></li><li><a href="/guides/resilier-abonnement">Résilier un abonnement sans payer un an de plus</a></li><li><a href="/guides/conserver-factures">Combien de temps garder ses factures</a></li></ul>
 <ul><li><a href="/decouvrir">Découvrir Clervio</a></li><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/terms.html">Conditions et éditeur</a></li><li><a href="mailto:contact@clervio.app">contact@clervio.app</a></li></ul>
 </div></footer>
+<script type="module" src="/site/mouvement.js"></script>
 <script type="module" src="/site/calcul.js"></script>
 </body>
 </html>

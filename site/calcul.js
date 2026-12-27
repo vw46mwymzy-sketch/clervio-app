@@ -5,13 +5,33 @@ const $ = (id) => document.getElementById(id);
 const n = new Date();
 const jour = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
 let rappels = [];
+const calme = () => matchMedia('(prefers-reduced-motion:reduce)').matches || document.documentElement.classList.contains('calme');
 
-function ligne(id, fin) {
+/* La date se décode à l'écran ; les lecteurs d'écran reçoivent directement la valeur finale */
+const minuteurs = new WeakMap();
+function afficher(dd, texte) {
+  const [lu, vu] = dd.children;
+  if (lu.textContent === texte) return;
+  lu.textContent = texte;
+  cancelAnimationFrame(minuteurs.get(dd));
+  if (calme()) { vu.textContent = texte; return; }
+  const debut = performance.now(), hasard = '0123456789/:-';
+  (function image(t) {
+    const fixe = Math.max(0, Math.floor((t - debut - 250) / 28));
+    vu.textContent = [...texte].map((c, i) => (i < fixe || c === ' ' ? c : hasard[Math.floor(Math.random() * hasard.length)])).join('');
+    if (fixe < texte.length) minuteurs.set(dd, requestAnimationFrame(image));
+  })(debut);
+}
+
+function ligne(id, fin, recu) {
   const l = $(id);
   l.hidden = false;
   l.classList.toggle('passe', fin < jour);
-  l.querySelector('dd').textContent = enClair(fin);
+  afficher(l.querySelector('dd'), enClair(fin));
+  const part = Math.max(0, Math.min(1, (fin - jour) / (fin - recu)));
+  l.querySelector('.jauge').style.setProperty('--r', part);
   l.querySelector('small').textContent = reste(fin, jour);
+  return part;
 }
 
 function calculer() {
@@ -25,15 +45,17 @@ function calculer() {
   const enLigne = f.lieu.value === 'ligne', neuf = f.etat.value === 'neuf';
   const e = echeances({ recu, enLigne, neuf });
 
-  if (enLigne) ligne('l-retour', e.retractation);
+  let retour = 0;
+  if (enLigne) retour = ligne('l-retour', e.retractation, recu);
   else {
     $('l-retour').classList.remove('passe');
-    $('l-retour').querySelector('dd').textContent = 'selon le magasin';
+    afficher($('l-retour').querySelector('dd'), 'selon le magasin');
+    $('l-retour').querySelector('.jauge').style.setProperty('--r', 0);
     $('l-retour').querySelector('small').textContent = 'la loi ne l’impose pas';
   }
-  if (neuf) $('l-preuve').hidden = true; else ligne('l-preuve', e.presomption);
-  ligne('l-garantie', e.garantie);
-  ligne('l-facture', e.facture);
+  if (neuf) $('l-preuve').hidden = true; else ligne('l-preuve', e.presomption, recu);
+  const garantie = ligne('l-garantie', e.garantie, recu), facture = ligne('l-facture', e.facture, recu);
+  document.dispatchEvent(new CustomEvent('delais', { detail: [retour, garantie, facture] }));
 
   rappels = [
     enLigne && { id: 'retour', date: e.retractation, titre: 'Dernier jour pour changer d’avis sur mon achat', avance: 2 },

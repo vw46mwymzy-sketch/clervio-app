@@ -37,7 +37,7 @@ function page({ chemin, titre, description, corps, script = '', donnees }) {
 <meta name="theme-color" content="#080709">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/site/polices/gelasio.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/site/polices/dmsans.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site/site.css">
 ${donnees ? `<script type="application/ld+json">${JSON.stringify(donnees)}</script>\n` : ''}</head>
 <body>
@@ -60,12 +60,12 @@ ${script}</body>
 `;
 }
 
-const listeGuides = (t = 'h2') => `<ul class="liste">${GUIDES.map((g) => `<li><a href="/guides/${g.slug}"><strong>${g.titre}</strong><span>${g.resume}</span></a></li>`).join('')}</ul>`;
+const listeGuides = (t = 'h2') => `<ul class="liste">${GUIDES.map((g) => `<li><a href="/guides/${g.slug}"><strong style="view-transition-name:g-${g.slug}">${g.titre}</strong><span>${g.resume}</span></a></li>`).join('')}</ul>`;
 
 /* ── Présentation ── */
 const choix = (nom, legende, options) => `<fieldset><legend>${legende}</legend>${options.map(([v, l], i) =>
   `<label class="choix"><input type="radio" name="${nom}" value="${v}"${i ? '' : ' checked'}><span>${l}</span></label>`).join('')}</fieldset>`;
-const echeance = (id, nom) => `<div id="${id}"><dt>${nom}</dt><dd></dd><small></small></div>`;
+const echeance = (id, nom) => `<div id="${id}"><dt>${nom}</dt><dd><span class="cache"></span><span aria-hidden="true"></span></dd><small></small><div class="jauge" aria-hidden="true"><i></i></div></div>`;
 
 ecrire('decouvrir/index.html', page({
   chemin: '/decouvrir',
@@ -76,13 +76,14 @@ ecrire('decouvrir/index.html', page({
     applicationCategory: 'FinanceApplication', operatingSystem: 'Web', inLanguage: 'fr',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   },
-  script: '<script type="module" src="/site/calcul.js"></script>\n',
-  corps: `<section class="ouverture"><div class="large">
+  script: '<script type="module" src="/site/mouvement.js"></script>\n<script type="module" src="/site/calcul.js"></script>\n',
+  corps: `<section class="ouverture"><canvas class="ciel" aria-hidden="true"></canvas><canvas class="ciel devant" aria-hidden="true"></canvas><div class="large">
 <div class="mots">
-<h1>Le ticket s’efface. Vos droits restent.</h1>
+<h1><span class="un">Le ticket s’efface.</span> <span class="deux">Vos droits restent.</span></h1>
 <p class="intro">Donnez la date de votre achat : voici jusqu’à quand vous pouvez le renvoyer ou le faire réparer gratuitement.</p>
 </div>
-<div class="ticket">
+<div class="porte"><div class="ticket">
+<i class="rayon"></i>
 <div class="efface" aria-hidden="true"><div><span>MACHINE A CAFE</span><span>189,90</span></div><div><span>CB SANS CONTACT</span><span>189,90</span></div><div><span>MERCI DE VOTRE VISITE</span></div></div>
 <form id="achat">
 <div class="champ"><label for="recu">Reçu ou acheté le</label><input type="date" id="recu" name="recu" required aria-describedby="erreur"></div>
@@ -101,24 +102,16 @@ ${echeance('l-facture', 'Garder la facture')}
 </div>
 <noscript><p>Activez JavaScript pour calculer vos dates.</p></noscript>
 <p class="note">Pour un achat à un vendeur professionnel en France. Certains produits ne se renvoient pas : <a href="/guides/retractation">voir les exceptions</a>. Rien n’est envoyé ni enregistré.</p>
-</div>
+</div></div>
+<button class="pause" type="button" hidden>Arrêter les animations</button>
 </div></section>
 
-<section class="bloc"><div class="large">
+<section class="scene"><div class="large plateau">
 <h2>Ce que Clervio fait de vos tickets</h2>
-<ol class="etapes">
-<li><h3>Vous le photographiez</h3><p>Ou vous collez l’e-mail de commande. Le marchand, le prix et les dates sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
-<li><h3>Il compte les jours</h3><p>Fin du retour, fin de garantie, prochain prélèvement : l’appli met en avant ce qui arrive à échéance.</p></li>
-<li><h3>Il prépare la lettre</h3><p>Panne, colis perdu, remboursement qui traîne : la réclamation est rédigée avec les informations de votre achat.</p></li>
-</ol>
-</div></section>
-
-<section class="bloc"><div class="large duo">
-<div>
-<h2>Le plus dur est déjà écrit</h2>
-<p class="chapo">Votre appareil lâche au bout de 14 mois. Le vendeur parle d’une garantie expirée. Clervio sait que vous avez encore 10 mois et rédige la demande. Vous relisez, puis vous l’envoyez vous-même.</p>
-<div class="appel"><a class="bouton" href="/">Ouvrir Clervio</a><a href="/?demo=1">Voir une démonstration sans compte</a></div>
-</div>
+<div class="visuel">
+<div class="v-ticket" aria-hidden="true"><div>MAGASIN</div><div>24/10/2025</div><div>&nbsp;</div><div><span>MACHINE</span><span>189,90</span></div><div>A CAFE</div><div>&nbsp;</div><div><span>TOTAL</span><span>189,90</span></div><div>CB</div><i class="rayon"></i></div>
+<div class="v-donnees" aria-hidden="true"><div style="--n:0"><span>Achat</span><b>Machine à café</b></div><div style="--n:1"><span>Reçu le</span><b>24 octobre 2025</b></div><div style="--n:2"><span>Prix</span><b>189,90 €</b></div><div style="--n:3"><span>Garantie</span><b>24 octobre 2027</b></div></div>
+<div class="v-temps" aria-hidden="true"><strong>730</strong><span>jours de garantie restants</span><em>24 octobre 2025</em><div class="regle"><i></i></div></div>
 <div class="lettre" role="img" aria-label="Exemple de lettre préparée par Clervio">Objet : garantie légale de conformité
 
 Madame, Monsieur,
@@ -126,6 +119,17 @@ Madame, Monsieur,
 J’ai reçu le 24 octobre 2025 une machine à café achetée 189,90 € dans votre magasin. Depuis le 20 décembre 2026, elle ne chauffe plus.
 
 Je vous demande sa réparation, sans frais et sous 30 jours, au titre de la garantie légale de conformité.</div>
+</div>
+<ol class="etapes">
+<li class="actif"><h3>Vous le photographiez</h3><p>Ou vous collez l’e-mail de commande. Le marchand, le prix et les dates sont lus pour vous ; vous vérifiez et vous corrigez.</p></li>
+<li><h3>Il compte les jours</h3><p>Fin du retour, fin de garantie, prochain prélèvement : l’appli met en avant ce qui arrive à échéance.</p></li>
+<li><h3>Il prépare la lettre</h3><p>L’appareil lâche au bout de 14 mois ? La garantie court encore. La demande est rédigée ; vous la relisez et vous l’envoyez vous-même.</p></li>
+</ol>
+</div></section>
+
+<section class="bloc"><div class="large">
+<h2>Essayez sur un vrai ticket</h2>
+<div class="appel"><a class="bouton" href="/">Ouvrir Clervio</a><a href="/?demo=1">Voir une démonstration sans compte</a></div>
 </div></section>
 
 <section class="bloc"><div class="large">
@@ -178,9 +182,9 @@ for (const g of GUIDES) {
       author: { '@type': 'Organization', name: 'Clervio', url: URL_SITE }, publisher: { '@type': 'Organization', name: 'Clervio' },
     },
     script: g.lettre ? '<script type="module" src="/site/copier.js"></script>\n' : '',
-    corps: `<article class="guide"><div class="colonne">
+    corps: `<div class="lecture" aria-hidden="true"></div><article class="guide"><div class="colonne">
 <p class="fil"><a href="/guides">Tous les guides</a></p>
-<h1>${g.titre}</h1>
+<h1 style="view-transition-name:g-${g.slug}">${g.titre}</h1>
 <p class="reponse">${g.reponse}</p>
 ${g.corps.trim().replace('{{LETTRE}}', () => lettre)}
 <aside class="encart"><h2>Vos dates, calculées pour vous</h2><p>Donnez la date de votre achat pour connaître vos délais, ou laissez Clervio les suivre.</p><div class="appel"><a class="bouton" href="/decouvrir#achat">Calculer mes délais</a><a href="/">Ouvrir l’appli</a></div></aside>
