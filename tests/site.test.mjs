@@ -50,7 +50,7 @@ test("agenda : seules les échéances à venir", () => {
 
 test("pages : liens internes valides, pas de balise oubliée", () => {
   const pages = fs.readdirSync("guides", { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => `guides/${x.name}/index.html`).concat("guides/index.html", "decouvrir/index.html");
-  assert.equal(pages.length, 7);
+  assert.equal(pages.length, 12);
   for (const p of pages) {
     const h = fs.readFileSync(p, "utf8");
     assert.ok(!/\{\{|undefined|\[object/.test(h), p);

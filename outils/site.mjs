@@ -14,7 +14,7 @@ const ecrire = (f, t) => {
   fs.writeFileSync(p, t);
 };
 /* Espaces insécables devant la ponctuation double et dans les nombres */
-const fr = (t) => t.replace(/ ([:;!?»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (ans?|jours?|mois|clics)\b/g, '$1\u00a0$2');
+const fr = (t) => t.replace(/ ([:;!?»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (ans?|jours?|mois|semaines|clics)\b/g, '$1\u00a0$2');
 const att = (t) => fr(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 function page({ chemin, titre, description, corps, script = '', donnees }) {
@@ -52,7 +52,7 @@ ${fr(corps)}
 </main>
 <footer class="pied"><div class="large">
 <div><p>Clervio range vos achats, suit leurs garanties et prépare vos réclamations. Les guides sont une information générale, pas un conseil juridique.</p></div>
-<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${fr(g.titre.split(' : ')[0])}</a></li>`).join('')}</ul>
+<ul>${GUIDES.slice(0, 5).map((g) => `<li><a href="/guides/${g.slug}">${fr(g.titre.split(' : ')[0])}</a></li>`).join('')}<li><a href="/guides">Tous les guides</a></li></ul>
 <ul><li><a href="/decouvrir">Découvrir Clervio</a></li><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/terms.html">Conditions et éditeur</a></li><li><a href="mailto:contact@clervio.app">contact@clervio.app</a></li></ul>
 </div><p class="signature" aria-hidden="true">CLERVIO</p></footer>
 ${script}</body>
@@ -60,7 +60,7 @@ ${script}</body>
 `;
 }
 
-const listeGuides = () => `<ul class="sommaire">${GUIDES.map((g) => `<li><a href="/guides/${g.slug}"><span class="cle">${g.chiffre[0]}<small>${g.chiffre[1]}</small></span><span class="mots"><strong style="view-transition-name:g-${g.slug}">${g.titre}</strong><span>${g.resume}</span></span></a></li>`).join('')}</ul>`;
+const listeGuides = (liste = GUIDES) => `<ul class="sommaire">${liste.map((g) => `<li><a href="/guides/${g.slug}"><span class="cle">${g.chiffre[0]}<small>${g.chiffre[1]}</small></span><span class="mots"><strong style="view-transition-name:g-${g.slug}">${g.titre}</strong><span>${g.resume}</span></span></a></li>`).join('')}</ul>`;
 const frise = (g) => `<ol class="frise">${g.frise.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol>`;
 
 /* ── Présentation ── */
@@ -122,8 +122,9 @@ ${echeance('l-facture', 'Garder la facture', 60)}
 </div></div></section>
 
 <section class="bloc"><div class="large">
-<div class="tete"><h2>Vos droits, sans jargon</h2><p>Des guides courts, avec leurs sources officielles et une lettre à copier.</p></div>
-${listeGuides()}
+<div class="tete"><h2>Vos droits, sans jargon</h2><p>Des guides courts, avec leurs sources et une lettre à copier.</p></div>
+${listeGuides(GUIDES.slice(0, 5))}
+<p class="suite"><a href="/guides">Voir les ${GUIDES.length} guides</a></p>
 </div></section>
 
 <section class="bloc offre"><div class="large">
@@ -149,6 +150,21 @@ ${listeGuides()}
 </div></section>`,
 }));
 
+/* Trois lectures proches de chaque guide */
+const VOISINS = {
+  'garantie-legale': ['vice-cache', 'produit-reconditionne', 'conserver-factures'],
+  'retractation': ['remboursement-en-retard', 'colis-en-retard', 'achat-entre-particuliers'],
+  'colis-en-retard': ['remboursement-en-retard', 'retractation', 'achat-entre-particuliers'],
+  'resilier-abonnement': ['essai-gratuit-payant', 'retractation', 'conserver-factures'],
+  'conserver-factures': ['garantie-legale', 'vice-cache', 'resilier-abonnement'],
+  'remboursement-en-retard': ['retractation', 'colis-en-retard', 'essai-gratuit-payant'],
+  'vice-cache': ['garantie-legale', 'achat-entre-particuliers', 'conserver-factures'],
+  'achat-entre-particuliers': ['vice-cache', 'colis-en-retard', 'produit-reconditionne'],
+  'produit-reconditionne': ['garantie-legale', 'retractation', 'vice-cache'],
+  'essai-gratuit-payant': ['resilier-abonnement', 'remboursement-en-retard', 'retractation'],
+};
+const voisins = (g) => VOISINS[g.slug].map((v) => { const x = GUIDES.find((k) => k.slug === v); if (!x) throw new Error(v); return x; });
+
 /* ── Guides ── */
 ecrire('guides/index.html', page({
   chemin: '/guides',
@@ -156,7 +172,7 @@ ecrire('guides/index.html', page({
   description: 'Vos droits après un achat, expliqués simplement : garantie de 2 ans, rétractation, colis en retard, abonnements et factures à garder.',
   corps: `<div class="guide index"><div class="large">
 <h1>Vos droits après un achat</h1>
-<p class="chapo">Des réponses courtes, des sources officielles et des lettres à copier.</p>
+<p class="chapo">Des réponses courtes, avec leurs sources et des lettres à copier.</p>
 ${listeGuides()}
 </div></div>`,
 }));
@@ -186,7 +202,8 @@ for (const g of GUIDES) {
 ${g.corps.trim().replace('{{LETTRE}}', () => lettre)}
 <aside class="encart"><h2>Vos dates, calculées pour vous</h2><p>Donnez la date de votre achat pour connaître vos délais, ou laissez Clervio les suivre.</p><div class="appel"><a class="bouton" href="/decouvrir#calcul">Calculer mes délais</a><a href="/">Ouvrir l’appli</a></div></aside>
 <div class="sources"><p>Règles vérifiées le ${VERIFIE.clair}. Information générale : votre cas peut relever d’une exception.</p><ul>${g.sources.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>
-</div></article>`,
+</div>
+<div class="large aussi"><h2>À lire aussi</h2>${listeGuides(voisins(g))}</div></article>`,
   }));
 }
 

@@ -215,4 +215,239 @@ Je vous demande de me rembourser, dans un délai de 30 jours, les sommes corresp
       ['Ministère de l’Économie, délais de conservation des papiers personnels', 'https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/quels-sont-les-delais-de-conservation-de-vos-papiers'],
     ],
   },
+  {
+    slug: 'remboursement-en-retard',
+    chiffre: ['50', '% en plus'],
+    frise: [['Vous prévenez', 'Le vendeur a 14 jours pour rembourser.'], ['10 jours de retard', 'La somme due augmente de 5 %.'], ['30 jours de retard', 'La majoration passe à 20 %.'], ['60 jours de retard', 'Elle atteint 50 %.']],
+    titre: 'Remboursement qui n’arrive pas : ce que le vendeur vous doit',
+    resume: 'Le délai à respecter, les pénalités automatiques et la relance à envoyer.',
+    description: 'Vous avez renvoyé un achat en ligne et l’argent ne revient pas ? Le vendeur a 14 jours, puis la somme augmente. Calcul des pénalités et lettre type.',
+    reponse: 'Après une rétractation, le vendeur a 14 jours pour vous rembourser. S’il tarde, la somme due augmente automatiquement : 5 % après 10 jours de retard, jusqu’à 50 % et plus après 60 jours.',
+    corps: `
+<h2>Vérifiez d’abord que le retard a commencé</h2>
+<p>Les 14 jours partent du jour où vous avez prévenu le vendeur que vous changiez d’avis. Mais il peut attendre d’avoir récupéré le produit, ou reçu la preuve que vous l’avez renvoyé. Retrouvez donc deux documents : votre message de rétractation et le reçu de dépôt du colis.</p>
+<h2>De combien la somme augmente</h2>
+<div class="defile"><table>
+<thead><tr><th scope="col">Retard du vendeur</th><th scope="col">Majoration</th></tr></thead>
+<tbody>
+<tr><td>Jusqu’à 10 jours</td><td>Taux d’intérêt légal</td></tr>
+<tr><td>De 10 à 20 jours</td><td>5 %</td></tr>
+<tr><td>De 20 à 30 jours</td><td>10 %</td></tr>
+<tr><td>De 30 à 60 jours</td><td>20 %</td></tr>
+<tr><td>De 60 à 90 jours</td><td>50 %</td></tr>
+<tr><td>Au-delà</td><td>5 points de plus par mois, jusqu’au prix du produit</td></tr>
+</tbody></table></div>
+<p>Exemple : pour 120 € remboursés avec 35 jours de retard, le vendeur doit 24 € de plus, soit 144 €.</p>
+<p>Cette majoration est due sans que vous ayez à la demander. En pratique, les vendeurs ne l’appliquent pas toujours : réclamez-la par écrit.</p>
+<h2>La lettre à envoyer</h2>
+{{LETTRE}}
+<h2>Si rien ne bouge</h2>
+<p>Signalez le vendeur sur <a href="https://signal.conso.gouv.fr/">SignalConso</a> et saisissez gratuitement son médiateur. Si vous aviez payé par carte, demandez aussi à votre banque si une rétrofacturation est possible.</p>
+<h2>Ce tableau ne vaut pas pour tout</h2>
+<p>Il concerne la rétractation après un achat à distance. Pour une commande annulée parce qu’elle n’a jamais été livrée, d’autres pénalités s’appliquent : voyez le guide <a href="/guides/colis-en-retard">Colis en retard</a>. Pour un retour accepté par un magasin alors que la loi ne l’imposait pas, ce sont les conditions du magasin qui comptent.</p>`,
+    lettre: `Objet : commande n° [référence], mise en demeure de rembourser
+
+Madame, Monsieur,
+
+Le [date], je vous ai informé de ma rétractation pour l’achat de [produit], d’un montant de [prix] €. J’ai renvoyé le produit le [date], comme le montre le justificatif joint.
+
+Selon l’article L221-24 du Code de la consommation, vous deviez me rembourser au plus tard dans les 14 jours. À ce jour, je n’ai rien reçu.
+
+Je vous mets en demeure de me verser cette somme sous 8 jours, augmentée de la majoration de [pourcentage] % prévue par l’article L242-4 du même code.
+
+À défaut, je saisirai le médiateur dont vous relevez, puis le tribunal si nécessaire.
+
+[Nom, adresse, date]`,
+    sources: [
+      ['Institut national de la consommation, « Vous n’avez pas été remboursé(e) »', 'https://www.inc-conso.fr/node/8158'],
+      ['Ministère de l’Économie, « Vente à distance : le droit de rétractation »', 'https://www.economie.gouv.fr/particuliers/vente-distance-droit-retractation'],
+    ],
+  },
+  {
+    slug: 'vice-cache',
+    chiffre: ['20', 'ans'],
+    frise: [['Achat', 'Le défaut existe déjà, mais ne se voit pas.'], ['Découverte', 'Un délai de 2 ans commence.'], ['2 ans après', 'Dernier moment pour agir.'], ['20 ans après l’achat', 'Limite absolue, quelle que soit la découverte.']],
+    titre: 'Vice caché : agir même après la garantie',
+    resume: 'Les trois conditions, la preuve à réunir et ce que vous pouvez obtenir.',
+    description: 'Un défaut grave apparaît après la fin de la garantie ? La garantie des vices cachés permet d’agir 2 ans après la découverte. Conditions, preuves et lettre.',
+    reponse: 'Quand un défaut grave existait déjà à l’achat sans être visible, vous avez 2 ans à partir de sa découverte pour agir, dans la limite de 20 ans après la vente. Cela vaut aussi contre un vendeur particulier.',
+    corps: `
+<h2>Les trois conditions</h2>
+<ul>
+<li>Le défaut était <strong>caché</strong> : vous ne pouviez pas le voir en achetant.</li>
+<li>Il est <strong>grave</strong> : le bien est inutilisable, ou son usage est très réduit.</li>
+<li>Il <strong>existait déjà</strong> au moment de l’achat.</li>
+</ul>
+<p>Une usure normale ou une rayure visible n’entrent donc pas dans ce cadre. Les ventes aux enchères non plus.</p>
+<h2>Commencez par la garantie la plus simple</h2>
+<p>Si vous avez acheté à un professionnel il y a moins de 2 ans, utilisez plutôt la <a href="/guides/garantie-legale">garantie légale de conformité</a>. Pour un produit neuf, vous n’avez alors rien à prouver. Avec le vice caché, la preuve est à votre charge.</p>
+<h2>Réunir des preuves</h2>
+<p>Un devis de réparation qui décrit l’origine de la panne, des attestations ou une expertise peuvent convenir. Faites constater le défaut <strong>avant</strong> de réparer : ensuite, la preuve disparaît souvent. Comparez aussi le coût d’une expertise à la valeur du bien.</p>
+<h2>Ce que vous pouvez obtenir</h2>
+<ul>
+<li>rendre le bien et récupérer son prix, ainsi que les frais liés à la vente ;</li>
+<li>ou le garder et obtenir une baisse du prix.</li>
+</ul>
+<p>Si le vendeur professionnel connaissait le défaut, vous pouvez demander en plus une indemnisation du préjudice.</p>
+<h2>La lettre à envoyer</h2>
+{{LETTRE}}
+<h2>En cas de refus</h2>
+<p>Essayez une conciliation de justice, gratuite. Si elle échoue, c’est au tribunal de trancher. N’attendez pas : un simple courrier n’arrête pas forcément le délai de 2 ans. Pour un bien de valeur, comme une voiture, demandez conseil à un avocat ou à une association.</p>`,
+    lettre: `Objet : garantie des vices cachés
+
+Madame, Monsieur,
+
+Le [date], je vous ai acheté [produit] pour [prix] €.
+
+Le [date], j’ai découvert le défaut suivant : [description]. Il n’était pas visible lors de l’achat, existait avant la vente et rend le bien [inutilisable / presque inutilisable]. Le document joint le confirme : [devis, attestation ou rapport].
+
+En application des articles 1641 et suivants du Code civil, je vous demande [le remboursement du prix contre restitution du bien / une réduction du prix de (montant) €].
+
+Je vous remercie de me répondre sous 15 jours. Sans solution amiable, je me réserve le droit de saisir la justice.
+
+[Nom, adresse, date]`,
+    sources: [
+      ['Service Public, « Achat d’un produit : garantie légale des vices cachés »', SP + 'F11007'],
+      ['Ministère de l’Économie, « La garantie légale des vices cachés »', 'https://www.economie.gouv.fr/particuliers/garantie-legale-vices-caches'],
+    ],
+  },
+  {
+    slug: 'achat-entre-particuliers',
+    chiffre: ['0', 'jour'],
+    frise: [['Avant de payer', 'Vérifiez l’annonce, demandez des photos, gardez tout.'], ['À la réception', 'Ouvrez, testez et photographiez aussitôt.'], ['Un défaut caché ?', 'Vous avez 2 ans à partir de sa découverte.']],
+    titre: 'Achat entre particuliers : vos recours en cas de problème',
+    resume: 'Pas de délai pour changer d’avis, mais des droits en cas de défaut ou de tromperie.',
+    description: 'Objet défectueux ou différent de l’annonce, acheté à un particulier en ligne : pas de rétractation, mais d’autres recours. Démarches et message type.',
+    reponse: 'Face à un vendeur particulier, vous n’avez ni les 14 jours pour changer d’avis ni la garantie de 2 ans. Il doit pourtant vous remettre l’objet décrit dans l’annonce et répond des défauts cachés.',
+    corps: `
+<h2>Ce qui change par rapport à un magasin</h2>
+<div class="defile"><table>
+<thead><tr><th scope="col">Votre droit</th><th scope="col">Professionnel</th><th scope="col">Particulier</th></tr></thead>
+<tbody>
+<tr><td>Changer d’avis après un achat en ligne</td><td>14 jours</td><td>Non</td></tr>
+<tr><td>Garantie légale de conformité</td><td>2 ans</td><td>Non</td></tr>
+<tr><td>Garantie des vices cachés</td><td>Oui</td><td>Oui, sauf clause contraire</td></tr>
+</tbody></table></div>
+<p>Un particulier peut écrire qu’il vend sans garantie des vices cachés. Cette clause ne le protège pas s’il connaissait le défaut et vous l’a tu.</p>
+<h2>L’objet ne correspond pas à l’annonce</h2>
+<ol>
+<li><strong>Ne validez pas la réception</strong> sur la plateforme avant d’avoir tout testé. Si vous avez payé par son système sécurisé, ouvrez un litige sans tarder : le délai peut se compter en jours.</li>
+<li><strong>Enregistrez l’annonce,</strong> les photos et les messages, avant que le vendeur les supprime.</li>
+<li><strong>Écrivez au vendeur</strong> en décrivant l’écart et en proposant une solution.</li>
+</ol>
+<p>Si vous avez payé par carte, demandez à votre banque si une rétrofacturation est possible pour un objet non livré ou non conforme.</p>
+<h2>Le vendeur est-il vraiment un particulier ?</h2>
+<p>Des dizaines d’annonces d’objets neufs, un stock, une boutique : il s’agit peut-être d’un professionnel. Dans ce cas, vous retrouvez les 14 jours et la garantie de 2 ans. Vous pouvez aussi le signaler sur <a href="https://signal.conso.gouv.fr/">SignalConso</a>.</p>
+<h2>Le message à envoyer</h2>
+{{LETTRE}}
+<h2>Et si c’est une arnaque ?</h2>
+<p>Objet jamais envoyé, faux site de paiement, vendeur qui disparaît : prévenez votre banque tout de suite, gardez les preuves et déposez plainte. Ne payez jamais en dehors de la plateforme à la demande du vendeur.</p>`,
+    lettre: `Objet : [objet acheté], annonce du [date]
+
+Bonjour,
+
+J’ai reçu le [date] [objet], acheté [prix] €. Il ne correspond pas à votre annonce : [différence ou défaut constaté]. Vous trouverez les photos jointes.
+
+Vous deviez me remettre un objet conforme à ce que vous aviez décrit. Je vous propose [une annulation de la vente avec remboursement contre retour de l’objet / une baisse du prix de (montant) €].
+
+Merci de me répondre avant le [date]. Sans accord, je ferai appel à un conciliateur de justice.
+
+[Nom, date]`,
+    sources: [
+      ['UFC-Que Choisir, « Vente de produits d’occasion ou reconditionnés »', 'https://www.quechoisir.org/conseils-vente-de-produits-d-occasion-ou-reconditionnes-vos-questions-nos-reponses-n105039/'],
+      ['Service Public, « Achat d’un produit : garantie légale des vices cachés »', SP + 'F11007'],
+      ['Ministère de l’Économie, « Achats en ligne : 6 conseils en cas de litige »', 'https://www.economie.gouv.fr/particuliers/achats-internet-litiges'],
+    ],
+  },
+  {
+    slug: 'produit-reconditionne',
+    chiffre: ['12', 'mois'],
+    frise: [['Réception', 'En ligne, vous avez 14 jours pour changer d’avis.'], ['12 mois', 'Jusque-là, vous n’avez pas à prouver l’origine du défaut.'], ['2 ans', 'Fin de la garantie légale.']],
+    titre: 'Produit reconditionné : quelle garantie en cas de panne',
+    resume: 'Ce que le mot « reconditionné » impose au vendeur, et quoi vérifier avant l’achat.',
+    description: 'Un téléphone ou un ordinateur reconditionné a la même garantie légale de 2 ans qu’un neuf, avec une différence après 12 mois. Vos droits et une lettre type.',
+    reponse: 'Un produit reconditionné vendu par un professionnel est garanti 2 ans, comme un neuf. Pendant les 12 premiers mois, vous n’avez pas à prouver que le défaut existait déjà. Ensuite, c’est à vous de le montrer.',
+    corps: `
+<h2>Un mot réglementé</h2>
+<p>Un vendeur ne peut écrire « reconditionné » que si toutes les fonctions du produit ont été testées, et réparées si besoin. Les données de l’ancien utilisateur doivent avoir été effacées.</p>
+<p>Il n’a pas le droit de le présenter comme « neuf », « à neuf » ou « comme neuf ». Et « reconditionné en France » suppose que toute l’opération y ait eu lieu.</p>
+<h2>Garantie légale ou garantie du vendeur</h2>
+<p>Certains sites mettent en avant une « garantie de 12 mois ». C’est souvent leur garantie commerciale, avec leurs conditions. Elle s’ajoute à la garantie légale de 2 ans et ne la remplace pas.</p>
+<p>Vous lirez aussi parfois que la garantie légale d’un bien d’occasion dure 12 mois. C’est une confusion fréquente avec la période où vous n’avez rien à prouver.</p>
+<h2>À vérifier avant d’acheter</h2>
+<ul>
+<li>qui vend : le site lui-même, ou un vendeur dont il héberge l’offre ;</li>
+<li>l’état annoncé et la capacité de la batterie ;</li>
+<li>les accessoires fournis ;</li>
+<li>l’adresse de retour et le prix du renvoi ;</li>
+<li>la durée pendant laquelle l’appareil recevra encore des mises à jour.</li>
+</ul>
+<h2>Si l’appareil tombe en panne</h2>
+<p>Écrivez au vendeur, pas à la marque. Il doit réparer ou remplacer l’appareil sans frais. Pour une batterie, attendez-vous à une discussion : une baisse de capacité normale n’est pas un défaut, une batterie qui lâche au bout de quelques semaines peut en être un.</p>
+<h2>La lettre à envoyer</h2>
+{{LETTRE}}`,
+    lettre: `Objet : garantie légale de conformité, [appareil] reconditionné
+
+Madame, Monsieur,
+
+J’ai reçu le [date] un [appareil] reconditionné, acheté chez vous [prix] € (commande n° [référence]).
+
+Depuis le [date], il présente le défaut suivant : [description].
+
+La garantie légale de conformité s’applique pendant 2 ans aux biens d’occasion et reconditionnés. Le défaut étant apparu moins de 12 mois après la livraison, il est présumé avoir existé dès l’origine (article L217-7 du Code de la consommation).
+
+Je vous demande donc [la réparation / le remplacement] de l’appareil, sans frais et sous 30 jours.
+
+[Nom, adresse, date]`,
+    sources: [
+      ['Justice.fr, « Vente de produits reconditionnés »', 'https://www.justice.fr/fiche/vente-produits-reconditionnes'],
+      ['Ministère de l’Économie, « Objets d’occasion, reconditionnés : quelles garanties ? »', 'https://www.economie.gouv.fr/particuliers/objet-occasion-reconditionne-garantie'],
+      ['DGCCRF, « Produits reconditionnés : à quoi faut-il prêter attention ? »', 'https://www.economie.gouv.fr/dgccrf/produits-reconditionnes-quoi-faut-il-preter-attention-avant-dacheter'],
+    ],
+  },
+  {
+    slug: 'essai-gratuit-payant',
+    chiffre: ['8', 'semaines'],
+    frise: [['Inscription', 'Notez tout de suite la date de fin de l’essai.'], ['2 jours avant la fin', 'Résiliez et gardez la confirmation.'], ['8 semaines', 'Pour contester un prélèvement que vous aviez autorisé.'], ['13 mois', 'Pour un prélèvement que vous n’aviez jamais autorisé.']],
+    titre: 'Essai gratuit devenu payant : arrêter et se faire rembourser',
+    resume: 'Couper l’abonnement, contester les prélèvements et prévenir la banque.',
+    description: 'Un essai gratuit ou à 1 € s’est transformé en abonnement ? Résiliez, réclamez le remboursement et contestez les prélèvements. Délais et lettre type.',
+    reponse: 'Résiliez d’abord l’abonnement par écrit, puis réclamez les sommes prélevées. Votre banque peut vous rembourser un prélèvement contesté dans les 8 semaines, ou dans les 13 mois si vous ne l’aviez jamais autorisé.',
+    corps: `
+<h2>Trois gestes, dans l’ordre</h2>
+<ol>
+<li><strong>Résiliez</strong> en ligne ou par lettre recommandée, et gardez la confirmation. Bloquer le paiement ne met pas fin au contrat.</li>
+<li><strong>Réclamez au vendeur</strong> l’arrêt des prélèvements et le remboursement.</li>
+<li><strong>Prévenez votre banque</strong> pour bloquer les prochains prélèvements de cette société.</li>
+</ol>
+<h2>Prélèvement ou carte : ce n’est pas pareil</h2>
+<p>Pour un <strong>prélèvement sur votre compte</strong>, vous pouvez demander le remboursement dans les 8 semaines, même si vous aviez signé une autorisation. Sans aucune autorisation de votre part, vous avez 13 mois.</p>
+<p>Pour un paiement répété <strong>par carte</strong>, demandez à la banque la procédure de rétrofacturation. Le résultat dépend de votre dossier : joignez les captures de l’offre et votre résiliation.</p>
+<h2>L’offre était-elle claire ?</h2>
+<p>Avant de vous engager, le site devait afficher le coût total et signaler nettement que la commande vous obligeait à payer. Si le prix après l’essai était caché ou perdu dans les conditions, dites-le dans votre lettre et faites un signalement sur <a href="https://signal.conso.gouv.fr/">SignalConso</a>.</p>
+<p>Un essai suivi d’un abonnement n’est pas interdit quand tout est annoncé clairement. Dans ce cas, vous pouvez résilier, mais le remboursement des mois déjà payés n’est pas garanti.</p>
+<h2>Vous venez de vous inscrire ?</h2>
+<p>Un contrat conclu en ligne ouvre en principe 14 jours pour changer d’avis. Il existe des exceptions, notamment pour un contenu numérique dont vous avez accepté l’accès immédiat.</p>
+<h2>La lettre à envoyer</h2>
+{{LETTRE}}
+<h2>Pour la prochaine fois</h2>
+<p>Lisez l’écran de paiement jusqu’au bout, faites une capture de l’offre et mettez un rappel deux jours avant la fin de l’essai.</p>`,
+    lettre: `Objet : résiliation et demande de remboursement, compte [identifiant]
+
+Madame, Monsieur,
+
+Le [date], j’ai accepté une offre d’essai présentée comme [gratuite / à (montant) €]. Depuis, vous avez prélevé [montant] € le [dates].
+
+[Je n’ai pas été clairement informé(e) que cet essai deviendrait un abonnement payant.]
+
+Je résilie cet abonnement avec effet immédiat et vous demande de cesser tout prélèvement. Je vous demande aussi de me rembourser [montant] € sous 15 jours et de m’adresser la preuve de mon accord pour ces paiements.
+
+Sans réponse, je saisirai votre médiateur et je contesterai ces opérations auprès de ma banque.
+
+[Nom, adresse, date]`,
+    sources: [
+      ['DGCCRF, « Abonnements cachés ou assurances liées »', 'https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/abonnements-caches-ou-assurances-liees-comment-les-eviter-et-sen'],
+      ['DGCCRF, « Prélèvements bancaires : comment vous opposer à des prélèvements indus »', 'https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/prelevements-bancaires-comment-vous-opposer-des-prelevements-indus'],
+    ],
+  },
 ];
