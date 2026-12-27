@@ -187,8 +187,8 @@ Je vous demande de me rembourser, dans un délai de 30 jours, les sommes corresp
     chiffre: ['5', 'ans'],
     frise: [['2 ans', 'Tickets : au moins le temps de la garantie.'], ['5 ans', 'Appareils, meubles, énergie, petits travaux.'], ['10 ans', 'Gros travaux.']],
     titre: 'Combien de temps garder ses factures',
-    resume: 'Le tableau des durées, et ce que vaut une photo de ticket.',
-    description: 'Ticket de caisse, électroménager, énergie, téléphone, travaux : combien de temps conserver chaque facture, et comment garder un ticket qui s’efface.',
+    resume: 'Énergie, téléphone, travaux, achats : la durée pour chacune, et ce que vaut une photo.',
+    description: 'Électroménager, énergie, téléphone, garage, travaux, ticket de caisse : combien de temps conserver chaque facture, et que faire si elle est perdue.',
     reponse: 'Gardez la facture d’un appareil ou d’un meuble 5 ans, et au minimum jusqu’à la fin de sa garantie. Photographiez les tickets de caisse tout de suite : l’encre thermique s’efface.',
     corps: `
 <h2>Les durées à retenir</h2>
@@ -208,7 +208,7 @@ Je vous demande de me rembourser, dans un délai de 30 jours, les sommes corresp
 <p>Pour un objet de valeur, gardez la facture tant que vous le possédez : votre assureur vous la demandera en cas de vol ou de dégât.</p>
 <h2>Une photo suffit-elle ?</h2>
 <p>Pour échanger avec un vendeur, une photo nette rend le plus souvent service, surtout quand le ticket d’origine est devenu illisible. En cas de litige, un original garde plus de poids. Le plus sûr est donc de faire les deux pour les achats importants : la photo le jour même, et le papier à l’abri de la chaleur et de la lumière.</p>
-<h2>Vous avez perdu le ticket</h2>
+<h2>Vous avez perdu la facture</h2>
 <p>Cherchez d’abord l’e-mail de confirmation, votre espace client ou votre compte de fidélité. Le relevé bancaire aide à dater l’achat et à demander un duplicata au magasin.</p>`,
     sources: [
       ['Justice.fr, « Durée de conservation des papiers »', 'https://www.justice.fr/fiche/duree-conservation-papiers'],

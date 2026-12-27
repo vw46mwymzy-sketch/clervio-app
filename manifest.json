@@ -69,7 +69,7 @@
     {
       "name": "Scanner une facture",
       "short_name": "Scanner",
-      "description": "Photographier un ticket ou une facture",
+      "description": "Photographier une facture, quelle qu'elle soit",
       "url": "/?action=scan",
       "icons": [
         {

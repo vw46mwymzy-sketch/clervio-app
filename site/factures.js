@@ -1,12 +1,12 @@
-/* Le ticket de l'ouverture, en trois dimensions (WebGL 2, sans bibliothèque).
-   Un ruban de papier thermique éclairé par trois lumières, dont une à contre-jour ;
-   l'encre ordinaire s'efface, les lignes de droits restent et s'allument.
+/* Les factures de l'ouverture, en trois dimensions (WebGL 2, sans bibliothèque).
+   Cinq feuilles A4 de papier, éclairées par trois lumières dont une à contre-jour ;
+   l'encre ordinaire s'efface, ce qu'il faut retenir reste et s'allume.
    Rendu en lumière linéaire haute dynamique, halo, puis étalonnage.
    creer() renvoie null si l'appareil ne sait pas faire : la page garde alors l'image fixe. */
 
-const N = 300, M = 24;            // segments en longueur et en largeur
-const LARG = 1.9, LONG = 9.6;     // proportions d'un vrai ticket de 80 mm
-const TX = 1024, TY = 5120;
+const N = 72, M = 30;             // segments en longueur et en largeur
+const LARG = 3, LONG = 4.243;     // A4
+const TX = 1024, TY = 1448;
 
 const V_RUBAN = `#version 300 es
 precision highp float; precision highp sampler2D;
@@ -22,23 +22,23 @@ void main(){
 const F_RUBAN = `#version 300 es
 precision highp float;
 in vec3 P; in vec3 Nn; in vec2 uv; in vec3 T; out vec4 o;
-uniform sampler2D encre; uniform vec3 oeil; uniform float front, lueur, temps, foyer; uniform vec2 spot;
+uniform sampler2D encre; uniform vec3 oeil; uniform float front, lueur, temps, foyer, jour; uniform vec2 spot;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float b(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 void main(){
-  /* bord dentelé de la découpe */
-  float dent=abs(fract(uv.x*26.)-.5)*.0055; if(uv.y>1.-dent||uv.y<dent) discard;
   vec3 V=normalize(oeil-P); bool dos=!gl_FrontFacing; vec3 n=normalize(Nn)*(dos?-1.:1.);
-  float fibre=b(uv*vec2(420.,2100.))*.6+b(uv*vec2(90.,450.))*.4;
-  n=normalize(n+(fibre-.5)*.05*vec3(1,.6,.2));
-  float d=length(oeil-P), flou=clamp(abs(d-foyer)*.55-.35,0.,4.);
+  float fibre=b(uv*vec2(640.,905.))*.6+b(uv*vec2(130.,184.))*.4;
+  n=normalize(n+(fibre-.5)*.035*vec3(1,.6,.2));
+  /* pli de la lettre, en trois volets */
+  float p1=(uv.y-.335)*70., p2=(uv.y-.668)*70.;
+  n=normalize(n+T*(exp(-p1*p1)*p1-exp(-p2*p2)*p2)*.42);
+  float d=length(oeil-P), flou=clamp(abs(d-foyer)*.3-.35,0.,3.);
   vec4 tx=textureLod(encre,vec2(uv.x,uv.y),flou+max(0.,log2(length(fwidth(uv)*vec2(${TX}.,${TY}.)))-.4));
-  float seuil=uv.y*.9+b(uv*vec2(7.,30.))*.16;
+  float seuil=uv.y*.9+b(uv*vec2(9.,13.))*.16;
   float reste=smoothstep(front-.1,front+.12,seuil);
-  float ink=tx.r*mix(.07,.93,reste), or_=tx.g;
+  float ink=tx.r*mix(.36,.95,reste), or_=tx.g;
   if(dos){ink*=.1;or_*=.12;}
   vec3 papier=vec3(.90,.89,.865)*(.965+.05*fibre);
-  /* le papier thermique jaunit un peu là où l'encre a disparu */
   papier*=mix(vec3(1.,.975,.93),vec3(1.),reste);
   vec3 alb=mix(papier,vec3(.045,.045,.10),ink);
   alb=mix(alb,vec3(.30,.19,.04),or_*.9);
@@ -53,9 +53,9 @@ void main(){
   /* tranche et creux de l'enroulement */
   c*=mix(.55,1.,smoothstep(0.,.02,min(uv.x,1.-uv.x)+.012));
   c*=dos?.72:1.;
-  float flot=.82+.18*sin(temps*1.3-uv.y*40.);
+  float flot=.82+.18*sin(temps*1.3-uv.y*14.);
   c+=vec3(1.,.52,.10)*or_*lueur*flot*(dos?.3:2.2);
-  c*=smoothstep(15.5,7.5,d);
+  c*=jour*smoothstep(19.,8.,d);
   o=vec4(c,1.);
 }`;
 const V_PLEIN = `#version 300 es
@@ -89,29 +89,38 @@ void main(){vec2 v=q-.5;vec3 c=texture(t,q).rgb;
  vec3 nuit=vec3(8.,7.,9.)/255.; c=mix(c,nuit,voile); c=mix(nuit,c,smoothstep(0.,.16,q.y));
  o=vec4(c,1.);}`;
 
-/* ── Impression du ticket : rouge = encre ordinaire, vert = lignes de droits ── */
-export function imprimer(toile, droits) {
+/* ── Impression : rouge = encre ordinaire, vert = ce qu'il faut retenir ── */
+const ENCRE = '#f00', PALE = '#700', OR = '#0f0', MG = 84;
+const FACTURES = [
+  { nom: 'Équipement de la maison', num: 'F-20418', date: '24 octobre 2025', lignes: [['Machine à café', '189,90'], ['Filtres, lot de 100', '6,40'], ['Livraison', '4,90']], total: '201,20 €' },
+  { nom: 'Électricité', cote: 1, num: '2026-11-0087', date: '12 novembre 2026', barres: [4, 5, 7, 9, 8, 6, 4, 3, 3, 4, 6, 8], lignes: [['Abonnement', '16,40'], ['Consommation, 312 kWh', '61,18'], ['Taxes', '9,72']], total: '87,30 €', retenir: ['À garder', '5 ans'] },
+  { nom: 'Téléphone et internet', num: 'T-118 204', date: '5 décembre 2026', lignes: [['Forfait mobile', '12,99'], ['Box internet', '31,99'], ['Hors forfait', '0,00']], total: '44,98 €', retenir: ['Prochain prélèvement', '5 janvier'] },
+  { nom: 'Garage', cote: 1, num: 'G-3391', date: '3 septembre 2026', lignes: [['Révision', '148,00'], ['Plaquettes de frein', '96,50'], ['Main-d’œuvre, 1 h 30', '112,50']], total: '357,00 €', retenir: ['À garder', 'avec le véhicule'] },
+  { nom: 'Travaux de toiture', num: '2026-064', date: '18 juin 2026', lignes: [['Dépose de l’existant', '1 850,00'], ['Couverture, 62 m²', '5 940,00'], ['Zinguerie', '1 120,00']], total: '8 910,00 €', retenir: ['À garder', '10 ans'] },
+];
+export function imprimer(toile, f, droits) {
   toile.width = TX; toile.height = TY;
   const g = toile.getContext('2d');
   g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, TX, TY);
   g.globalCompositeOperation = 'lighter';
-  const ENCRE = '#f00', OR = '#0f0', m = 84; let y = 150;
-  const police = (t, gras) => { g.font = `${gras ? 700 : 400} ${t}px "Anonymous Pro",monospace`; };
-  const milieu = (s, t = 52, c = ENCRE, gras) => { police(t, gras); g.fillStyle = c; g.textAlign = 'center'; g.fillText(s, TX / 2, y); y += t * 1.45; };
-  const deux = (a, b, t = 50, c = ENCRE, gras) => { police(t, gras); g.fillStyle = c; g.textAlign = 'left'; g.fillText(a, m, y); g.textAlign = 'right'; g.fillText(b, TX - m, y); y += t * 1.5; };
-  const trait = (c = ENCRE) => { g.fillStyle = c; for (let x = m; x < TX - m; x += 26) g.fillRect(x, y - 18, 15, 4); y += 46; };
-  const barres = () => { g.fillStyle = ENCRE; let x = m + 60, k = 7; while (x < TX - m - 60) { k = (k * 73 + 19) % 101; const l = 3 + (k % 4) * 4; g.fillRect(x, y, l, 150); x += l + 4 + (k % 3) * 5; } y += 215; };
-  const vente = () => {
-    milieu('MAGASIN', 104, ENCRE, true); milieu('12 RUE DU COMMERCE', 44); milieu('CAISSE 04    TICKET 20418', 44); y += 20; trait();
-    deux('MACHINE A CAFE', '189,90', 60); deux('FILTRES X 100', '6,40'); deux('CAFE MOULU 1 KG', '14,20'); deux('ECO-PARTICIPATION', '0,50'); trait();
-    deux('TOTAL', '211,00 €', 78, ENCRE, true); deux('CARTE BANCAIRE', '211,00'); deux('DONT TVA', '34,85'); y += 20; barres(); milieu('MERCI DE VOTRE VISITE', 48); y += 50;
-  };
-  vente();
-  y = 1880;
-  trait(OR); y += 62; milieu('VOS DROITS', 118, OR, true); y += 12;
-  droits.forEach(([a, b]) => { milieu(a, 64, OR); milieu(b, 92, OR, true); y += 34; });
-  trait(OR); y += 90;
-  vente(); vente();
+  const ecrire = (t, x, y, c, k = 30, gras = 400, fin = 'left') => { g.font = `${gras} ${k}px "DM Sans",sans-serif`; g.fillStyle = c; g.textAlign = fin; g.fillText(t, x, y); };
+  const trait = (y, c = PALE, h = 2) => { g.fillStyle = c; g.fillRect(MG, y, TX - 2 * MG, h); };
+  /* titre du côté qui dépasse derrière la première feuille */
+  const X = f.cote ? TX - MG : MG, S = f.cote ? 'right' : 'left', X2 = TX - X, S2 = f.cote ? 'left' : 'right';
+  ecrire('Facture', X, 128, ENCRE, 40, 600, S);
+  ecrire(`N° ${f.num}`, X2, 110, ENCRE, 27, 400, S2); ecrire(f.date, X2, 148, ENCRE, 27, 400, S2);
+  g.font = '400 84px "DM Sans"'; ecrire(f.nom, X, 254, ENCRE, Math.min(92, 84 * (TX - 2 * MG) / g.measureText(f.nom).width), 400, S);
+  let y = 330;
+  if (f.barres) { f.barres.forEach((h, i) => { g.fillStyle = i === 3 ? ENCRE : PALE; g.fillRect(MG + i * 72, y + 150 - h * 15, 50, h * 15); }); y += 195; }
+  else { ['Client', '12 rue du Commerce', '75000 Paris'].forEach((t, i) => ecrire(t, MG, y + 26 + i * 36, i ? PALE : ENCRE, 26)); y += 150; }
+  trait(y, ENCRE, 3); y += 48;
+  f.lignes.forEach(([a, b]) => { ecrire(a, MG, y, ENCRE, 31); ecrire(b, TX - MG, y, ENCRE, 31, 400, 'right'); trait(y + 22); y += 66; });
+  y += 14; ecrire('Total', MG, y + 20, ENCRE, 42, 600); ecrire(f.total, TX - MG, y + 20, ENCRE, 50, 600, 'right'); y += 78;
+  if (droits) {
+    trait(y, OR, 4); y += 78; ecrire('Vos droits', MG, y, OR, 66, 500); y += 62;
+    droits.forEach(([a, b]) => { ecrire(a, MG, y, OR, 32); y += 56; ecrire(b, MG, y, OR, 56, 600); y += 66; });
+  } else if (f.retenir) { trait(y, OR, 4); y += 74; ecrire(f.retenir[0], X, y, OR, 44, 400, S); ecrire(f.retenir[1], X, y + 96, OR, 96, 500, S); y += 150; }
+  if (y < TY - 210) for (let i = 0; i < 4; i++) { g.fillStyle = PALE; g.fillRect(MG, TY - 178 + i * 24, (TX - 2 * MG) * [1, .94, .98, .52][i], 7); }
   return toile;
 }
 
@@ -149,14 +158,16 @@ export function creer(toile, options = {}) {
 
   /* textures */
   const tex = (min, mag = gl.LINEAR) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, mag); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
-  const tEncre = tex(gl.LINEAR_MIPMAP_LINEAR), tAxe = tex(gl.NEAREST, gl.NEAREST);
+  const tEncre = FACTURES.map(() => tex(gl.LINEAR_MIPMAP_LINEAR)), tAxe = tex(gl.NEAREST, gl.NEAREST);
   const papier = document.createElement('canvas');
-  function droits(liste) {
-    imprimer(papier, liste);
-    gl.bindTexture(gl.TEXTURE_2D, tEncre);
+  function poser(i, liste) {
+    imprimer(papier, FACTURES[i], liste);
+    gl.bindTexture(gl.TEXTURE_2D, tEncre[i]);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, papier);
     gl.generateMipmap(gl.TEXTURE_2D);
   }
+  for (let i = 1; i < FACTURES.length; i++) poser(i);
+  const droits = (liste) => poser(0, liste);
   const axe = new Float32Array(N * 3 * 4);
 
   /* cibles de rendu */
@@ -178,27 +189,36 @@ export function creer(toile, options = {}) {
     return sain;
   }
 
-  /* Ligne médiane : l'angle varie le long du ruban, on l'intègre pour obtenir la courbe. */
-  function courber(t, e) {
-    const pas = LONG / (N - 1); let y = 0, z = 0, x = 0; const pts = [], tg = [], bi = [];
+  /* Chaque feuille : place par rapport à la première, orientation, courbure, part de lumière. */
+  const FEUILLES = [
+    { x: 0, y: 0, z: 0, l: 0, r: 0, t: 0, c: .55, j: 1, d: 0 },
+    { x: 2.05, y: 1.15, z: -2.6, l: -.1, r: -.26, t: .35, c: .9, j: .62, d: 1.7 },
+    { x: -1.95, y: 1.95, z: -3.8, l: .3, r: .2, t: -.1, c: -.6, j: .5, d: 3.1 },
+    { x: 2.35, y: -2.2, z: -1.9, l: -.2, r: .16, t: -.3, c: -.8, j: .6, d: 4.4 },
+    { x: -2.05, y: -2.3, z: -2.4, l: .3, r: -.24, t: .3, c: .8, j: .5, d: 5.8 },
+  ];
+  /* Ligne médiane : l'angle varie le long de la feuille, on l'intègre pour obtenir la courbe. */
+  function courber(t, e, q) {
+    const pas = LONG / (N - 1), h = t * .5 + q.d; let y = 0, z = 0, x = 0; const pts = [], tg = [], bi = [];
     for (let i = 0; i < N; i++) {
       const s = i / (N - 1);
-      const f = 1.9 * (1 - doux(0, .26, s)) - .62 * doux(.2, .42, s) + .95 * doux(.42, .62, s) - 1.05 * doux(.6, .78, s) + 5.4 * Math.pow(doux(.72, 1.01, s), 1.35)
-        + .13 * Math.sin(s * 9 - t * .55) + .05 * Math.sin(s * 21 + t * .8);
-      const vr = .34 * Math.sin(s * 4.2 - 1.1 + t * .16) + e.vrille * (s - .45), dx = .16 * Math.sin(s * 5 + t * .22);
-      const T = nor([dx, -Math.cos(f), Math.sin(f)]);
+      const f = q.c * (.5 - s) * 1.15 + .13 * Math.sin(s * 5.2 - h * 1.1) + (q.c > 0 ? 1.15 : -.9) * Math.pow(doux(.72, 1.06, s), 1.6);
+      const vr = e.vrille * (s - .5) + .07 * Math.sin(s * 3 + h * .7);
+      const T = nor([.05 * Math.sin(s * 4 + h * .5), -Math.cos(f), Math.sin(f)]);
       let B = nor([1, 0, 0].map((v, k) => v - T[k] * T[0])); const Nn = vec(T, B);
       B = B.map((v, k) => v * Math.cos(vr) + Nn[k] * Math.sin(vr));
       x += T[0] * pas; y += T[1] * pas; z += T[2] * pas;
       pts.push([x, y, z]); tg.push(T); bi.push(B);
     }
-    const c = pts[Math.round(N * .47)];
-    const cy = Math.cos(e.lacet), sy = Math.sin(e.lacet), cr = Math.cos(e.roulis), sr = Math.sin(e.roulis);
-    const tour = ([a, b, d]) => { const X = a * cy + d * sy, Z = -a * sy + d * cy; return [X * cr - b * sr, X * sr + b * cr, Z]; };
+    const c = pts[N >> 1], la = e.lacet + q.l + .05 * Math.sin(h * .6), ro = e.roulis + q.r + .03 * Math.sin(h * .5 + 1), ta = q.t + .05 * Math.sin(h * .43 + 2);
+    const cy = Math.cos(la), sy = Math.sin(la), cr = Math.cos(ro), sr = Math.sin(ro), ct = Math.cos(ta), st = Math.sin(ta);
+    const tour = ([a, b0, d0]) => { const b = b0 * ct - d0 * st, d = b0 * st + d0 * ct, X = a * cy + d * sy, Z = -a * sy + d * cy; return [X * cr - b * sr, X * sr + b * cr, Z]; };
+    const k0 = 1 + e.ecart, bas = .09 * Math.sin(h * .8);
+    const px = e.x + q.x * k0, py = e.y + q.y * k0 + bas, pz = e.z + q.z * (1 + e.ecart * .5);
     for (let i = 0; i < N; i++) {
       const p = tour(pts[i].map((v, k) => v - c[k])), k = i * 4;
-      axe.set([p[0] + e.x, p[1] + e.y, p[2] + e.z, 0], k); axe.set([...tour(tg[i]), 0], N * 4 + k);
-      axe.set([...tour(bi[i]), .05 + .10 * doux(.8, 1, i / N)], N * 8 + k);
+      axe.set([p[0] + px, p[1] + py, p[2] + pz, 0], k); axe.set([...tour(tg[i]), 0], N * 4 + k);
+      axe.set([...tour(bi[i]), .035 + .05 * doux(.75, 1, i / N)], N * 8 + k);
     }
   }
 
@@ -210,16 +230,19 @@ export function creer(toile, options = {}) {
     const oeil = [e.ox, e.oy, e.recul], ratio = W / H, z = nor(oeil.map((v, i) => v - [e.ox * .3, e.oy * .3, 0][i])), xx = nor(vec([0, 1, 0], z)), yy = vec(z, xx);
     const vue = new Float32Array([xx[0], yy[0], z[0], 0, xx[1], yy[1], z[1], 0, xx[2], yy[2], z[2], 0, -sca(xx, oeil), -sca(yy, oeil), -sca(z, oeil), 1]);
     const f = 1 / Math.tan(.31), pr = new Float32Array([f / ratio, 0, 0, 0, 0, f, 0, 0, 0, 0, -1.01, -1, 0, 0, -.2, 0]), pv = mul(pr, vue);
-    courber(t, e);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tAxe); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, N, 3, 0, gl.RGBA, gl.FLOAT, axe);
-
     gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     plein(P.fond, { f: cibles.ms, w: W, h: H }, (u) => { gl.uniform2f(u.centre, .5 + e.x / (e.recul * .31 * 2 * ratio), .5 + e.y / (e.recul * .31 * 2)); gl.uniform1f(u.ratio, ratio); });
     gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.useProgram(P.ruban.p); const u = P.ruban.u;
-    gl.uniformMatrix4fv(u.pv, false, pv); gl.uniform3fv(u.oeil, oeil); gl.uniform1f(u.front, e.front); gl.uniform1f(u.lueur, e.lueur); gl.uniform1f(u.temps, t); gl.uniform1f(u.foyer, e.recul - .2); gl.uniform2f(u.spot, e.x - .7, e.y + 2);
-    lier(u.axe, 0, tAxe); lier(u.encre, 1, tEncre);
-    gl.bindVertexArray(vRuban); gl.drawElements(gl.TRIANGLES, ind.length, gl.UNSIGNED_SHORT, 0);
+    gl.uniformMatrix4fv(u.pv, false, pv); gl.uniform3fv(u.oeil, oeil); gl.uniform1f(u.front, e.front); gl.uniform1f(u.lueur, e.lueur); gl.uniform1f(u.temps, t); gl.uniform1f(u.foyer, e.recul - .2); gl.uniform2f(u.spot, e.x - .7, e.y + 1.7);
+    gl.bindVertexArray(vRuban);
+    FEUILLES.forEach((q, i) => {
+      courber(t, e, q);
+      lier(u.encre, 1, tEncre[i]); lier(u.axe, 0, tAxe);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, N, 3, 0, gl.RGBA, gl.FLOAT, axe);
+      gl.uniform1f(u.jour, i ? q.j * (1 - .45 * e.retrait) : 1);
+      gl.drawElements(gl.TRIANGLES, ind.length, gl.UNSIGNED_SHORT, 0);
+    });
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
     gl.useProgram(P.pouss.p); gl.uniformMatrix4fv(P.pouss.u.pv, false, pv); gl.uniform1f(P.pouss.u.temps, t); gl.uniform1f(P.pouss.u.px, H * f / 2); gl.uniform3fv(P.pouss.u.oeil, oeil);
     gl.bindVertexArray(vPouss); gl.drawArrays(gl.POINTS, 0, NP);
