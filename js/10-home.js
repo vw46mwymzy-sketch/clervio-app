@@ -42,7 +42,7 @@ async function updateDashboardStats(stats){
   // Ne jamais présenter les dépenses mensuelles comme des économies.
   const savings = parseFloat(stats.savings_amount ?? stats.total_savings ?? 0) || 0
   document.querySelectorAll('#savings-amount-home,#savings-amount-profile').forEach(el => {
-    el.textContent = savings > 0 ? savings.toFixed(0) + '€' : '0€'
+    el.textContent = eurosRonds(Math.max(0, savings))
   })
 
   const alertsCount = stats.unread_alerts || 0
@@ -52,28 +52,36 @@ async function updateDashboardStats(stats){
 
 
 /* ══ MODE DÉMO LOCAL — aucune session ni donnée partagée ═ */
-const CLERVIO_DEMO_DATA = Object.freeze({
-  orders: [
-    { id:'demo-o1', brand:'Apple', name:'iPhone 16 Pro', amt:1299, st:'Livré', sc:'g', dt:'14 juin 2026', orderDate:'2026-06-14', warr:24, warrantyEndsAt:'2028-06-14' },
-    { id:'demo-o2', brand:'Amazon', name:'Machine à café', amt:189.90, st:'En transit', sc:'o', dt:'16 juil. 2026', orderDate:'2026-07-16', carrier:'Colissimo' },
-    { id:'demo-o3', brand:'Nike', name:'Air Max', amt:149.99, st:'Livré', sc:'g', dt:'8 mai 2026', orderDate:'2026-05-08' }
-  ],
-  subscriptions: [
-    { id:'demo-s1', type:'subs', name:'Netflix', sub:'Premium', amt:19.99, freq:'mois', next:'3 sept.', st:'active', res:true },
-    { id:'demo-s2', type:'subs', name:'iCloud+', sub:'2 To', amt:9.99, freq:'mois', next:'10 sept.', st:'active', res:true }
-  ],
-  warranties: [
-    { id:'demo-w1', brand:'Apple', name:'iPhone 16 Pro', exp:'14 juin 2028', days:673, st:'g' },
-    { id:'demo-w2', brand:"De'Longhi", name:'Machine à café', exp:'1 juil. 2027', days:324, st:'g' }
-  ],
-  contracts: [
-    { id:'demo-c1', type:'contracts', name:'Assurance habitation', sub:'MAIF', amt:28.50, freq:'mois', next:'1 sept.', renew:'1 janv. 2027', st:'active', res:true }
-  ],
-  documents: [
-    { id:'demo-d1', brand:'Apple', name:'Facture iPhone 16 Pro', sub:'facture', date:'14 juin 2026', chemin:null, poids:0 }
-  ],
-  folders: []
-})
+function donneesDemo(){
+  const jour = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return d }
+  const iso = n => jour(n).toISOString().slice(0,10)
+  const fr = (n, o) => jour(n).toLocaleDateString('fr-FR', o || {day:'numeric',month:'short',year:'numeric'})
+  const court = {day:'numeric',month:'short'}
+  return {
+    orders: [
+      { id:'demo-o1', brand:'Équipement de la maison', name:'Machine à café', amt:189.90, st:'Livré', sc:'g', dt:fr(-429), orderDate:iso(-429), warr:24, warrantyEndsAt:iso(301), ref:'F-20418' },
+      { id:'demo-o2', brand:'Librairie', name:'Lampe de bureau', amt:64, st:'Livré', sc:'g', dt:fr(-6), orderDate:iso(-6), warr:24, warrantyEndsAt:iso(724), returnDeadline:iso(8), retour:fr(8,court) },
+      { id:'demo-o3', brand:'Sport', name:'Chaussures de trail', amt:119, st:'En transit', sc:'o', dt:fr(-3), orderDate:iso(-3), carrier:'Colissimo' }
+    ],
+    subscriptions: [
+      { id:'demo-s1', type:'subs', name:'Salle de sport', sub:'Mensuel, sans engagement', amt:29.90, freq:'mois', next:fr(5,court), nextAt:iso(5), st:'active', res:true },
+      { id:'demo-s2', type:'subs', name:'Téléphone et internet', sub:'Forfait et box', amt:44.98, freq:'mois', next:fr(12,court), nextAt:iso(12), st:'active', res:true }
+    ],
+    warranties: [
+      { id:'demo-w1', brand:'Équipement de la maison', name:'Machine à café', exp:fr(301), days:301, st:'g' },
+      { id:'demo-w2', brand:'Librairie', name:'Lampe de bureau', exp:fr(724), days:724, st:'g' }
+    ],
+    contracts: [
+      { id:'demo-c1', type:'contracts', name:'Assurance habitation', sub:'Appartement', amt:28.50, freq:'mois', next:fr(9,court), nextAt:iso(9), renew:fr(74), renewAt:iso(74), st:'active', res:true }
+    ],
+    documents: [
+      { id:'demo-d1', brand:'Électricité', name:'Facture d’électricité', sub:'facture', quand:fr(-38), montant:87.30, chemin:null, poids:0 },
+      { id:'demo-d2', brand:'Garage', name:'Révision et freins', sub:'facture', quand:fr(-115), montant:357, chemin:null, poids:0 },
+      { id:'demo-d3', brand:'Travaux', name:'Toiture', sub:'facture', quand:fr(-190), montant:8910, chemin:null, poids:0 }
+    ],
+    folders: []
+  }
+}
 
 function cloneDemoData(items){
   return items.map(item => ({ ...item }))
@@ -86,15 +94,18 @@ async function enterLocalDemo(){
   clearTimeout(sessionTimeout)
   currentUser = null
   currentProfile = { full_name:'Lou', plan:'gratuit' }
-  ORDS = cloneDemoData(CLERVIO_DEMO_DATA.orders)
-  SUBS = cloneDemoData(CLERVIO_DEMO_DATA.subscriptions)
-  WARR = cloneDemoData(CLERVIO_DEMO_DATA.warranties)
-  CONTR = cloneDemoData(CLERVIO_DEMO_DATA.contracts)
-  DOCS = cloneDemoData(CLERVIO_DEMO_DATA.documents)
-  FOLDERS = cloneDemoData(CLERVIO_DEMO_DATA.folders)
+  const exemple = donneesDemo()
+  ORDS = cloneDemoData(exemple.orders)
+  SUBS = cloneDemoData(exemple.subscriptions)
+  WARR = cloneDemoData(exemple.warranties)
+  CONTR = cloneDemoData(exemple.contracts)
+  DOCS = cloneDemoData(exemple.documents)
+  FOLDERS = cloneDemoData(exemple.folders)
   const loading = document.getElementById('loading-screen')
   if(loading){ loading.classList.add('hidden'); setTimeout(()=>loading.remove(), 400) }
   showDemoBanner()
+  const ecrire = (id, t) => { const el = document.getElementById(id); if(el) el.textContent = t }
+  ecrire('profile-name','Lou'); ecrire('prof-init','L'); ecrire('profile-badge','Démonstration'); ecrire('prof-abo-detail','Découverte, gratuit')
   updateDashboardStats(buildLocalDashboardStats())
   go('p-home')
 }
@@ -112,12 +123,12 @@ function exitLocalDemo(){
 
 async function loginDemo(){
   const buttons = Array.from(document.querySelectorAll('button')).filter(button => button.textContent.includes('démonstration'))
-  buttons.forEach(button => { button.textContent='⏳ Préparation...'; button.disabled=true })
+  buttons.forEach(button => { button.textContent='Préparation…'; button.disabled=true })
   try{
     await enterLocalDemo()
-    toast('✨ Mode démonstration local activé !')
+    toast('Démonstration ouverte')
   } finally {
-    buttons.forEach(button => { button.textContent='✨ Explorer la démonstration'; button.disabled=false })
+    buttons.forEach(button => { button.textContent='Explorer la démonstration'; button.disabled=false })
   }
 }
 

@@ -16,7 +16,7 @@ function openSocialAuth(mode = 'signup'){
   if(title) title.innerHTML = isLogin ? 'Bon retour.' : 'Votre espace<br/><em style="color:var(--g);display:block;padding-bottom:6px;">sécurisé</em>'
   if(subtitle) subtitle.textContent = isLogin ? 'Retrouvez votre coffre CLERVIO.' : 'Un compte, 10 secondes. Vous ajoutez ensuite votre première facture.'
   if(googleLbl) googleLbl.textContent = 'Continuer avec Google'
-  if(noteText) noteText.innerHTML = isLogin ? '🔐 <strong style="color:var(--cr);">Vous vous reconnectez à votre compte existant.</strong><br/>Vos achats et vos documents vous attendent.' : '🔐 <strong style="color:var(--cr);">Cette étape crée uniquement votre compte CLERVIO.</strong><br/>Clervio n’a pas accès à votre boîte mail.'
+  if(noteText) noteText.innerHTML = isLogin ? '<strong style="color:var(--cr);">Vous vous reconnectez à votre compte existant.</strong><br/>Vos achats et vos documents vous attendent.' : '<strong style="color:var(--cr);">Cette étape crée uniquement votre compte CLERVIO.</strong><br/>Clervio n’a pas accès à votre boîte mail.'
   go('p-ob2')
 }
 
@@ -67,7 +67,7 @@ async function handleEmailAuth(){
 
 // ── Charger les commandes depuis Supabase (+ fallback localStorage)
 async function fetchOrders(){
-  if(typeof isLocalDemo === 'function' && isLocalDemo()) return cloneDemoData(CLERVIO_DEMO_DATA.orders)
+  if(typeof isLocalDemo === 'function' && isLocalDemo()) return cloneDemoData(donneesDemo().orders)
   if(!currentUser || !supa) return loadOrders()
 
   const { data, error } = await supa
@@ -142,7 +142,7 @@ async function saveOrderToSupabase(order){
 
 // ── Charger abonnements depuis Supabase
 async function fetchSubscriptions(){
-  if(typeof isLocalDemo === 'function' && isLocalDemo()) return cloneDemoData(CLERVIO_DEMO_DATA.subscriptions)
+  if(typeof isLocalDemo === 'function' && isLocalDemo()) return cloneDemoData(donneesDemo().subscriptions)
   if(!currentUser || !supa) return SUBS
   const { data, error } = await supa
     .from('subscriptions')
@@ -191,7 +191,7 @@ async function saveSubToSupabase(sub){
 
 // ── Charger dossiers depuis Supabase
 async function fetchFolders(){
-  if(typeof isLocalDemo === 'function' && isLocalDemo()) return cloneDemoData(CLERVIO_DEMO_DATA.folders)
+  if(typeof isLocalDemo === 'function' && isLocalDemo()) return cloneDemoData(donneesDemo().folders)
   if(!currentUser || !supa) return loadFolders()
   const { data, error } = await supa
     .from('vault_folders')

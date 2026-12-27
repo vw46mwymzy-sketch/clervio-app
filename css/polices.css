@@ -1,0 +1,7 @@
+/* Les polices de Clervio, servies depuis clervio.app : aucune requête vers un tiers.
+   Les anciens noms de famille sont conservés, car des centaines de styles en ligne les citent. */
+@font-face{font-family:"Cormorant Garamond";src:url(../site/polices/dmsans-grand.woff) format("woff");font-weight:200 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(../site/polices/dmsans-grand.woff) format("woff");font-weight:200 600;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../site/polices/dmsans.woff) format("woff");font-weight:200 700;font-display:swap}
+@font-face{font-family:Inter;src:url(../site/polices/dmsans.woff) format("woff");font-weight:200 700;font-display:swap}
+@font-face{font-family:Gelasio;src:url(../site/polices/gelasio.woff) format("woff");font-weight:400;font-display:swap}

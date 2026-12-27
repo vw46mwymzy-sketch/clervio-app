@@ -26,7 +26,7 @@ async function renderOrds(f){
   try{
   ORDS = await fetchOrders()
   const totalEl = document.getElementById('orders-total')
-  if(totalEl) totalEl.textContent = ORDS.length + ' total'
+  if(totalEl) totalEl.textContent = ORDS.length + (ORDS.length > 1 ? ' achats' : ' achat')
   const filt=ORDS.filter(o => {
     const status = String(o.st || '').toLowerCase()
     if(f === 'all') return true
@@ -36,7 +36,7 @@ async function renderOrds(f){
     return true
   })
   if(filt.length === 0){
-    el.innerHTML=`<div class="empty-state"><div class="es-icon">📦</div><h3>Aucune commande</h3><p>${f==='all' ? 'Photographiez une facture ou ajoutez votre premier achat à la main.' : 'Aucune commande dans cette catégorie.'}</p><button class="bgh" onclick="toggleFabMenu('orders')" style="font-size:13px;">+ Ajouter une commande</button></div>`
+    el.innerHTML=`<div class="empty-state"><div class="es-icon">📦</div><h3>Aucun achat</h3><p>${f==='all' ? 'Photographiez une facture ou ajoutez votre premier achat à la main.' : 'Rien dans cette catégorie.'}</p><button class="bgh" onclick="toggleFabMenu('orders')" style="font-size:13px;">Ajouter un achat</button></div>`
     return
   }
   el.innerHTML=filt.map((o,i)=>{
@@ -44,7 +44,7 @@ async function renderOrds(f){
     return `<div class="cd tp" data-order-id="${escapeHTML(o.id)}" onclick="showOrd(this.dataset.orderId)" style="margin-bottom:10px;display:flex;align-items:center;gap:14px;animation:sk .45s var(--e) ${i*.07}s both;">
       <div style="width:52px;height:52px;border-radius:15px;flex-shrink:0;background:var(--s2);display:flex;align-items:center;justify-content:center;border:1px solid var(--ln2);box-shadow:0 4px 12px rgba(0,0,0,.3);">${logo(o.brand)}</div>
       <div class="f1 mn0"><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:2px;font-weight:600;">${escapeHTML(o.brand)}</div><div style="font-size:13px;color:var(--cr);font-weight:400;" class="el">${escapeHTML(o.name)}</div><div style="font-size:11px;color:var(--d2);margin-top:2px;">${escapeHTML(o.dt)}</div></div>
-      <div style="text-align:right;flex-shrink:0;"><div class="sr" style="font-size:1.15rem;color:var(--g);font-weight:300;margin-bottom:5px;">${amount.toFixed(2).replace('.00','')} €</div><span class="ba ba-${escapeHTML(o.sc || 'b')}">${escapeHTML(o.st)}</span></div>
+      <div style="text-align:right;flex-shrink:0;"><div class="sr" style="font-size:1.15rem;color:var(--g);font-weight:300;margin-bottom:5px;">${euros(amount)}</div><span class="ba ba-${escapeHTML(o.sc || 'b')}">${escapeHTML(o.st)}</span></div>
     </div>`
   }).join('')
   }catch(err){
@@ -80,12 +80,13 @@ function showOrd(id){
 
   const amount=Number(o.amt)||0
   let html='<div style="padding:62px 22px 24px;">'
-  html+='<div style="display:flex;align-items:center;gap:15px;margin-bottom:26px;"><div style="width:50px;height:50px;border-radius:15px;flex-shrink:0;display:grid;place-items:center;font-family:Cormorant Garamond,serif;font-size:1.45rem;color:#0D0B08;background:linear-gradient(145deg,var(--gh) 0%,var(--g) 52%,var(--gd) 100%);box-shadow:0 6px 22px rgba(201,168,76,.24),inset 0 1px 0 rgba(255,255,255,.35);">'+escapeHTML(String(o.brand||'?').charAt(0).toUpperCase())+'</div><div style="min-width:0;"><div style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--d2);margin-bottom:4px;">'+escapeHTML(o.brand)+'</div><div style="font-size:12.5px;color:var(--d1);">'+(o.ref?'Commande '+escapeHTML(o.ref):'Référence non communiquée')+'</div></div></div>'
+  html+='<p class="sl" style="margin-bottom:10px;">'+escapeHTML([o.brand!=='—'&&o.brand, o.dt!=='—'&&o.dt, o.ref&&'n° '+o.ref].filter(Boolean).join(', '))+'</p>'
   
   html+='<h2 style="font-family:Cormorant Garamond,serif;font-size:2rem;font-weight:300;color:var(--cr);margin-bottom:4px;">'+escapeHTML(o.name)+'</h2>'
-  html+='<div style="font-family:Cormorant Garamond,serif;font-size:2.1rem;font-weight:400;margin-bottom:16px;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">'+amount.toFixed(2).replace('.00','')+' €</div>'
-  html+='<span class="ba ba-'+escapeHTML(o.sc||'b')+'">'+escapeHTML(o.st)+'</span>'
-  html+='<div style="margin:20px 0 22px;background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 12px;">'+stepsHtml+'</div>'
+  html+='<div style="font-family:Cormorant Garamond,serif;font-size:2.1rem;font-weight:400;margin-bottom:16px;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">'+euros(amount)+'</div>'
+  html+='<span class="ba ba-'+escapeHTML(o.sc||'b')+'">'+escapeHTML(o.st)+(currentStatus==='Livré'&&o.livr?' le '+escapeHTML(o.livr):'')+'</span>'
+  if(typeof delaisAchat === 'function') html+=delaisAchat(o)
+  if(currentStatus!=='Livré') html+='<div style="margin:20px 0 22px;background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 12px;">'+stepsHtml+'</div>'
 
   if(o.facture){
     html+='<div style="display:flex;gap:8px;margin-bottom:10px;"><div class="cd tp" data-p="'+escapeHTML(o.facture)+'" onclick="ouvrirFacture(this.dataset.p)" style="display:flex;align-items:center;gap:12px;flex:1;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg><span style="font-size:13px;color:var(--cr);flex:1;">Facture</span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></div><button data-id="'+escapeHTML(o.id)+'" data-p="'+escapeHTML(o.facture)+'" onclick="retirerFacture(this.dataset.id,this.dataset.p)" aria-label="Retirer la facture" style="background:none;border:1px solid rgba(237,224,200,.09);border-radius:16px;padding:0 14px;color:rgba(237,224,200,.22);cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>'
@@ -93,10 +94,10 @@ function showOrd(id){
     html+='<button data-id="'+escapeHTML(o.id)+'" onclick="attacherFacture(this.dataset.id)" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:none;border:1px dashed rgba(201,168,76,.22);border-radius:16px;padding:15px;margin-bottom:10px;color:var(--d1);font-size:13px;cursor:pointer;font-family:inherit;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Joindre la facture</button>'
   }
   if(o.tracking){
-    html+='<div class="cd tp" data-id="'+escapeHTML(o.id)+'" data-tracking="'+escapeHTML(o.tracking)+'" onclick="trackDelivery(this.dataset.id,this.dataset.tracking)" style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span style="font-size:13px;color:var(--d1);flex:1;">📦 Suivre · '+escapeHTML(o.tracking)+'</span><span style="font-size:11px;color:var(--g);">Actualiser →</span></div>'
+    html+='<div class="cd tp" data-id="'+escapeHTML(o.id)+'" data-tracking="'+escapeHTML(o.tracking)+'" onclick="trackDelivery(this.dataset.id,this.dataset.tracking)" style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span style="font-size:13px;color:var(--d1);flex:1;">📦 Suivre · '+escapeHTML(o.tracking)+'</span><span style="font-size:11px;color:var(--g);">Actualiser</span></div>'
   }
-  if(o.warr){
-    html+='<div class="cd tp" onclick="go(\'p-vault\')" style="display:flex;align-items:center;gap:12px;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span style="font-size:13px;color:var(--d1);flex:1;">🛡 Garantie · '+escapeHTML(o.warr)+' mois</span><span style="font-size:11px;color:var(--g);">Voir dans le coffre →</span></div>'
+  if(o.warr && !o.warrantyEndsAt){
+    html+='<div class="cd tp" onclick="go(\'p-vault\')" style="display:flex;align-items:center;gap:12px;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span style="font-size:13px;color:var(--d1);flex:1;">Garantie '+escapeHTML(o.warr)+' mois</span><span style="font-size:11px;color:var(--g);">Voir dans le coffre</span></div>'
   }
   if(o.notes && o.notes.trim()){
     html+='<button data-id="'+escapeHTML(o.id)+'" onclick="genererDossierLitige(this.dataset.id)" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:none;border:1px solid rgba(201,168,76,.22);border-radius:100px;padding:13px;margin-top:14px;color:var(--gh);font-size:12.5px;cursor:pointer;font-family:inherit;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gh)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>Constituer le dossier de litige</button>'
@@ -107,7 +108,7 @@ function showOrd(id){
     html+='<div class="cd" style="margin-top:18px;padding:16px 18px;">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:'+(o.refundStatus==='attente'?'12':'0')+'px;">'
       +'<span style="font-size:12.5px;color:'+_coul+';">● '+_lbl+'</span>'
-      +(o.refundAmount!=null?'<span style="font-size:13px;color:var(--cr);">'+o.refundAmount.toFixed(2).replace('.',',')+' €</span>':'')
+      +(o.refundAmount!=null?'<span style="font-size:13px;color:var(--cr);">'+euros(o.refundAmount)+'</span>':'')
       +'</div>'
       +(o.refundStatus==='attente'?'<div style="display:flex;gap:8px;"><button data-id="'+escapeHTML(o.id)+'" data-m="'+(o.amt||0)+'" onclick="confirmerRemboursementRecu(this.dataset.id,parseFloat(this.dataset.m))" style="flex:1;height:38px;border:none;border-radius:100px;background:rgba(143,191,127,.14);color:#8FBF7F;font-size:12px;font-family:inherit;">Reçu</button><button data-id="'+escapeHTML(o.id)+'" onclick="marquerRemboursementRefuse(this.dataset.id)" style="flex:1;height:38px;border:none;border-radius:100px;background:rgba(224,138,122,.10);color:#E08A7A;font-size:12px;font-family:inherit;">Refusé</button></div>':'')
       +'</div>'
@@ -135,6 +136,27 @@ let SUBS = []   // Abonnements
 let WARR = []   // Garanties  
 let CONTR = []  // Contrats & baux
 let DOCS  = []  // Documents récents
+
+const euros = n => (Number(n)||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})
+const eurosRonds = n => Math.round(Number(n)||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0})
+
+/* Une graduation : n traits, dont la part r encore devant soi reste allumée */
+function graduation(n, r){
+  return '<div class="grad" style="--n:'+n+';--r:'+Math.max(0,Math.min(1,r)).toFixed(3)+'" aria-hidden="true"><i></i><b></b></div>'
+}
+function tempsRestant(jours){
+  if(jours < 0) return 'délai passé'
+  if(jours === 0) return 'dernier jour'
+  if(jours < 60) return 'encore '+jours+' jour'+(jours>1?'s':'')
+  const m = Math.round(jours/30.44)
+  return 'encore '+(m < 24 ? m+' mois' : Math.floor(m/12)+' ans'+(m%12 ? ' et '+m%12+' mois' : ''))
+}
+function ligneGarantie(w, i){
+  const j = Number(w.days)||0
+  return '<div class="echeance" style="animation:sk .5s var(--e2) '+(i%8)*.06+'s both"><p><strong>'+escapeHTML(w.name)+'</strong><em>'+tempsRestant(j)+'</em></p>'
+    +graduation(24, j/730)+'<p><span>'+escapeHTML(w.brand==='—'?'':w.brand)+'</span><span>jusqu’au '+escapeHTML(w.exp)+'</span></p></div>'
+}
+function rienIci(t){ return '<p class="rien">'+t+'</p>' }
 
 /* « Électricité, 12 nov. 2026, 87,30 € » : de quoi reconnaître une facture sans l'ouvrir */
 function detailDocument(d){
@@ -167,6 +189,7 @@ async function loadVaultData(){
       amt:Number(s.amount)||0,
       freq:s.frequency === 'monthly' ? 'mois' : s.frequency === 'yearly' ? 'an' : 'trim.',
       next:s.next_billing_at ? new Date(s.next_billing_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '—',
+      nextAt:s.next_billing_at || null, renewAt:s.renewal_date || null,
       st:s.status, res:s.cancellable !== false,
       renew:s.renewal_date ? new Date(s.renewal_date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : null
     }))
@@ -221,7 +244,7 @@ function renderVault(filter){
       <div class="es-icon">🔐</div>
       <h3>Coffre vide</h3>
       <p>Photographiez une facture ou ajoutez un abonnement : Clervio surveille ensuite les échéances.</p>
-      <button class="bgh" onclick="go('p-scan')" style="font-size:13px;margin-bottom:10px;">Scanner une facture</button>
+      <button class="bg" onclick="go('p-scan')" style="margin-bottom:10px;">Scanner une facture</button>
       <br/>
       <button class="bgh" onclick="go('p-add-sub')" style="font-size:13px;background:none;border:1px solid rgba(255,255,255,.1);color:var(--d1);">Ajouter manuellement</button>
     </div>`
@@ -238,8 +261,8 @@ function renderVault(filter){
     if(tot>0) html+=`
     <div class="glcd" style="margin-bottom:20px;">
       <p class="sl" style="margin-bottom:8px;">${filter==='all'?'Total mensuel':'Total'}</p>
-      <div style="font-family:'DM Sans',sans-serif;font-size:2.8rem;font-weight:200;letter-spacing:-.06em;font-feature-settings:'tnum' 1;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:.9;margin-bottom:12px;">${tot.toFixed(0)}<span style="font-size:.36em;vertical-align:.3em;letter-spacing:0;">€</span><span style="font-size:.3em;-webkit-text-fill-color:rgba(237,224,200,.3);letter-spacing:0;">/mois</span></div>
-      <p style="font-size:12px;color:var(--d1);line-height:1.55;">Coût annuel estimé : <span style="color:var(--g);font-weight:600;">${annual.toFixed(0)} €</span></p>
+      <div style="font-family:'DM Sans',sans-serif;font-size:2.8rem;font-weight:200;letter-spacing:-.06em;font-feature-settings:'tnum' 1;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:.9;margin-bottom:12px;">${eurosRonds(tot)}<span class="par">par mois</span></div>
+      <p style="font-size:12px;color:var(--d1);line-height:1.55;">Coût annuel estimé : <span style="color:var(--g);font-weight:600;">${eurosRonds(annual)}</span></p>
     </div>`
   }
 
@@ -264,22 +287,13 @@ function renderVault(filter){
     // Garanties accordéon
     html += makeAccordion('garanties','Garanties',
       `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-      WARR.map(w=>`
-        <div class="cd tp" style="margin-bottom:8px;display:flex;align-items:center;gap:14px;padding:14px 16px;">
-          <div class="wg"><svg viewBox="0 0 58 58" aria-hidden="true"><circle class="wg-p" cx="29" cy="29" r="26"/><circle class="wg-a" cx="29" cy="29" r="26" stroke="${(w.days||0)<=90?'#E0A05A':'var(--g)'}" style="stroke-dashoffset:${(163.4*(1-Math.max(0,Math.min(1,(w.days||0)/730)))).toFixed(1)}"/></svg><div class="wg-s">${escapeHTML(String(w.brand||'?').charAt(0).toUpperCase())}</div></div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:2px;font-weight:700;">${escapeHTML(w.brand)}</div>
-            <div style="font-size:13px;color:var(--cr);font-weight:400;">${escapeHTML(w.name)}</div>
-            <div style="font-size:11px;color:var(--d2);margin-top:1px;">Expire le ${escapeHTML(w.exp)}</div>
-          </div>
-          <div style="text-align:right;flex-shrink:0;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;line-height:1;color:${(w.days||0)<=90?'#E0A05A':'var(--cr)'};">${(w.days||0)>=60?Math.round((w.days||0)/30):(w.days||0)}</div><div style="font-size:9.5px;letter-spacing:.08em;margin-top:3px;color:${(w.days||0)<=90?'rgba(224,160,90,.75)':'var(--d2)'};">${(w.days||0)>=60?'MOIS':'JOURS'}</div></div>
-        </div>`).join('')
+      WARR.map(ligneGarantie).join('')
     )
 
     // Abonnements accordéon
     html += makeAccordion('abonnements','Abonnements',
       `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
-      `<div style="margin:2px 0 16px;padding:20px 18px;border-radius:18px;text-align:center;background:linear-gradient(160deg,rgba(201,168,76,.11),rgba(201,168,76,.025));box-shadow:0 0 0 1px rgba(201,168,76,.24),inset 0 1px 0 rgba(255,255,255,.05),0 8px 26px rgba(0,0,0,.38);"><div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--d2);">${SUBS.reduce((a,x)=>a+(Number(x.amt)||0),0).toFixed(2).replace(".",",")} € par mois</div><div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1;margin:8px 0 5px;background:linear-gradient(120deg,var(--gh),var(--g) 55%,var(--gd));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">${Math.round(SUBS.reduce((a,x)=>a+(Number(x.amt)||0),0)*12).toLocaleString("fr-FR")} €</div><div style="font-size:12px;color:var(--d1);line-height:1.5;">sur douze mois, répartis sur <b style="color:var(--cr);font-weight:400;">${SUBS.length} abonnement${SUBS.length>1?"s":""}</b></div></div>` + SUBS.map(s=>`
+      `` + SUBS.map(s=>`
         <div class="cd tp" onclick="showSub('${escapeHTML(s.id)}')" style="margin-bottom:8px;display:flex;align-items:center;gap:14px;padding:14px 16px;${s.st==='paused'?'opacity:.5':''}">
           <div class="vic">${logo(s.name)}</div>
           <div style="flex:1;min-width:0;">
@@ -287,8 +301,8 @@ function renderVault(filter){
             <div style="font-size:11px;color:var(--d2);">${escapeHTML(s.sub)}</div>
           </div>
           <div style="text-align:right;flex-shrink:0;">
-            <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);letter-spacing:-.02em;">${s.amt.toFixed(2)} €</div>
-            <div style="font-size:10px;color:var(--d2);">/${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${Math.round((Number(s.amt)||0)*12)} € / an</div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);letter-spacing:-.02em;">${euros(s.amt)}</div>
+            <div style="font-size:10px;color:var(--d2);">par ${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${eurosRonds(annualEquivalent(s))} par an</div>
           </div>
         </div>`).join('')
     )
@@ -305,8 +319,8 @@ function renderVault(filter){
             ${s.renew?`<div style="font-size:10px;color:var(--d2);margin-top:1px;">Renouvelle le ${escapeHTML(s.renew)}</div>`:''}
           </div>
           <div style="text-align:right;flex-shrink:0;">
-            <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);">${s.amt.toFixed(0)} €</div>
-            <div style="font-size:10px;color:var(--d2);">/${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${Math.round((Number(s.amt)||0)*12)} € / an</div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);">${euros(s.amt)}</div>
+            <div style="font-size:10px;color:var(--d2);">par ${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${eurosRonds(annualEquivalent(s))} par an</div>
           </div>
         </div>`).join('')
     )
@@ -314,16 +328,7 @@ function renderVault(filter){
 
   // Mode filtré (pas all) — affichage direct sans accordéon
   if(filter==='warr'){
-    html+=WARR.map((w,i)=>`
-      <div class="cd tp" style="margin-bottom:8px;display:flex;align-items:center;gap:14px;padding:14px 16px;animation:sk .4s var(--e2) ${i*.07}s both;">
-        <div class="wg"><svg viewBox="0 0 58 58" aria-hidden="true"><circle class="wg-p" cx="29" cy="29" r="26"/><circle class="wg-a" cx="29" cy="29" r="26" stroke="${(w.days||0)<=90?'#E0A05A':'var(--g)'}" style="stroke-dashoffset:${(163.4*(1-Math.max(0,Math.min(1,(w.days||0)/730)))).toFixed(1)}"/></svg><div class="wg-s">${escapeHTML(String(w.brand||'?').charAt(0).toUpperCase())}</div></div>
-        <div style="flex:1;min-width:0;">
-          <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:2px;font-weight:700;">${escapeHTML(w.brand)}</div>
-          <div style="font-size:13px;color:var(--cr);font-weight:400;">${escapeHTML(w.name)}</div>
-          <div style="font-size:11px;color:var(--d2);margin-top:1px;">Expire le ${escapeHTML(w.exp)}</div>
-        </div>
-        <div style="text-align:right;flex-shrink:0;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;line-height:1;color:${(w.days||0)<=90?'#E0A05A':'var(--cr)'};">${(w.days||0)>=60?Math.round((w.days||0)/30):(w.days||0)}</div><div style="font-size:9.5px;letter-spacing:.08em;margin-top:3px;color:${(w.days||0)<=90?'rgba(224,160,90,.75)':'var(--d2)'};">${(w.days||0)>=60?'MOIS':'JOURS'}</div></div>
-      </div>`).join('')
+    html+=WARR.map(ligneGarantie).join('') || rienIci('Aucune garantie en cours')
   }
   if(filter==='subs'){
     html+=SUBS.map((s,i)=>`
@@ -334,8 +339,8 @@ function renderVault(filter){
           <div style="font-size:11px;color:var(--d2);">${escapeHTML(s.sub)}</div>
         </div>
         <div style="text-align:right;flex-shrink:0;">
-          <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);letter-spacing:-.02em;">${s.amt.toFixed(2)} €</div>
-          <div style="font-size:10px;color:var(--d2);">/${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${Math.round((Number(s.amt)||0)*12)} € / an</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);letter-spacing:-.02em;">${euros(s.amt)}</div>
+          <div style="font-size:10px;color:var(--d2);">par ${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${eurosRonds(annualEquivalent(s))} par an</div>
         </div>
       </div>`).join('')
   }
@@ -349,8 +354,8 @@ function renderVault(filter){
           ${s.renew?`<div style="font-size:10px;color:var(--d2);margin-top:1px;">Renouvelle le ${escapeHTML(s.renew)}</div>`:''}
         </div>
         <div style="text-align:right;flex-shrink:0;">
-          <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);">${s.amt.toFixed(0)} €</div>
-          <div style="font-size:10px;color:var(--d2);">/${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${Math.round((Number(s.amt)||0)*12)} € / an</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--g);">${euros(s.amt)}</div>
+          <div style="font-size:10px;color:var(--d2);">par ${escapeHTML(s.freq)}</div><div style="font-size:9.5px;color:rgba(201,168,76,.72);margin-top:4px;white-space:nowrap;">${eurosRonds(annualEquivalent(s))} par an</div>
         </div>
       </div>`).join('')
   }
@@ -427,17 +432,17 @@ function showSub(id){
       </div>
       <div class="glcd" style="margin-bottom:18px;">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-          <div><p class="sl" style="margin-bottom:8px;">Montant</p><div class="sr" style="font-family:'DM Sans',sans-serif;font-size:1.9rem;font-weight:200;letter-spacing:-.05em;font-feature-settings:'tnum' 1;color:var(--g);">${s.amt.toFixed(2)} €<span style="font-size:.42em;color:var(--d2);letter-spacing:0;">/${escapeHTML(s.freq)}</span></div></div>
+          <div><p class="sl" style="margin-bottom:8px;">Montant</p><div class="sr" style="font-family:'DM Sans',sans-serif;font-size:1.9rem;font-weight:200;letter-spacing:-.05em;font-feature-settings:'tnum' 1;color:var(--g);">${euros(s.amt)}<span class="par">par ${escapeHTML(s.freq)}</span></div></div>
           <div><p class="sl" style="margin-bottom:8px;">Prochain prélèv.</p><div style="font-size:14px;color:var(--cr);margin-top:9px;font-weight:400;">${escapeHTML(s.next)}</div></div>
           ${s.renew?`<div><p class="sl" style="margin-bottom:8px;">Renouvellement</p><div style="font-size:13px;color:var(--cr);margin-top:9px;">${escapeHTML(s.renew)}</div></div>`:''}
-          <div><p class="sl" style="margin-bottom:8px;">Coût annuel</p><div class="sr" style="font-family:'DM Sans',sans-serif;font-size:1.2rem;font-weight:200;letter-spacing:-.04em;font-feature-settings:'tnum' 1;color:var(--cr);margin-top:7px;">${annualEquivalent(s).toFixed(0)} €</div></div>
+          <div><p class="sl" style="margin-bottom:8px;">Coût annuel</p><div class="sr" style="font-family:'DM Sans',sans-serif;font-size:1.2rem;font-weight:200;letter-spacing:-.04em;font-feature-settings:'tnum' 1;color:var(--cr);margin-top:7px;">${eurosRonds(annualEquivalent(s))}</div></div>
         </div>
-        ${s.notice?`<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--ln2);"><p style="font-size:12px;color:var(--g);">⚠ ${escapeHTML(s.notice)}</p></div>`:''}
+        ${s.notice?`<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--ln2);"><p style="font-size:12px;color:var(--g);">${escapeHTML(s.notice)}</p></div>`:''}
       </div>
-      <div class="cd tp" onclick="go(\'p-vault\')" style="margin-bottom:18px;display:flex;align-items:center;gap:13px;"><div class="vic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div><span style="font-size:13px;color:var(--d1);flex:1;">Contrat dans le Coffre-Fort</span><span style="font-size:11px;color:var(--g);">Voir →</span></div>
+      <div class="cd tp" onclick="go(\'p-vault\')" style="margin-bottom:18px;display:flex;align-items:center;gap:13px;"><div class="vic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div><span style="font-size:13px;color:var(--d1);flex:1;">Contrat dans le Coffre-Fort</span><span style="font-size:11px;color:var(--g);">Voir</span></div>
       <p class="sl" style="margin-bottom:13px;">Actions</p>
       ${s.res?`<button class="bg fw" style="margin-bottom:10px;" onclick="aiderResiliationParId('${escapeHTML(s.id)}')">Résilier cet abonnement</button>`:`<div class="cd" style="margin-bottom:10px;"><p style="font-size:13px;color:var(--d1);line-height:1.65;">CLERVIO peut préparer un courrier de résiliation à envoyer vous-même au prestataire.</p></div><button class="bgh fw" style="margin-bottom:10px;" onclick="aiderResiliationParId('${escapeHTML(s.id)}')">Préparer un courrier de résiliation</button>`}
-      <button class="bgh fw" onclick="toast('🔔 Rappel ajouté — 30 jours avant le renouvellement')">Rappel avant le renouvellement</button>
+      <button class="bgh fw" data-id="${escapeHTML(s.id)}" onclick="rappelRenouvellement(this.dataset.id)">Rappel avant le renouvellement</button>
     </div>`
   go('p-sd')
 }

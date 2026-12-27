@@ -34,7 +34,7 @@
     }
 
     var bouts = [];
-    if (n(c.o)) bouts.push(n(c.o) + (n(c.o) > 1 ? ' commandes' : ' commande'));
+    if (n(c.o)) bouts.push(n(c.o) + (n(c.o) > 1 ? ' achats' : ' achat'));
     if (n(c.w)) bouts.push(n(c.w) + (n(c.w) > 1 ? ' garanties' : ' garantie'));
     if (n(c.s)) bouts.push(n(c.s) + (n(c.s) > 1 ? ' abonnements' : ' abonnement'));
 
