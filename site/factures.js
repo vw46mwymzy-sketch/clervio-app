@@ -98,7 +98,7 @@ const FACTURES = [
   { nom: 'Garage', cote: 1, num: 'G-3391', date: '3 septembre 2026', lignes: [['Révision', '148,00'], ['Plaquettes de frein', '96,50'], ['Main-d’œuvre, 1 h 30', '112,50']], total: '357,00 €', retenir: ['À garder', 'avec le véhicule'] },
   { nom: 'Travaux de toiture', num: '2026-064', date: '18 juin 2026', lignes: [['Dépose de l’existant', '1 850,00'], ['Couverture, 62 m²', '5 940,00'], ['Zinguerie', '1 120,00']], total: '8 910,00 €', retenir: ['À garder', '10 ans'] },
 ];
-export function imprimer(toile, f, droits) {
+export function imprimer(toile, f, droits, titre = 'Vos droits') {
   toile.width = TX; toile.height = TY;
   const g = toile.getContext('2d');
   g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, TX, TY);
@@ -117,7 +117,7 @@ export function imprimer(toile, f, droits) {
   f.lignes.forEach(([a, b]) => { ecrire(a, MG, y, ENCRE, 31); ecrire(b, TX - MG, y, ENCRE, 31, 400, 'right'); trait(y + 22); y += 66; });
   y += 14; ecrire('Total', MG, y + 20, ENCRE, 42, 600); ecrire(f.total, TX - MG, y + 20, ENCRE, 50, 600, 'right'); y += 78;
   if (droits) {
-    trait(y, OR, 4); y += 78; ecrire('Vos droits', MG, y, OR, 66, 500); y += 62;
+    trait(y, OR, 4); y += 78; ecrire(titre, MG, y, OR, 66, 500); y += 62;
     droits.forEach(([a, b]) => { ecrire(a, MG, y, OR, 32); y += 56; ecrire(b, MG, y, OR, 56, 600); y += 66; });
   } else if (f.retenir) { trait(y, OR, 4); y += 74; ecrire(f.retenir[0], X, y, OR, 44, 400, S); ecrire(f.retenir[1], X, y + 96, OR, 96, 500, S); y += 150; }
   if (y < TY - 210) for (let i = 0; i < 4; i++) { g.fillStyle = PALE; g.fillRect(MG, TY - 178 + i * 24, (TX - 2 * MG) * [1, .94, .98, .52][i], 7); }
@@ -160,14 +160,14 @@ export function creer(toile, options = {}) {
   const tex = (min, mag = gl.LINEAR) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, mag); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
   const tEncre = FACTURES.map(() => tex(gl.LINEAR_MIPMAP_LINEAR)), tAxe = tex(gl.NEAREST, gl.NEAREST);
   const papier = document.createElement('canvas');
-  function poser(i, liste) {
-    imprimer(papier, FACTURES[i], liste);
+  function poser(i, liste, facture, titre) {
+    imprimer(papier, { ...FACTURES[i], ...facture }, liste, titre);
     gl.bindTexture(gl.TEXTURE_2D, tEncre[i]);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, papier);
     gl.generateMipmap(gl.TEXTURE_2D);
   }
   for (let i = 1; i < FACTURES.length; i++) poser(i);
-  const droits = (liste) => poser(0, liste);
+  const droits = (liste, facture, titre) => poser(0, liste, facture, titre);
   const axe = new Float32Array(N * 3 * 4);
 
   /* cibles de rendu */
@@ -240,7 +240,7 @@ export function creer(toile, options = {}) {
       courber(t, e, q);
       lier(u.encre, 1, tEncre[i]); lier(u.axe, 0, tAxe);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, N, 3, 0, gl.RGBA, gl.FLOAT, axe);
-      gl.uniform1f(u.jour, i ? q.j * (1 - .45 * e.retrait) : 1);
+      gl.uniform1f(u.jour, (i ? q.j * (1 - .45 * e.retrait) : 1) * (e.clarte || 1));
       gl.drawElements(gl.TRIANGLES, ind.length, gl.UNSIGNED_SHORT, 0);
     });
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);

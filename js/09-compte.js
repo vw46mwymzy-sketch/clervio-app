@@ -31,7 +31,7 @@ async function deleteMyAccount(){
   // Double confirmation
   const confirm1 = confirm('Supprimer définitivement votre compte CLERVIO ?\n\nToutes vos données seront effacées.')
   if(!confirm1) return
-  const confirm2 = confirm('⚠️ Cette action est irréversible.\n\nAppuyez OK pour confirmer la suppression.')
+  const confirm2 = confirm('Cette action est irréversible.\n\nAppuyez OK pour confirmer la suppression.')
   if(!confirm2) return
 
   toast('⏳ Suppression en cours…')
@@ -107,11 +107,7 @@ async function renderHomePriorities(){
       .limit(5)
 
     if(!alerts?.length){
-      container.innerHTML = `<div class="empty-state" style="padding:32px 0;">
-        <div class="es-icon">✨</div>
-        <h3>Tout est en ordre</h3>
-        <p>Aucune action urgente pour le moment.</p>
-      </div>`
+      container.innerHTML = '<p class="rien">Rien d’urgent aujourd’hui.</p>'
       if(countEl) countEl.textContent = ''
       return
     }

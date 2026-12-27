@@ -12,15 +12,19 @@ function localAIReply(message){
     return warranty ? `La garantie ${warranty.brand || ''} ${warranty.name || ''} expire le ${warranty.exp || 'date non renseignée'}.` : "Je ne trouve aucune garantie correspondante dans votre coffre."
   }
   if(q.includes('abonnement') || q.includes('renouvelle')){
-    const sub = SUBS.find(s => q.includes(String(s.name||'').toLowerCase())) || SUBS[0]
-    return sub ? `${sub.name} coûte ${Number(sub.amt||0).toFixed(2)} €/${sub.freq || 'mois'}${sub.renew ? ` et se renouvelle le ${sub.renew}` : ''}.` : "Je ne trouve aucun abonnement correspondant."
+    const sub = SUBS.find(s => s.name && q.includes(String(s.name).toLowerCase()))
+    if(!sub && SUBS.length){
+      const tous = [...SUBS, ...CONTR], an = tous.reduce((t,s) => t + annualEquivalent(s), 0)
+      return `Vos abonnements et contrats coûtent ${eurosRonds(an)} par an, soit ${euros(an/12)} par mois :\n` + tous.map(s => `${s.name}, ${euros(s.amt)} par ${s.freq || 'mois'}`).join('\n')
+    }
+    return sub ? `${sub.name} coûte ${euros(sub.amt)} par ${sub.freq || 'mois'}${sub.renew ? ` et se renouvelle le ${sub.renew}` : ''}.` : "Je ne trouve aucun abonnement correspondant."
   }
   if(q.includes('rembours')){
     const refund = ORDS.find(o => /retour|rembours/i.test(String(o.st||'')) && (q.includes(String(o.brand||'').toLowerCase()) || q.includes(String(o.name||'').toLowerCase())))
     return refund ? `Le dossier ${refund.brand} — ${refund.name} est actuellement indiqué « ${refund.st} ».` : "Aucun remboursement correspondant n'est enregistré pour le moment."
   }
   if(ORDS.length || SUBS.length || WARR.length){
-    return `Votre espace contient ${ORDS.length} commande${ORDS.length>1?'s':''}, ${WARR.length} garantie${WARR.length>1?'s':''} et ${SUBS.length} abonnement${SUBS.length>1?'s':''}. Précisez le marchand ou le produit à vérifier.`
+    return `Votre espace contient ${ORDS.length} achat${ORDS.length>1?'s':''}, ${WARR.length} garantie${WARR.length>1?'s':''} et ${SUBS.length} abonnement${SUBS.length>1?'s':''}. Précisez le marchand ou le produit à vérifier.`
   }
   return "Je n'ai pas encore assez de données. Ajoutez une commande ou connectez Gmail pour que je puisse vous répondre précisément."
 }
@@ -72,7 +76,7 @@ function sAIi(){
 }
 
 /* ══ TOAST ══════════════════════════════════════════ */
-function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2900)}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=String(msg).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'');document.body.appendChild(t);setTimeout(()=>t.remove(),2900)}
 
 function openDocumentUrl(url){
   try{

@@ -8,8 +8,6 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://jwvhqtrofwmozhiajwip.supabase.co">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <meta property="og:type" content="website">
@@ -37,7 +35,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <title>Clervio : vos achats, garanties et abonnements</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400;500;600&family=DM+Sans:wght@200;300;400;500&display=swap&text=0123456789.,%E2%82%AC" rel="stylesheet">
+<link rel="preload" href="site/polices/dmsans-grand.woff" as="font" type="font/woff" crossorigin>
 <style>
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    CLERVIO — Design System v5
@@ -1389,14 +1387,16 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 <div id="app" role="application" aria-label="Application CLERVIO">
 <!-- ══ DEMO BANNER ══════════════════════════════════════ -->
 <div id="demo-banner">
-  <p>⚡ Mode démonstration — Les données affichées sont fictives</p>
+  <p>Démonstration, données fictives</p>
   <button onclick="exitLocalDemo()">Créer mon espace</button>
 </div>
 
+<link rel="stylesheet" href="css/polices.css">
+<link rel="stylesheet" href="css/clervio.css">
 <!-- ══ LOADING SCREEN ═══════════════════════════════════ -->
 <div id="loading-screen">
   <div class="ls-logo">CLERVIO</div>
-  <div class="ls-spinner"></div>
+  <div class="ls-trait"></div>
 </div>
 <script>
 (function(){
@@ -1406,61 +1406,24 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 </script>
 
 <!-- SPLASH -->
-<div class="pg on" id="p-splash" style="background:#08080C;align-items:center;justify-content:center;">
-  <div style="text-align:center;padding:20px;">
-    <h1 style="
-      font-family:'Cormorant Garamond',serif;
-      font-size:min(13vw,58px);
-      font-weight:300;
-      letter-spacing:.22em;
-      text-indent:.22em;
-      color:transparent;
-      background:linear-gradient(135deg,#FFF5C0 0%,#EDD870 20%,#C9A84C 50%,#A88830 70%,#C9A84C 85%,#EDD870 100%);
-      -webkit-background-clip:text;
-      background-clip:text;
-      -webkit-text-fill-color:transparent;
-      animation:fu 1.2s ease both;
-    ">CLERVIO</h1>
-    <div style="width:120px;height:1px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);margin:20px auto;animation:fu .8s ease .8s both;opacity:0;animation-fill-mode:forwards;"></div>
-    <p style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,76,.7);animation:fu .8s ease 1s both;opacity:0;animation-fill-mode:forwards;">L'ordre silencieux de vos achats.</p>
-  </div>
-</div>
+<div class="pg on" id="p-splash"><p class="marque">CLERVIO</p></div>
 
 <!-- OB1 -->
-<style>
-@keyframes ob1rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#p-ob1{background:#050406;}
-#p-ob1 .sc{display:flex;flex-direction:column;}
-#p-ob1 .ob1-wrap{flex:1;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:0 30px;position:relative;}
-#p-ob1 .ob1-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 95% 45% at 50% 36%,rgba(201,168,76,.07) 0%,transparent 72%);pointer-events:none;}
-#p-ob1 .ob1-hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;z-index:1;padding-bottom:24px;}
-#p-ob1 .ob1-wm{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.7rem,12.5vw,3.7rem);letter-spacing:.26em;text-indent:.26em;line-height:1;background:linear-gradient(135deg,#FFF5C0 0%,#EDD870 20%,var(--g) 50%,var(--gd) 70%,#EDD870 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ob1rise 1s var(--e2) .1s both;}
-#p-ob1 .ob1-tag{margin-top:26px;font-family:'Inter',sans-serif;font-size:16px;font-weight:300;line-height:1.5;color:var(--d0);animation:ob1rise .9s var(--e2) .38s both;}
-#p-ob1 .ob1-tag span{display:block;color:var(--d1);}
-#p-ob1 .ob1-foot{width:100%;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 48px);position:relative;z-index:1;flex-shrink:0;}
-#p-ob1 .ob1-cta{display:block;width:100%;height:58px;border:none;border-radius:100px;cursor:pointer;background:linear-gradient(100deg,var(--gd) 0%,var(--g) 28%,#EDD870 52%,var(--g) 78%,var(--gd) 100%);color:#0A0A0C;font-family:'Inter',sans-serif;font-size:15.5px;font-weight:500;letter-spacing:.005em;box-shadow:0 4px 26px rgba(201,168,76,.16);transition:filter .25s var(--e1),transform .15s var(--e1);animation:ob1rise .8s var(--e2) .62s both;}
-#p-ob1 .ob1-cta:hover{filter:brightness(1.05);}
-#p-ob1 .ob1-cta:active{transform:scale(.99);filter:brightness(.95);}
-#p-ob1 .ob1-sec{display:block;width:100%;height:58px;margin-top:13px;border-radius:100px;cursor:pointer;background:none;border:1px solid rgba(201,168,76,.32);color:var(--cr);font-family:'Inter',sans-serif;font-size:15.5px;font-weight:400;transition:transform .25s var(--e1), background .25s var(--e1), border-color .25s var(--e1);animation:ob1rise .8s var(--e2) .74s both;}
-#p-ob1 .ob1-sec:hover{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.05);}
-#p-ob1 .ob1-sec:active{transform:scale(.99);}
-#p-ob1 .ob1-site{display:block;text-align:center;margin-top:12px;padding:12px 0;color:var(--d1);font-size:14px;text-underline-offset:4px;}
-</style>
 <div class="pg" id="p-ob1">
   <div class="sc">
     <div class="ob1-wrap">
-
+      <div class="volee" data-vue="ouverture" aria-hidden="true"><img src="site/images/factures.webp" alt=""></div>
+      <p class="marque">CLERVIO</p>
       <section class="ob1-hero">
-        <h1 class="ob1-wm">CLERVIO</h1>
-        <p class="ob1-tag">L'ordre silencieux<span>de vos achats</span></p>
-        <p class="ob1-promesse">Photographiez une facture. Clervio surveille le retour et la garantie, puis prépare la lettre quand il faut agir.</p>
+        <h1><span>Les factures s’oublient.</span> Vos droits restent.</h1>
+        <p class="ob1-promesse">Clervio surveille les dates et prépare la lettre quand il faut agir.</p>
       </section>
 
       <footer class="ob1-foot">
         <button class="ob1-cta" onclick="go('p-ob2')">Commencer gratuitement</button>
         <button class="ob1-sec" onclick="returningUser()">J'ai déjà un compte</button>
         <a class="ob1-site" href="/decouvrir">Calculer mes délais et lire les guides</a>
-        <button id="ob1-pro" onclick="go('p-pro')" style="display:none;width:100%;background:none;border:none;cursor:pointer;margin-top:18px;padding:6px 0;color:rgba(237,224,200,.34);font-size:12.5px;font-family:inherit;letter-spacing:.01em;">Vous êtes une entreprise ?</button>
+        <button id="ob1-pro" onclick="go('p-pro')" style="display:none;" class="bt">Vous êtes une entreprise ?</button>
       </footer>
 
     </div>
@@ -1502,12 +1465,12 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 
       <!-- Note discrete, une ligne -->
       <p id="ob2-note-text" style="font-size:11px;color:var(--d2);text-align:center;line-height:1.5;margin:0;">
-        🔐 Connexion sécurisée · Vos emails ne sont jamais requis pour créer un compte
+        Clervio ne lit pas vos e-mails.
       </p>
 
       <!-- Essai gratuit -->
       <p style="text-align:center;font-size:11px;color:var(--d2);margin-top:16px;">
-        Gratuit sans limite de durée · Sans carte bancaire
+        Gratuit, sans limite de durée et sans carte bancaire
       </p>
 
       <!-- Déjà un compte -->
@@ -1528,9 +1491,9 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
           cursor:pointer;letter-spacing:.03em;
           transition:background .2s;
         " onmouseover="this.style.background='rgba(201,168,76,.08)'" onmouseout="this.style.background='none'">
-          ✨ Explorer la démonstration
+          Explorer la démonstration
         </button>
-        <p style="font-size:10px;color:var(--d2);margin-top:8px;line-height:1.5;">Accès immédiat · Données fictives · Sans inscription</p>
+        <p style="font-size:10px;color:var(--d2);margin-top:8px;line-height:1.5;">Accès immédiat, sans inscription</p>
       </div>
 
     </div>
@@ -1681,60 +1644,24 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
   </div>
 </div>
 
-<style>
-@keyframes hmrise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes hmgauge{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#p-home .hm-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 46px) 22px 14px;border-bottom:1px solid rgba(237,224,200,.09);animation:hmrise .6s var(--e2) .05s both;}
-#p-home .hm-top .wm{text-align:center;font-size:12px;font-weight:500;letter-spacing:.32em;text-indent:.32em;color:var(--cr);}
-#p-home .hm-head{padding:32px 22px 0;animation:hmrise .8s var(--e2) .15s both;}
-#p-home .hm-greet{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.3rem,9.5vw,3rem);line-height:1.08;letter-spacing:-.02em;color:var(--cr);}
-#p-home .hm-greet2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:clamp(2.3rem,9.5vw,3rem);line-height:1.08;letter-spacing:-.02em;color:var(--g);}
-#p-home .hm-sec{display:flex;align-items:center;gap:12px;margin:34px 0 14px;padding:0 22px;animation:hmrise .7s var(--e2) .3s both;}
-#p-home .hm-sec span{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--d2);white-space:nowrap;}
-#p-home .hm-sec .ln{flex:1;height:1px;background:rgba(237,224,200,.09);}
-#p-home .hm-list{padding:0 22px;}
-#p-home .hm-row{display:block;width:100%;text-align:left;cursor:pointer;background:#111014;border:1px solid rgba(237,224,200,.09);border-radius:16px;padding:16px 18px 14px;margin-bottom:10px;transition:border-color .25s var(--e1);animation:hmrise .7s var(--e2) .4s both;}
-#p-home .hm-rtop{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;}
-#p-home .hm-n{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;line-height:1;color:var(--cr);}
-#p-home .hm-lbl{font-size:13px;color:var(--d1);margin-left:9px;}
-#p-home .hm-meta{font-size:10.5px;color:var(--d2);letter-spacing:.04em;}
-#p-home .hm-track{height:2px;background:rgba(237,224,200,.07);border-radius:2px;overflow:hidden;}
-#p-home .hm-fill{height:100%;width:6%;background:linear-gradient(90deg,var(--gd),var(--g) 60%,var(--gh));transform-origin:left;animation:hmgauge 1s var(--e2) .6s both;}
-#p-home .hm-sav{background:#111014;border:1px solid rgba(237,224,200,.09);border-radius:16px;padding:17px 18px;margin-bottom:10px;display:flex;align-items:baseline;justify-content:space-between;animation:hmrise .7s var(--e2) .35s both;}
-#p-home .hm-sav .k{font-size:13px;color:var(--d1);}
-#p-home .hm-act{display:flex;align-items:center;gap:15px;width:100%;text-align:left;cursor:pointer;background:#111014;border:1px solid rgba(237,224,200,.09);border-radius:16px;padding:16px 18px;margin-bottom:10px;transition:border-color .25s var(--e1);animation:hmrise .7s var(--e2) .4s both;}
-#p-home .hm-act.pri{border-color:rgba(201,168,76,.28);}
-#p-home .hm-act .ico{width:38px;height:38px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;background:rgba(201,168,76,.09);color:var(--g);}
-#p-home .hm-act.pri .ico{background:linear-gradient(140deg,var(--gh),var(--g) 55%,var(--gd));color:#0A0A0C;}
-#p-home .hm-act .txt{flex:1;}
-#p-home .hm-act .t{font-size:14px;color:var(--cr);font-weight:400;margin-bottom:3px;}
-#p-home .hm-act .s{font-size:11.5px;color:var(--d2);line-height:1.45;}
-#p-home .hm-act .chev{color:rgba(237,224,200,.2);flex-shrink:0;}
-#p-home .hm-hint{margin-top:22px;padding:0 22px;font-size:11.5px;color:var(--d2);line-height:1.6;text-align:center;}
-</style>
 <!-- HOME -->
 <div class="pg" id="p-home">
   <div class="sc pb120">
 
+    <div class="hm-ciel"><div class="volee" data-vue="accueil" aria-hidden="true"></div></div>
     <div class="hm-top">
-      <span></span>
-      <div class="wm">CLERVIO</div>
-      <div style="position:relative;width:40px;height:40px;cursor:pointer;justify-self:end;" onclick="go('p-ai')">
-        <div class="ob ob-s" style="position:absolute;inset:0;"></div>
-        <svg aria-hidden="true" style="position:absolute;inset:-6px;width:52px;height:52px;animation:sp 10s linear infinite;" viewBox="0 0 60 60" fill="none">
-          <polygon points="30,3 54,17 54,43 30,57 6,43 6,17" stroke="rgba(201,168,76,.18)" stroke-width=".8" fill="none" stroke-dasharray="4 3"/>
-        </svg>
-      </div>
+      <p class="marque">CLERVIO</p>
+      <button class="lampe" onclick="go('p-ai')" aria-label="Poser une question au concierge"><i class="ob ob-s"></i></button>
     </div>
 
     <div class="hm-head">
       <h1 class="hm-greet" id="greet">Bonsoir.</h1>
-      <p class="hm-greet2" id="greet-line">Tout est sous contrôle.</p>
+      <p class="hm-greet2" id="greet-line">Votre coffre est prêt.</p>
     </div>
 
     <!-- ÉTAT PREMIER LANCEMENT -->
     <div id="hm-empty" style="display:none;">
-      <div class="hm-sec"><span>Commencer</span><div class="ln"></div></div>
+      
       <div class="hm-list">
 
         <button class="hm-act pri" onclick="go('p-scan')">
@@ -1788,45 +1715,22 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 
     <!-- ÉTAT AVEC DONNÉES -->
     <div id="hm-full">
-      <div class="hm-sec"><span>Votre coffre</span><div class="ln"></div></div>
+      <div id="hm-dates" class="hm-dates"></div>
+      <div class="hm-list"><button class="bg fw" onclick="go('p-scan')">Ajouter une facture</button></div>
+      <div class="hm-nombres">
+        <button onclick="go('p-orders')"><span class="num-stat stat-orders">0</span><span>Achats</span></button>
+        <button onclick="goVaultTab('warr')"><span class="num-stat stat-warr">0</span><span>Garanties</span></button>
+        <button onclick="goVaultTab('subs')"><span class="num-stat stat-subs">0</span><span>Abonnements</span></button>
+      </div>
       <div class="hm-list">
-
-        <div class="hm-sav">
-          <span class="k">Économies réalisées</span>
-          <span class="num-stat" id="savings-amount-home" style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;line-height:1;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">0<span style="font-size:.4em;vertical-align:.35em;">€</span></span>
-        </div>
-
-        <button class="hm-row" onclick="go('p-orders')">
-          <div class="hm-rtop"><div><span class="hm-n num-stat stat-orders">0</span><span class="hm-lbl">Commandes</span></div><span class="hm-meta">Voir tout</span></div>
-          <div class="hm-track"><div class="hm-fill" id="hm-f1"></div></div>
-        </button>
-
-        <button class="hm-row" onclick="goVaultTab('warr')">
-          <div class="hm-rtop"><div><span class="hm-n num-stat stat-warr">0</span><span class="hm-lbl">Garanties</span></div><span class="hm-meta">Voir tout</span></div>
-          <div class="hm-track"><div class="hm-fill" id="hm-f2"></div></div>
-        </button>
-
-        <button class="hm-row" onclick="goVaultTab('subs')">
-          <div class="hm-rtop"><div><span class="hm-n num-stat stat-subs">0</span><span class="hm-lbl">Abonnements</span></div><span class="hm-meta">Voir tout</span></div>
-          <div class="hm-track"><div class="hm-fill" id="hm-f3"></div></div>
-        </button>
-
-        <div id="stat-refunds-home-wrap">
-          <button class="hm-row" onclick="goVaultTab('docs')" style="padding:14px 18px;">
-            <div class="hm-rtop" style="margin-bottom:0;">
-              <span class="hm-lbl" style="margin-left:0;">Remboursements en attente</span>
-              <span class="num-stat stat-refunds" style="color:var(--gh);font-size:1.05rem;font-weight:500;">0</span>
-            </div>
-          </button>
-        </div>
-
+        <div class="hm-sav" id="hm-sav"><span>Économies réalisées</span><span id="savings-amount-home">0 €</span></div>
+        <div id="stat-refunds-home-wrap"><button class="hm-sav" onclick="go('p-orders')"><span>Remboursements en attente</span><span class="num-stat stat-refunds">0</span></button></div>
       </div>
     </div>
 
     <script data-clervio="home">
     (function(){
       function n(s){var e=document.querySelector(s);if(!e)return 0;var m=(e.textContent||'').replace(/[^0-9]/g,'');return m?parseInt(m,10):0;}
-      function w(id,v,cap){var f=document.getElementById(id);if(f)f.style.width=Math.max(6,Math.min(100,Math.round(v/cap*100)))+'%';}
       function hmSync(){
         var o=n('.stat-orders'),g=n('.stat-warr'),s=n('.stat-subs');
         var em=document.getElementById('hm-empty'),fu=document.getElementById('hm-full');
@@ -1834,12 +1738,14 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
         var vide=(o+g+s)===0;
         em.style.display=vide?'block':'none';
         fu.style.display=vide?'none':'block';
-        w('hm-f1',o,30);w('hm-f2',g,15);w('hm-f3',s,20);
+        document.getElementById('hm-sav').hidden=!n('#savings-amount-home');
+        document.getElementById('stat-refunds-home-wrap').hidden=!n('.stat-refunds');
         var gl=document.getElementById('greet-line');
-        if(gl)gl.textContent=vide?'Votre coffre est prêt.':'Tout est sous contrôle.';
+        if(window.accueilDates)window.accueilDates(vide);
+        else if(gl)gl.textContent=vide?'Votre coffre est prêt.':'';
       }
       window.hmSync=hmSync;
-      ['.stat-orders','.stat-warr','.stat-subs'].forEach(function(sel){
+      ['.stat-orders','.stat-warr','.stat-subs','.stat-refunds','#savings-amount-home'].forEach(function(sel){
         var e=document.querySelector(sel);
         if(e&&window.MutationObserver)new MutationObserver(hmSync).observe(e,{childList:true,characterData:true,subtree:true});
       });
@@ -1859,11 +1765,6 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
       <!-- Priorités chargées dynamiquement -->
       <div id="home-priorities">
         <!-- État vide par défaut -->
-        <div id="priorities-empty" style="text-align:center;padding:40px 20px;">
-          <div style="font-size:32px;margin-bottom:12px;">✨</div>
-          <p style="font-size:14px;color:var(--cr);font-weight:300;margin-bottom:6px;">Tout est en ordre</p>
-          <p style="font-size:12px;color:var(--d2);line-height:1.65;">Aucune action urgente pour le moment.</p>
-        </div>
       </div>
 
     </div>
@@ -1880,8 +1781,8 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 
       <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;">
         <div>
-          <p class="sl" style="margin-bottom:8px;">Mes achats</p>
-          <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--cr);letter-spacing:-.01em;">Commandes</h1>
+          
+          <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--cr);letter-spacing:-.01em;">Achats</h1>
         </div>
         <div id="orders-total" style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--g);font-weight:300;">24 total</div>
       </div>
@@ -1941,7 +1842,7 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
       <!-- Header -->
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;">
         <div>
-          <p class="sl" style="margin-bottom:8px;">Sécurisé · Chiffré</p>
+          
           <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--cr);letter-spacing:-.01em;">Coffre</h1>
         </div>
         <!-- Bouton nouveau dossier -->
@@ -2061,27 +1962,10 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 <!-- AI -->
 <div class="pg" id="p-ai">
 
-  <!-- Header fixe -->
-  <div style="padding:64px 24px 18px;border-bottom:1px solid rgba(255,255,255,.05);position:relative;flex-shrink:0;">
-    <div style="position:absolute;top:-10px;right:-20px;width:150px;height:150px;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);border-radius:50%;pointer-events:none;animation:glp 4s ease-in-out infinite;"></div>
-    <div style="display:flex;align-items:center;gap:14px;position:relative;z-index:1;">
-      <div style="position:relative;width:44px;height:44px;flex-shrink:0;">
-  <div class="ob ob-s" style="position:absolute;inset:0;"></div>
-  <svg aria-hidden="true" style="position:absolute;inset:-8px;width:60px;height:60px;animation:sp 10s linear infinite;" viewBox="0 0 60 60" fill="none">
-    <polygon points="30,3 54,17 54,43 30,57 6,43 6,17" stroke="rgba(201,168,76,.18)" stroke-width=".8" fill="none" stroke-dasharray="4 3"/>
-  </svg>
-  <svg aria-hidden="true" style="position:absolute;inset:-16px;width:76px;height:76px;animation:sp 20s linear infinite;" viewBox="0 0 76 76" fill="none">
-    <defs><path id="sarc2" d="M 8,38 A 30,30 0 1,1 68,38"/></defs>
-    <text style="font-family:'Inter',sans-serif;font-size:5.5px;font-weight:600;letter-spacing:.3em;fill:rgba(201,168,76,.5);">
-      <textPath href="#sarc2" startOffset="6%">CLERVIO</textPath>
-    </text>
-  </svg>
-</div>
-      <div>
-        <h1 style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:300;color:var(--cr);" id="analyse-greet">Bonjour.</h1>
-        <p style="font-size:11px;color:var(--d2);margin-top:3px;letter-spacing:.04em;line-height:1.5;" id="ai-portee">Concierge</p>
-      </div>
-    </div>
+  <div class="tete-ia">
+    <p class="marque">CLERVIO</p>
+    <h1 id="analyse-greet">Posez votre question.</h1>
+    <p id="ai-portee" style="font-size:12px;color:var(--d2);">Concierge</p>
   </div>
 
   <!-- Suggestions — quand pas encore de messages -->
@@ -2130,14 +2014,14 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
         <div class="cd" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-bottom:28px;padding:0;overflow:visible;">
         <div style="padding:18px 10px;text-align:center;border-right:1px solid rgba(255,255,255,.06);">
           <div style="font-family:'DM Sans',sans-serif;font-size:1.55rem;font-weight:200;letter-spacing:-.04em;font-feature-settings:'tnum' 1;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;" class="stat-orders">24</div>
-          <div style="font-size:10px;color:var(--d2);letter-spacing:.05em;">Commandes</div>
+          <div style="font-size:10px;color:var(--d2);letter-spacing:.05em;">Achats</div>
         </div>
         <div style="padding:18px 10px;text-align:center;border-right:1px solid rgba(255,255,255,.06);">
           <div style="font-family:'DM Sans',sans-serif;font-size:1.55rem;font-weight:200;letter-spacing:-.04em;font-feature-settings:'tnum' 1;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;" class="stat-warr">7</div>
           <div style="font-size:10px;color:var(--d2);letter-spacing:.05em;">Garanties</div>
         </div>
         <div style="padding:18px 10px;text-align:center;">
-          <div style="font-family:'DM Sans',sans-serif;font-size:1.55rem;font-weight:200;letter-spacing:-.04em;font-feature-settings:'tnum' 1;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;" id="savings-amount-profile">0€</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:1.55rem;font-weight:200;letter-spacing:-.04em;font-feature-settings:'tnum' 1;background:linear-gradient(135deg,var(--gh),var(--g));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;" id="savings-amount-profile">0 €</div>
           <div style="font-size:10px;color:var(--d2);letter-spacing:.05em;">Économies</div>
         </div>
       </div>
@@ -2222,16 +2106,16 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
       <!-- Se déconnecter -->
       <!-- Notifications -->
       <button onclick="requestPushPermission()" style="width:100%;padding:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;color:var(--d1);font-size:13px;font-weight:500;cursor:pointer;margin-bottom:10px;text-align:left;display:flex;align-items:center;gap:12px;">
-        <span style="font-size:16px;">🔔</span> Activer les notifications
+        Activer les notifications
       </button>
 
       <!-- Export données RGPD -->
       <button onclick="exportMyData()" style="width:100%;padding:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;color:var(--g);font-size:13px;font-weight:500;cursor:pointer;margin-bottom:10px;transition:background .2s;">
-        📥 Exporter mes données (RGPD)
+        Exporter mes données (RGPD)
       </button>
       <!-- Supprimer compte -->
       <button onclick="deleteMyAccount()" style="width:100%;padding:15px;background:rgba(255,59,48,.06);border:1px solid rgba(255,59,48,.15);border-radius:14px;color:var(--red);font-size:13px;font-weight:500;cursor:pointer;margin-bottom:10px;transition:background .2s;">
-        🗑 Supprimer mon compte
+        Supprimer mon compte
       </button>
       <button onclick="signOut()" style="width:100%;padding:15px;background:rgba(255,59,48,.06);border:none;box-shadow:0 0 0 1px rgba(255,59,48,.16),inset 0 1px 0 rgba(255,255,255,.03);border-radius:16px;color:var(--red);font-size:13px;cursor:pointer;transition:background .25s;letter-spacing:.03em;font-weight:400;">
         Se déconnecter
@@ -2656,16 +2540,16 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
         <label class="sl" style="display:block;margin-bottom:10px;">Type</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="sub-type-picker">
           <button onclick="selectSubType('subs',this)" style="padding:12px 8px;border-radius:14px;border:none;background:linear-gradient(160deg,var(--g),var(--gd));color:#07060C;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3),0 4px 14px rgba(201,168,76,.4);transition:border-color .2s, box-shadow .2s;" data-type="subs">
-            📱 Abonnement
+            Abonnement
           </button>
           <button onclick="selectSubType('energy',this)" style="padding:12px 8px;border-radius:14px;border:none;background:rgba(255,255,255,.05);color:var(--d1);font-size:12px;font-weight:500;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.09);transition:border-color .2s, box-shadow .2s;" data-type="energy">
-            ⚡ Énergie
+            Énergie
           </button>
           <button onclick="selectSubType('insurance',this)" style="padding:12px 8px;border-radius:14px;border:none;background:rgba(255,255,255,.05);color:var(--d1);font-size:12px;font-weight:500;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.09);transition:border-color .2s, box-shadow .2s;" data-type="insurance">
-            🛡️ Assurance
+            Assurance
           </button>
           <button onclick="selectSubType('contracts',this)" style="padding:12px 8px;border-radius:14px;border:none;background:rgba(255,255,255,.05);color:var(--d1);font-size:12px;font-weight:500;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.09);transition:border-color .2s, box-shadow .2s;" data-type="contracts">
-            📄 Contrat / Bail
+            Contrat ou bail
           </button>
         </div>
       </div>
@@ -2739,7 +2623,7 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
       </div>
       <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--cr);margin-bottom:10px;">Emails connectés</h1>
       <div style="font-size:12px;color:var(--d2);margin-bottom:24px;line-height:1.65;padding:12px 14px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.07);">
-        🔒 <strong style="color:var(--cr);">Lecture seule.</strong> CLERVIO ne peut ni envoyer, ni modifier, ni supprimer vos emails. Accès révocable à tout moment.
+        <strong style="color:var(--cr);">Lecture seule.</strong> CLERVIO ne peut ni envoyer, ni modifier, ni supprimer vos emails. Accès révocable à tout moment.
       </div>
     </div>
 
@@ -2831,12 +2715,14 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
         <p style="font-size:11.5px;color:var(--d2);line-height:1.5;"><strong style="color:var(--cr);">Lecture seule</strong> · Révocable à tout moment · CLERVIO ne peut ni envoyer ni supprimer vos emails</p>
       </div>
       <div style="padding:12px 14px;background:rgba(255,193,7,.06);border-radius:12px;border:1px solid rgba(255,193,7,.15);margin-bottom:20px;">
-        <p style="font-size:11.5px;color:var(--d2);line-height:1.6;">⚠️ <strong style="color:var(--cr);">Google va afficher un écran d'avertissement</strong> — c'est normal, CLERVIO est en phase de test. Touchez <em style="color:var(--cr);font-style:normal;">« Paramètres avancés »</em> puis <em style="color:var(--cr);font-style:normal;">« Accéder à CLERVIO »</em> pour continuer.</p>
+        <p style="font-size:11.5px;color:var(--d2);line-height:1.6;"><strong style="color:var(--cr);">Google va afficher un écran d'avertissement</strong> — c'est normal, CLERVIO est en phase de test. Touchez <em style="color:var(--cr);font-style:normal;">« Paramètres avancés »</em> puis <em style="color:var(--cr);font-style:normal;">« Accéder à CLERVIO »</em> pour continuer.</p>
       </div>
       <button class="bg fw" id="mail-intro-confirm-btn" onclick="confirmMailIntro()" style="font-size:14px;padding:16px;margin-bottom:10px;">Connecter Gmail</button>
       <button class="bgh fw" onclick="closeMailIntroModal()" style="font-size:13px;padding:14px;background:transparent;border:1px solid rgba(255,255,255,.1);">Plus tard</button>
     </div>
   </div>
+
+</div>
 
 <!-- ══ MOT DE PASSE OUBLIÉ ══════════════════════════════ -->
 <div class="pg" id="p-forgot">
@@ -2862,7 +2748,7 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
 
     <!-- Confirmation (cachée initialement) -->
     <div id="forgot-confirm" style="display:none;margin-top:28px;padding:20px;background:rgba(52,208,88,.08);border-radius:18px;box-shadow:0 0 0 1px rgba(52,208,88,.2);text-align:center;">
-      <div style="font-size:28px;margin-bottom:10px;">📬</div>
+      
       <p style="font-size:14px;color:var(--cr);font-weight:400;margin-bottom:6px;">Email envoyé !</p>
       <p style="font-size:12px;color:var(--d2);line-height:1.65;">Vérifiez votre boîte mail et cliquez sur le lien pour réinitialiser votre mot de passe.<br/><br/>Le lien expire dans <strong style="color:var(--g);">24 heures</strong>.</p>
     </div>
@@ -2898,161 +2784,6 @@ body:not(.r-reception) .si-reception,body:not(.r-email) .si-email,body:not(.r-gm
   </div>
 </div>
 
-</div><!-- /app -->
-
-<script src="js/00-diagnostic.js"></script>
-<script src="js/01-nav.js"></script>
-<script src="js/02-auth.js"></script>
-<script src="js/03-analyse.js"></script>
-<script src="js/04-storage.js"></script>
-<script src="js/05-ai.js"></script>
-<script src="js/06-scan.js"></script>
-<script src="js/07-vault.js"></script>
-<script src="js/08-data.js"></script>
-<script src="js/09-compte.js"></script>
-<script src="js/10-home.js"></script>
-<script src="js/11-email.js"></script>
-<script src="js/12-concierge.js"></script>
-<script src="js/13-ui.js"></script>
-<script src="js/14-init.js"></script>
-<script src="js/19-push.js"></script>
-<script src="js/15-resilience.js"></script>
-<script src="js/16-barre.js"></script>
-<script src="js/18-contexte.js"></script>
-<script src="js/20-profil.js"></script>
-<script src="js/21-concierge.js"></script>
-<script src="js/22-coffre.js"></script>
-<script src="js/23-quota.js"></script>
-<script src="js/24-offres.js"></script>
-<script src="js/25-facture.js"></script>
-<script src="js/26-motdepasse.js"></script>
-<script src="js/27-agir.js"></script>
-<script src="js/28-reception.js"></script>
-<script src="js/29-coller.js"></script>
-<script src="js/17-autotest.js"></script>
-<script>
-
-/* ══ SERVICE WORKER ══════════════════════════════ */
-if ('serviceWorker' in navigator) {
-  // Forcer la mise à jour du SW et vider le cache
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    regs.forEach(reg => reg.update())
-  })
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js')
-      .then(reg => console.log('CLERVIO SW registered', reg.scope))
-      .catch(err => console.log('SW failed:', err))
-  })
-}
-
-/* ══ INSTALL PROMPT — iOS banner ════════════════ */
-let deferredPrompt = null
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault()
-  deferredPrompt = e
-  showInstallBanner()
-})
-
-function showInstallBanner() {
-  // Only show if not already installed
-  if (window.matchMedia('(display-mode: standalone)').matches) return
-  
-  const banner = document.createElement('div')
-  banner.id = 'install-banner'
-  banner.style.cssText = `
-    position: fixed; bottom: 90px; left: 16px; right: 16px;
-    background: rgba(14,11,18,.97);
-    border: 1px solid rgba(200,168,74,.25);
-    border-radius: 18px;
-    padding: 14px 16px;
-    display: flex; align-items: center; gap: 12px;
-    z-index: 9998;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 8px 32px rgba(0,0,0,.7);
-    animation: slideUp .4s cubic-bezier(0.25,1,0.5,1) forwards;
-  `
-  banner.innerHTML = `
-    <img src="icons/icon-72.png" style="width:44px;height:44px;border-radius:12px;flex-shrink:0;">
-    <div style="flex:1;min-width:0;">
-      <div style="font-size:13px;font-weight:500;color:#EDE0C8;margin-bottom:2px;">Installer CLERVIO</div>
-      <div style="font-size:11px;color:rgba(237,224,200,.45);">Accès rapide depuis votre écran d'accueil</div>
-    </div>
-    <button onclick="installApp()" style="background:linear-gradient(135deg,#D9BC68,#C8A84A);color:#06050A;border:none;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Installer</button>
-    <button onclick="document.getElementById('install-banner').remove()" style="background:none;border:none;color:rgba(237,224,200,.3);font-size:18px;cursor:pointer;padding:0 4px;line-height:1;">×</button>
-  `
-  document.body.appendChild(banner)
-  
-  // Auto-hide after 8s
-  setTimeout(() => banner?.remove(), 8000)
-}
-
-async function installApp() {
-  if (!deferredPrompt) return
-  deferredPrompt.prompt()
-  const { outcome } = await deferredPrompt.userChoice
-  deferredPrompt = null
-  document.getElementById('install-banner')?.remove()
-  if (outcome === 'accepted') showToastPWA("✓ CLERVIO installé sur votre écran d'accueil")
-}
-
-function showToastPWA(msg) {
-  const t = document.createElement('div')
-  t.className = 'toast'
-  t.textContent = msg
-  document.body.appendChild(t)
-  setTimeout(() => t.remove(), 3000)
-}
-
-/* ══ iOS INSTALL INSTRUCTIONS ════════════════════ */
-// Show iOS-specific banner since beforeinstallprompt doesn't fire on Safari
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent)
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-const hasSeenBanner = localStorage.getItem('clervio-ios-banner')
-
-if (isIOS && !isStandalone && !hasSeenBanner) {
-  setTimeout(() => {
-    const banner = document.createElement('div')
-    banner.style.cssText = `
-      position: fixed; bottom: 90px; left: 16px; right: 16px;
-      background: rgba(14,11,18,.97);
-      border: 1px solid rgba(200,168,74,.22);
-      border-radius: 18px;
-      padding: 16px;
-      z-index: 9998;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 8px 32px rgba(0,0,0,.7);
-      animation: slideUp .5s cubic-bezier(0.25,1,0.5,1) forwards;
-    `
-    banner.innerHTML = `
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-        <img src="icons/icon-72.png" style="width:44px;height:44px;border-radius:12px;flex-shrink:0;">
-        <div>
-          <div style="font-size:13px;font-weight:600;color:#EDE0C8;">Installer CLERVIO</div>
-          <div style="font-size:11px;color:rgba(237,224,200,.45);margin-top:2px;">Votre coffre personnel</div>
-        </div>
-        <button onclick="this.closest('div[style]').remove();localStorage.setItem('clervio-ios-banner','1')" style="margin-left:auto;background:none;border:none;color:rgba(237,224,200,.3);font-size:20px;cursor:pointer;padding:0;">×</button>
-      </div>
-      <div style="font-size:12px;color:rgba(237,224,200,.55);line-height:1.65;">
-        <span style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-          <span style="font-size:16px;">①</span>
-          Appuyez sur 
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(200,168,74,.8)" stroke-width="1.8" stroke-linecap="round" style="display:inline;vertical-align:middle;"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
-          en bas de Safari
-        </span>
-        <span style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:16px;">②</span>
-          Choisissez <strong style="color:#C8A84A;">"Sur l'écran d'accueil"</strong>
-        </span>
-      </div>
-    `
-    document.body.appendChild(banner)
-    localStorage.setItem('clervio-ios-banner', '1')
-    setTimeout(() => banner?.remove(), 12000)
-  }, 3000)
-}
-
-</script>
 <!-- ══ PRICING ══════════════════════════════════════ -->
 <div class="pg" id="p-pricing">
   <div class="bk" onclick="retourContextuel('p-pricing','p-pro')" aria-label="Retour"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div>
@@ -3112,5 +2843,118 @@ if (isIOS && !isStandalone && !hasSeenBanner) {
     <div style="height:32px;"></div>
   </div>
 </div>
+</div><!-- /app -->
+
+<script src="js/00-diagnostic.js"></script>
+<script src="js/01-nav.js"></script>
+<script src="js/02-auth.js"></script>
+<script src="js/03-analyse.js"></script>
+<script src="js/04-storage.js"></script>
+<script src="js/05-ai.js"></script>
+<script src="js/06-scan.js"></script>
+<script src="js/07-vault.js"></script>
+<script src="js/08-data.js"></script>
+<script src="js/09-compte.js"></script>
+<script src="js/10-home.js"></script>
+<script src="js/11-email.js"></script>
+<script src="js/12-concierge.js"></script>
+<script src="js/13-ui.js"></script>
+<script src="js/14-init.js"></script>
+<script src="js/19-push.js"></script>
+<script src="js/15-resilience.js"></script>
+<script src="js/16-barre.js"></script>
+<script src="js/18-contexte.js"></script>
+<script src="js/20-profil.js"></script>
+<script src="js/21-concierge.js"></script>
+<script src="js/22-coffre.js"></script>
+<script src="js/23-quota.js"></script>
+<script src="js/24-offres.js"></script>
+<script src="js/25-facture.js"></script>
+<script src="js/26-motdepasse.js"></script>
+<script src="js/27-agir.js"></script>
+<script src="js/28-reception.js"></script>
+<script src="js/29-coller.js"></script>
+<script src="js/30-atelier.js"></script>
+<script src="js/17-autotest.js"></script>
+<script>
+
+/* ══ SERVICE WORKER ══════════════════════════════ */
+if ('serviceWorker' in navigator) {
+  // Forcer la mise à jour du SW et vider le cache
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(reg => reg.update())
+  })
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('CLERVIO SW registered', reg.scope))
+      .catch(err => console.log('SW failed:', err))
+  })
+}
+
+/* ══ INSTALL PROMPT — iOS banner ════════════════ */
+let deferredPrompt = null
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault()
+  deferredPrompt = e
+  showInstallBanner()
+})
+
+function showInstallBanner() {
+  // Only show if not already installed
+  if (window.matchMedia('(display-mode: standalone)').matches) return
+  
+  const banner = document.createElement('div')
+  banner.id = 'install-banner'
+  banner.className = 'installer'
+  banner.innerHTML = `
+    <p><strong>Gardez Clervio sous la main</strong> Il s’ouvre depuis votre écran d’accueil.</p>
+    <button onclick="document.getElementById('install-banner').remove()">Fermer</button>
+    <button class="oui" onclick="installApp()">Installer</button>`
+  document.body.appendChild(banner)
+  
+  // Auto-hide after 8s
+  setTimeout(() => banner?.remove(), 8000)
+}
+
+async function installApp() {
+  if (!deferredPrompt) return
+  deferredPrompt.prompt()
+  const { outcome } = await deferredPrompt.userChoice
+  deferredPrompt = null
+  document.getElementById('install-banner')?.remove()
+  if (outcome === 'accepted') showToastPWA("Clervio est installé sur votre écran d'accueil")
+}
+
+function showToastPWA(msg) {
+  const t = document.createElement('div')
+  t.className = 'toast'
+  t.textContent = msg
+  document.body.appendChild(t)
+  setTimeout(() => t.remove(), 3000)
+}
+
+/* ══ iOS INSTALL INSTRUCTIONS ════════════════════ */
+// Show iOS-specific banner since beforeinstallprompt doesn't fire on Safari
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent)
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+const hasSeenBanner = localStorage.getItem('clervio-ios-banner')
+
+if (isIOS && !isStandalone && !hasSeenBanner) {
+  setTimeout(() => {
+    const banner = document.createElement('div')
+    banner.className = 'installer'
+    banner.innerHTML = `
+      <p><strong>Gardez Clervio sous la main</strong> Touchez Partager
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16,6 12,2 8,6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        puis « Sur l’écran d’accueil ».</p>
+      <button aria-label="Fermer" onclick="this.parentNode.remove()">Fermer</button>`
+    document.body.appendChild(banner)
+    localStorage.setItem('clervio-ios-banner', '1')
+    setTimeout(() => banner?.remove(), 12000)
+  }, 3000)
+}
+
+</script>
 </body>
 </html>

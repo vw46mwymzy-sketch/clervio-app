@@ -63,9 +63,9 @@ async function analyzeDocument(file){
   try{ isDemo = sessionStorage.getItem('clervio-demo-mode') === '1' }catch(e){}
   if(isDemo){
     const demo = {
-      brand:'Apple', name:'AirPods Pro', amount:289,
+      brand:'Garage', name:'Révision et freins', amount:357,
       orderDate:new Date().toISOString().slice(0,10),
-      orderNumber:'DEMO-2026-0098712', status:'Livré', warrantyMonths:12, confidence:98
+      orderNumber:'G-3391', status:'Livré', warrantyMonths:0, confidence:98
     }
     let progress = 8
     const timer = setInterval(()=>{
@@ -214,9 +214,9 @@ function renderScan(phase, payload){
   if(phase==='choice'){
     c.innerHTML=`<div style="padding:92px 24px 40px;position:relative;">
       <div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(200,168,74,.06) 0%,transparent 70%);border-radius:50%;pointer-events:none;"></div>
-      <p class="sl" style="margin-bottom:14px;position:relative;z-index:1;">Ajouter un achat</p>
-      <h1 class="sr" style="font-size:2.2rem;font-weight:300;color:var(--cr);margin-bottom:10px;position:relative;z-index:1;">Scanner<br/>une facture</h1>
-      <p style="font-size:13px;color:var(--d1);margin-bottom:34px;line-height:1.65;position:relative;z-index:1;">L’IA analyse l’image et extrait automatiquement les informations à vérifier.</p>
+      <p class="sl" style="margin-bottom:14px;position:relative;z-index:1;"></p>
+      <h1 class="sr" style="font-size:2.2rem;font-weight:300;color:var(--cr);margin-bottom:10px;position:relative;z-index:1;">Ajouter une facture</h1>
+      <p style="font-size:13px;color:var(--d1);margin-bottom:34px;line-height:1.65;position:relative;z-index:1;">L’émetteur, le montant et la date sont lus pour vous. Vous vérifiez avant d’enregistrer.</p>
       <div onclick="document.getElementById('scan-camera-input').click()" style="display:flex;align-items:center;gap:16px;background:var(--s1);border:1px solid var(--ln2);border-top:1px solid rgba(255,255,255,.06);border-radius:20px;padding:18px 20px;margin-bottom:10px;cursor:pointer;transition:all .25s var(--e);box-shadow:0 4px 16px rgba(0,0,0,.3);">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <div><div style="font-size:13px;color:var(--cr);font-weight:500;margin-bottom:2px;">Prendre une photo</div><div style="font-size:11px;color:var(--d2);">Facture, ticket, bon de livraison</div></div>
@@ -239,17 +239,14 @@ function renderScan(phase, payload){
   if(phase==='loading'){
     const file = payload
     const isImage = file?.type?.startsWith('image/')
-    const previewHtml = isImage
-      ? `<div style="width:160px;height:120px;border-radius:16px;overflow:visible;margin-bottom:28px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.5);position:relative;z-index:1;"><img src="${URL.createObjectURL(file)}" style="width:100%;height:100%;object-fit:cover;"></div>`
-      : `<div style="width:92px;height:112px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;margin-bottom:28px;font-size:34px;position:relative;z-index:1;">📄</div>`
-    c.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;position:relative;">
-      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(100,60,5,.12) 0%,transparent 70%);pointer-events:none;"></div>
-      ${previewHtml}
-      <p class="sl" style="margin-bottom:10px;text-align:center;position:relative;z-index:1;">Analyse IA en cours</p>
-      <h2 id="scan-status" style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--cr);text-align:center;margin-bottom:8px;position:relative;z-index:1;">Préparation du document…</h2>
-      <p style="font-size:12px;color:var(--d2);margin-bottom:32px;position:relative;z-index:1;">${escapeHTML(file?.note || 'Les informations devront être validées avant l’ajout')}</p>
-      <div class="pt" style="width:100%;max-width:240px;margin-bottom:10px;position:relative;z-index:1;"><div class="pf" id="spb" style="width:0%;"></div></div>
-      <p id="spct" style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:200;color:var(--g);position:relative;z-index:1;letter-spacing:.06em;">0 %</p>
+    const feuille = isImage
+      ? `<img src="${URL.createObjectURL(file)}" alt="">`
+      : '<span></span><span></span><span></span><span></span><span></span><span></span><span></span>'
+    c.innerHTML=`<div class="lecteur">
+      <div class="lecteur-feuille${isImage?'':' vide'}" aria-hidden="true">${feuille}<b></b></div>
+      <h2 id="scan-status" aria-live="polite">Préparation du document…</h2>
+      <div class="pt"><div class="pf" id="spb" style="width:0%;"></div></div>
+      <p><span id="spct">0 %</span> ${escapeHTML(file?.note || 'Vous vérifierez chaque information.')}</p>
     </div>`
     return
   }
@@ -257,12 +254,12 @@ function renderScan(phase, payload){
   if(phase==='result'){
     const result = normalizeScanResult(payload)
     lastScanResult = result
-    const confidence = result.confidence ? ` · Confiance ${result.confidence} %` : ''
+    const confidence = result.confidence ? `, fiable à ${result.confidence} %` : ''
     const statuses = ['En attente','Confirmée','Expédiée','En transit','Livré','Retour']
     c.innerHTML=`<div style="padding:80px 22px 24px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--grn)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="rgba(50,215,75,.08)"/><polyline points="8,12 11,15 16,9"/></svg>
-        <span class="ba ba-g">Analyse terminée${confidence}</span>
+        <span class="ba ba-g">Lecture terminée${confidence}</span>
       </div>
       <h2 class="sr" style="font-size:1.8rem;font-weight:300;color:var(--cr);margin-bottom:24px;">Vérifiez les informations</h2>
       <div style="margin-bottom:15px;"><label class="sl" style="display:block;margin-bottom:7px;">Marchand ou émetteur</label><input id="scan-brand" class="inp" value="${escapeHTML(result.brand)}"></div>
@@ -294,6 +291,6 @@ function renderScan(phase, payload){
     return
   }
 
-  c.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;text-align:center;"><div class="ob ob-m" style="margin-bottom:28px;"></div><h2 class="sr" style="font-size:1.9rem;color:var(--cr);font-weight:300;margin-bottom:10px;">Commande ajoutée</h2><p style="font-size:13px;color:var(--d2);margin-bottom:36px;line-height:1.65;">Visible dans vos achats<br/>et votre Coffre-Fort</p><button class="bg" onclick="go('p-orders')">Retour aux commandes</button></div>`
+  c.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;text-align:center;"><div class="ob ob-m" style="margin-bottom:28px;"></div><h2 class="sr" style="font-size:1.9rem;color:var(--cr);font-weight:300;margin-bottom:10px;">C’est rangé</h2><p style="font-size:13px;color:var(--d2);margin-bottom:36px;line-height:1.65;">Clervio surveille les dates à partir de maintenant.</p><button class="bg" onclick="go('p-home')">Voir mes échéances</button></div>`
 }
 
