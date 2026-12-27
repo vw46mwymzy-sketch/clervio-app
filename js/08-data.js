@@ -10,15 +10,13 @@ function openSocialAuth(mode = 'signup'){
   const kicker = document.getElementById('ob2-kicker')
   const title = document.getElementById('ob2-title')
   const subtitle = document.getElementById('ob2-subtitle')
-  const appleLbl = document.getElementById('ob2-apple-lbl')
   const googleLbl = document.getElementById('ob2-google-lbl')
   const noteText = document.getElementById('ob2-note-text')
   if(kicker) kicker.textContent = isLogin ? 'Se connecter' : 'Créer votre compte'
   if(title) title.innerHTML = isLogin ? 'Bon retour.' : 'Votre espace<br/><em style="color:var(--g);display:block;padding-bottom:6px;">sécurisé</em>'
-  if(subtitle) subtitle.textContent = isLogin ? 'Retrouvez votre coffre CLERVIO.' : 'Créez votre compte CLERVIO. Vous connecterez vos emails à l’étape suivante, ou plus tard.'
-  if(appleLbl) appleLbl.textContent = isLogin ? 'Continuer avec Apple' : 'Se connecter avec Apple'
-  if(googleLbl) googleLbl.textContent = isLogin ? 'Continuer avec Google' : 'Se connecter avec Google'
-  if(noteText) noteText.innerHTML = isLogin ? '🔐 <strong style="color:var(--cr);">Vous vous reconnectez à votre compte existant.</strong><br/>Vos données et vos boîtes email connectées seront retrouvées automatiquement.' : '🔐 <strong style="color:var(--cr);">Cette étape crée uniquement votre compte CLERVIO.</strong><br/>La connexion à vos boîtes email (Gmail, Outlook) est optionnelle et se configure à l’étape suivante.'
+  if(subtitle) subtitle.textContent = isLogin ? 'Retrouvez votre coffre CLERVIO.' : 'Un compte, 10 secondes. Vous ajoutez ensuite votre première facture.'
+  if(googleLbl) googleLbl.textContent = 'Continuer avec Google'
+  if(noteText) noteText.innerHTML = isLogin ? '🔐 <strong style="color:var(--cr);">Vous vous reconnectez à votre compte existant.</strong><br/>Vos achats et vos documents vous attendent.' : '🔐 <strong style="color:var(--cr);">Cette étape crée uniquement votre compte CLERVIO.</strong><br/>Clervio n’a pas accès à votre boîte mail.'
   go('p-ob2')
 }
 

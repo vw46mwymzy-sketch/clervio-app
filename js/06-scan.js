@@ -223,11 +223,15 @@ function renderScan(phase, payload){
       </div>
       <div onclick="document.getElementById('scan-gallery-input').click()" style="display:flex;align-items:center;gap:16px;background:var(--s1);border:1px solid var(--ln2);border-top:1px solid rgba(255,255,255,.06);border-radius:20px;padding:18px 20px;cursor:pointer;transition:all .25s var(--e);box-shadow:0 4px 16px rgba(0,0,0,.3);">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
-        <div><div style="font-size:13px;color:var(--cr);font-weight:500;margin-bottom:2px;">Choisir depuis la galerie</div><div style="font-size:11px;color:var(--d2);">Photo existante ou PDF</div></div>
+        <div><div style="font-size:13px;color:var(--cr);font-weight:500;margin-bottom:2px;">Choisir depuis la galerie</div><div style="font-size:11px;color:var(--d2);">Photo, capture d’écran ou PDF</div></div>
+      </div>
+      <div onclick="ouvrirColler()" style="display:flex;align-items:center;gap:16px;background:var(--s1);border:1px solid var(--ln2);border-top:1px solid rgba(255,255,255,.06);border-radius:20px;padding:18px 20px;margin-top:10px;cursor:pointer;transition:all .25s var(--e);box-shadow:0 4px 16px rgba(0,0,0,.3);">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+        <div><div style="font-size:13px;color:var(--cr);font-weight:500;margin-bottom:2px;">Coller un e-mail</div><div style="font-size:11px;color:var(--d2);">Confirmation de commande ou d’abonnement</div></div>
       </div>
       <input id="scan-camera-input" type="file" accept="image/*" capture="environment" hidden onchange="handlePhoto(this)">
       <input id="scan-gallery-input" type="file" accept="image/*,application/pdf" hidden onchange="handlePhoto(this)">
-      <p style="font-size:11px;color:var(--d2);text-align:center;margin-top:28px;line-height:1.75;">Document lu par une IA (Claude, d’Anthropic) et gardé dans votre coffre<br/>Rien n’est ajouté sans votre validation</p>
+      <p style="font-size:11px;color:var(--d2);text-align:center;margin-top:28px;line-height:1.75;">Document lu par une IA (Claude, d’Anthropic) et gardé dans votre coffre<br/>Vous vérifiez chaque document avant l’ajout</p>
     </div>`
     return
   }
@@ -243,7 +247,7 @@ function renderScan(phase, payload){
       ${previewHtml}
       <p class="sl" style="margin-bottom:10px;text-align:center;position:relative;z-index:1;">Analyse IA en cours</p>
       <h2 id="scan-status" style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--cr);text-align:center;margin-bottom:8px;position:relative;z-index:1;">Préparation du document…</h2>
-      <p style="font-size:12px;color:var(--d2);margin-bottom:32px;position:relative;z-index:1;">Les informations devront être validées avant l’ajout</p>
+      <p style="font-size:12px;color:var(--d2);margin-bottom:32px;position:relative;z-index:1;">${escapeHTML(file?.note || 'Les informations devront être validées avant l’ajout')}</p>
       <div class="pt" style="width:100%;max-width:240px;margin-bottom:10px;position:relative;z-index:1;"><div class="pf" id="spb" style="width:0%;"></div></div>
       <p id="spct" style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:200;color:var(--g);position:relative;z-index:1;letter-spacing:.06em;">0 %</p>
     </div>`

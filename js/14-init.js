@@ -6,7 +6,8 @@ async function returningUser(){
       if(session){ go('p-faceid-reconnect'); return }
     }catch(e){}
   }
-  openEmailAuth('login')
+  /* Presque tous les comptes sont ouverts avec Google ; l'accès par e-mail reste un lien sur cet écran. */
+  openSocialAuth('login')
 }
 
 /* ══ INIT ═══════════════════════════════════════════ */
