@@ -281,6 +281,17 @@
 
   function entrees(){
     var q = new URLSearchParams(location.search), h = location.hash.replace(/^#/, '');
+    if (q.get('demo') === '1'){
+      /* Lien du site public. Jamais de démonstration par-dessus une vraie session. */
+      history.replaceState(null, '', '/');
+      var n = 0, t = setInterval(function(){
+        var etat = 'loading';
+        try{ etat = sessionState; }catch(e){}
+        if (etat === 'unauthenticated'){ clearInterval(t); loginDemo(); }
+        else if (etat !== 'loading' || ++n > 100) clearInterval(t);
+      }, 200);
+      return;
+    }
     if (q.get('partage') === '1'){
       quandPret(async function(){
         try{

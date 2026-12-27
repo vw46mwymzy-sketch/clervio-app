@@ -1,7 +1,7 @@
 {
   "rewrites": [{"source": "/((?!icons/.*|sw.js|manifest.json).*)", "destination": "/index.html"}],
   "headers": [
-    {"source": "/((?!icons/|manifest.json).*)", "headers": [
+    {"source": "/((?!icons/|site/|manifest.json).*)", "headers": [
       {"key": "X-Content-Type-Options", "value": "nosniff"},
       {"key": "X-Frame-Options", "value": "DENY"},
       {"key": "X-XSS-Protection", "value": "0"},
@@ -12,6 +12,7 @@
       {"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}
     ]},
     {"source": "/icons/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, must-revalidate"}]},
+    {"source": "/site/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, must-revalidate"}, {"key": "X-Content-Type-Options", "value": "nosniff"}]},
     {"source": "/manifest.json", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]}
   ]
 }
