@@ -49,6 +49,7 @@
     }
     document.body.classList.toggle('r-reception', !!(r && r.reception_active));
     document.body.classList.toggle('r-gmail', gmail);
+    document.body.classList.toggle('r-email', !!(r && r.inscription_email));
   }
   window.rafraichirReglages = reglages;
 

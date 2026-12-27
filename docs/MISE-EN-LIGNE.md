@@ -8,7 +8,12 @@
 - Le site et `generate-alerts` sont en ligne depuis le 27/12/2026.
 - Les 4 modèles d'e-mails Brevo sont au nom de Clervio.
 
-## Brancher Brevo
+## État au 27/12/2026
+Le lancement gratuit ne dépend d'aucun réglage : inscription avec Google, photo, e-mail collé, saisie à la main. La suite est facultative.
+
+## Facultatif : brancher Brevo
+Les identifiants Brevo enregistrés (clé API et SMTP) sont refusés. Conséquences : pas d'inscription par e-mail, pas de mot de passe oublié, pas d'adresse Clervio. Après l'étape 1, mettre aussi à jour le SMTP dans Supabase (Authentication, Emails), puis passer `inscription_email` à `'true'` dans `app_config`.
+
 1. **Clé.** L'ancienne clé est désactivée. Créer une clé API dans Brevo, puis l'enregistrer dans Supabase : Edge Functions, Secrets, nom `BREVO_API_KEY`. Ne jamais la mettre dans le code ni dans une conversation.
 2. **DNS chez OVH.** Ajouter sur `recu.clervio.app` :
 

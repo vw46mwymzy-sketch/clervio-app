@@ -14,7 +14,7 @@
     + 'openSocialAuth,openSupport,renameCurrentFolder,renderOrds,renderScan,requestPushPermission,'
     + 'returningUser,sAI,sAIi,selectColor,selectIcon,selectPeriod,selectSubType,sendResetEmail,'
     + 'showFolderMenu,showForgotPassword,showMailIntroModal,showNewFolder,showOrd,showSub,'
-    + 'signInWithApple,signInWithGoogle,signOut,startMailImport,submitOrder,submitSub,'
+    + 'signInWithGoogle,signOut,startMailImport,submitOrder,submitSub,'
     + 'toggleAccordion,toggleFabMenu,togglePw,trackDelivery,updatePassword').split(',');
 
   function journal(type, mod, msg){
